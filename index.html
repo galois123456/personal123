@@ -213,7 +213,7 @@ input:not([type=checkbox]),select{min-height:44px}
 <p id="notice" role="status"></p>
 <section id="favorites" hidden><div class="stripHead"><strong><em>★</em>즐겨찾기</strong></div><div id="pins"></div></section>
 <section id="board"><div class="stripHead"><strong id="gridTitle">전체 앱</strong><span id="count"></span></div><div id="grid"></div></section>
-<footer><span id="state">앱 목록 확인 중…</span><a href="https://github.com/galois123456/personal123" target="_blank" rel="noopener">GitHub ↗</a></footer>
+<footer><span id="state">앱 목록 확인 중…</span><a id="repoLink" hidden target="_blank" rel="noopener">GitHub ↗</a></footer>
 <div class="credit">made by yoonsungho</div>
 <div id="dropHint" hidden></div>
 </main>
@@ -257,8 +257,20 @@ input:not([type=checkbox]),select{min-height:44px}
 <dialog id="login"><form id="auth"><h2>관리자 로그인</h2><label>이메일<input type="email" id="email" required autocomplete="username"></label><label>비밀번호<input type="password" id="pw" required autocomplete="current-password"></label><p id="msg">편집을 마치면 로그인 정보가 사라집니다.</p><nav><button type="button" id="back">취소</button><button class="primary">로그인</button></nav></form></dialog>
 <script src="./config.js"></script>
 <script>
-const $=id=>document.getElementById(id),repo='galois123456/personal123',fallback={apps:[{slot:0,name:'회식·여행 경비 정산',path:'expense-settlement',icon:'₩'}],hidden:[]};
-let cfg,editing=false,slot,dirty=false,token='',rev,prior;const {url='',key:apiKey=''}=window.DRAWER_CONFIG||{};
+const $=id=>document.getElementById(id);
+const settings=window.DRAWER_CONFIG||{};
+const {url='',key:apiKey=''}=settings;
+// 기존 개인용 config.js는 수정하지 않아도 호환됩니다.
+const legacy=settings.DRAWER_ID===undefined&&settings.GITHUB_REPO===undefined;
+const drawerId=legacy?'personal':String(settings.DRAWER_ID||'').trim().toLowerCase();
+const repo=legacy?'galois123456/personal123':String(settings.GITHUB_REPO||'').trim();
+const validId=/^[a-z][a-z0-9_-]{0,47}$/.test(drawerId);
+const validRepo=/^[a-zA-Z0-9-]+\/[a-zA-Z0-9_.-]+$/.test(repo)&&!['.','..'].includes(repo.split('/')[1]);
+const drawerTable='/rest/v1/app_drawer_v1';
+const drawerFilter='drawer_id=eq.'+encodeURIComponent(drawerId);
+if(validRepo){$('repoLink').href='https://github.com/'+repo;$('repoLink').hidden=false}
+const fallback={apps:[],hidden:[]};
+let cfg,editing=false,slot,dirty=false,token='',rev,prior;
 const compact=matchMedia('(max-width:900px)');
 const columns=()=>compact.matches?5:10;
 const coord=i=>'ABCDEFGHIJ'[i%columns()]+(1+Math.floor(i/columns())),at=i=>cfg.apps.find(a=>a.slot===i),free=()=>Array.from({length:100},(_,i)=>i).find(i=>!at(i));
@@ -301,7 +313,7 @@ function autoScan(tree){
  }
  return missed;
 }
-const storageKey='drawer102.',mem={};
+const storageKey=drawerId==='personal'?'drawer102.':'drawer103.'+drawerId+'.',mem={};
 function getLocal(key,fallback){
  try{return JSON.parse(localStorage.getItem(storageKey+key))??mem[key]??fallback}catch{return mem[key]??fallback}
 }
@@ -337,7 +349,7 @@ function showStats(){
 }
 $('stats').onclick=showStats;$('closeStats').onclick=()=>$('statDialog').close();
 $('clearStats').onclick=()=>{if(confirm('이 브라우저의 모든 앱 실행 기록을 지울까요?')){setLocal('stats',{});showStats()}};
-const defaultTitle='나의 앱 서랍';
+const defaultTitle=drawerId==='game'?'게임 서랍':'나의 앱 서랍';
 function drawerName(){return typeof cfg.title==='string'&&cfg.title.trim()?cfg.title.trim():defaultTitle}
 function updatePreview(){
  $('preview').textContent=$('newTitle').value.trim()||defaultTitle;
@@ -504,13 +516,19 @@ async function api(route,method='GET',body,bearer=''){
  let headers={apikey:apiKey,'Content-Type':'application/json',Prefer:'return=representation'};
  if(bearer)headers.Authorization='Bearer '+bearer;
  let r=await fetch(url.replace(/\/$/,'')+route,{headers,method,body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(r.status===409)throw Error('이 ID의 서랍이 이미 생성됐습니다. 서버에서 다시 열어 주세요.');
  if(!r.ok)throw Error('연결 또는 인증 실패 ('+r.status+')');return r.json()
 }
 async function save(){
  dirty=true;document.querySelector('main').inert=true;draw();
- try{let rows=await api('/rest/v1/app_drawer_v1?id=eq.1&revision=eq.'+rev,'PATCH',{layout:cfg,revision:rev+1},token);
+ try{
+ if(!editing||!token||!validRepo||!validId||!Number.isInteger(rev))throw Error('관리자와 서랍 설정을 확인하세요.');
+ const rows=rev===-1
+  ?await api(drawerTable,'POST',{drawer_id:drawerId,layout:cfg,revision:1},token)
+  :await api(drawerTable+'?'+drawerFilter+'&revision=eq.'+rev,'PATCH',{layout:cfg,revision:rev+1},token);
  if(rows.length!==1)throw Error('다른 기기에서 변경되었습니다. 서버에서 다시 열어 주세요.');
- rev++;prior=JSON.stringify(cfg);$('state').textContent='Supabase 저장 완료 · '+new Date().toLocaleTimeString()
+ if(rows[0].drawer_id!==drawerId)throw Error('저장 응답의 서랍 ID가 일치하지 않습니다.');
+ rev=rows[0].revision;prior=JSON.stringify(cfg);$('state').textContent='Supabase 저장 완료 · '+new Date().toLocaleTimeString()
  }catch(e){cfg=JSON.parse(prior);alert('저장되지 않아 직전 배치로 돌아갑니다. '+e.message)}
  finally{dirty=false;draw();document.querySelector('main').inert=false}
 }
@@ -624,21 +642,45 @@ $('auth').onsubmit=async e=>{e.preventDefault();$('auth').inert=true;
 try{let u=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pw').value});
 let admins=await api('/rest/v1/drawer_admin_v1?select=id','GET',undefined,u.access_token);
 if(!admins.length)throw Error('편집 권한이 없습니다.');
-if(!$('login').open)return;token=u.access_token;editing=true;$('login').close();$('find').value='';draw()
+if(!$('login').open)return;
+if(!confirmDrawer())return;
+token=u.access_token;editing=true;$('login').close();$('find').value='';draw()
 }catch(e){$('msg').textContent=e.message}finally{$('auth').inert=false}};
 $('reset').onclick=()=>location.reload();
 $('download').onclick=()=>{let a=document.createElement('a');a.download='apps.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 async function get(url){let res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(4500)});if(!res.ok)throw Error();return res.json()}
+function confirmDrawer(){
+ if(rev!==-1)return true;
+ return confirm('새 서랍 '+drawerId+' · '+repo+'\n관리자가 처음 저장할 때 이 ID의 서랍을 만듭니다. 계속할까요?');
+}
 let issue='';
 async function init(){
-let loaded=false;cfg=fallback;issue='최상위 config.js의 Supabase 주소와 공개 키를 확인해 주세요.';
-try{if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)||!apiKey||apiKey.startsWith('YOUR_')||apiKey.startsWith('sb_secret_'))throw Error();
-issue='Supabase 연결과 app_drawer_v1 테이블을 확인해 주세요.';
-let [row]=await api('/rest/v1/app_drawer_v1?select=layout,revision&id=eq.1');if(!valid(row.layout))throw Error();cfg=row.layout;rev=row.revision;loaded=true}
-catch(e){if(e.message.includes('(401)'))issue='config.js의 공개 키가 이 프로젝트의 키인지 확인해 주세요.';try{let v=await get('./apps.json');if(valid(v))cfg=v}catch{}}
-try{let t=await get('https://api.github.com/repos/'+repo+'/git/trees/main?recursive=1');const missed=autoScan(t.tree);
-$('state').textContent=t.truncated?'GitHub 일부만 조회됨':missed?'GitHub 미등록 '+missed+'개 · 경로와 빈칸 확인':'폴더 및 HTML 확인 완료'}catch{$('state').textContent='GitHub 조회 실패 · 등록 목록 표시'}
-$('state').textContent=(loaded?'Supabase 연결됨':'읽기 전용 · config.js와 SQL 실행 확인')+' · '+$('state').textContent;
+let loaded=false;cfg=fallback;
+issue='config.js의 DRAWER_ID와 GITHUB_REPO를 함께 확인하세요.';
+try{
+ if(!validId||!validRepo)throw Error();
+ issue='최상위 config.js의 Supabase 주소와 공개 키를 확인해 주세요.';
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)||!apiKey||apiKey.startsWith('YOUR_')||apiKey.startsWith('sb_secret_'))throw Error();
+ issue='개인용 프로젝트에서 supabase_ver1.03.sql을 실행했는지 확인하세요.';
+ const rows=await api(drawerTable+'?select=drawer_id,layout,revision&'+drawerFilter);
+ if(rows.length===0&&drawerId!=='personal'){rev=-1;loaded=true}
+ else{
+  const [row]=rows;
+  if(rows.length!==1||row.drawer_id!==drawerId||!valid(row.layout)||!Number.isInteger(row.revision))throw Error();
+  cfg=row.layout;rev=row.revision;loaded=true;
+ }
+}catch(e){
+ if(e.message.includes('(401)'))issue='config.js의 공개 키가 이 프로젝트의 키인지 확인해 주세요.';
+ if(drawerId==='personal'&&validRepo)try{let v=await get('./apps.json');if(valid(v))cfg=v}catch{}
+}
+let gitStatus='';
+if(validRepo&&validId)try{
+ const t=await get('https://api.github.com/repos/'+repo+'/git/trees/main?recursive=1');
+ const missed=autoScan(t.tree);
+ gitStatus=t.truncated?'GitHub 일부만 조회됨':missed?'GitHub 미등록 '+missed+'개 · 경로와 빈칸 확인':'폴더 및 HTML 확인 완료';
+}catch{gitStatus='GitHub 조회 실패 · 등록 목록 표시'}
+$('state').textContent=(loaded?(rev===-1?'새 서랍 · 첫 저장 전':'Supabase 연결됨'):'읽기 전용 · '+issue)+(gitStatus?' · '+gitStatus:'');
+$('bar').querySelector('span').textContent=(validId&&validRepo?drawerId+' · '+repo+'  |  ':'')+'아이콘을 끌어 위치를 바꾸거나 폴더에 넣으세요. 한 번 누르면 이름과 색상, 즐겨찾기를 바꿀 수 있습니다.';
 prior=JSON.stringify(cfg);$('edit').toggleAttribute('data-off',!loaded);$('edit').disabled=false;$('add').disabled=$('find').disabled=false;draw()}
 $('add').disabled=$('edit').disabled=$('find').disabled=true;init()
 </script></body></html>
