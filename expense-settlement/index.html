@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>회식·여행 경비 정산 (온라인) ver1.07</title>
+<title>회식·여행 경비 정산 (온라인) ver1.08</title>
 <style>
 :root{--bg:#eef1f6;--card:#fff;--text:#172033;--muted:#657087;--line:#dfe4ee;--primary:#315efb;--danger:#df3b47;--ok:#1f9d61;--warn:#ed8a19;--shadow:0 6px 18px rgba(18,32,65,.07);--radius:14px;--gap:12px}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR","Segoe UI",sans-serif;font-size:14px;line-height:1.45}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -67,7 +67,7 @@
 #receiptModal .modal{width:min(760px,100%)}
 .share-chip{display:inline-block;font-size:11px;font-weight:800;color:#147546;background:#e2f7ed;border-radius:999px;padding:1px 7px;margin-left:4px}
 /* 읽기 전용 공유 화면 */
-body.readonly .col-input,body.readonly #newProjectBtn,body.readonly #projectMenu,body.readonly .expense-actions,body.readonly .exp-table th:last-child,body.readonly .mnav button[data-tab=input],body.readonly .ptabs,body.readonly .credit-tip{display:none!important}
+body.readonly .col-input,body.readonly #newProjectBtn,body.readonly #shareBtn,body.readonly #unshareBtn,body.readonly #outMenu hr,body.readonly #projectMenu,body.readonly .expense-actions,body.readonly .exp-table th:last-child,body.readonly .mnav button[data-tab=input],body.readonly .ptabs,body.readonly .credit-tip{display:none!important}
 body.readonly .round-ctl select{pointer-events:none}
 @media(min-width:700px){body.readonly .workspace{grid-template-columns:minmax(0,1fr) minmax(320px,430px)}body.readonly .col-list,body.readonly .col-result{grid-column:auto;grid-row:auto}}
 .round-ctl{display:flex;align-items:center;gap:6px}.round-ctl label{font-size:12px;font-weight:750;color:#4d5870;white-space:nowrap}.round-ctl select{width:auto;padding:5px 8px;font-size:13px;border-radius:8px}.round-ctl select:disabled{opacity:.45}.round-note{margin-bottom:2px}.sum-table .exact{font-size:11px;font-weight:500}
@@ -172,7 +172,7 @@ body.readonly .round-ctl select{pointer-events:none}
 <div id="bootScreen" class="gate"><div class="gate-card"><h1>경비 정산</h1><p id="bootMsg">불러오는 중…</p><div id="bootActions"></div></div></div>
 <div id="authScreen" class="gate" hidden>
   <div class="gate-card">
-    <h1>경비 정산 <span class="ver">ver1.07</span></h1>
+    <h1>경비 정산 <span class="ver">ver1.08</span></h1>
     <p>로그인하면 PC·휴대폰 어디서나 같은 정산을 이어서 쓸 수 있습니다.</p>
     <div id="loginBox">
       <div class="field"><label for="authEmail">이메일</label><input id="authEmail" class="input" type="email" autocomplete="email" placeholder="name@example.com" /></div>
@@ -186,13 +186,14 @@ body.readonly .round-ctl select{pointer-events:none}
       <button class="btn primary" id="setPwBtn" type="button">새 비밀번호 저장</button>
     </div>
     <div id="authMsg" class="gate-msg"></div>
+    <div class="muted" style="margin-top:12px;line-height:1.5">공유받은 정산을 보려는 경우 로그인할 필요가 없습니다. 받은 링크 끝에 <b>?s=…</b>가 붙어 있는지 확인하고, 그 링크 전체로 다시 여세요.</div>
     <div class="gate-credit">made by yoonsungho</div>
   </div>
 </div>
 <div class="app" id="appRoot" hidden>
   <header class="topbar">
     <div class="brand">
-      <h1>경비 정산 <span class="ver">ver1.07 온라인</span><span id="syncStatus" class="sync"></span></h1>
+      <h1>경비 정산 <span class="ver">ver1.08 온라인</span><span id="syncStatus" class="sync"></span></h1>
       <div id="curProjectLabel" class="cur-project"></div>
     </div>
     <div id="projectTabs" class="ptabs" aria-label="프로젝트 목록"></div>
@@ -206,9 +207,6 @@ body.readonly .round-ctl select{pointer-events:none}
           <button type="button" id="resetBtn">이 프로젝트 비우기</button>
           <button type="button" id="deleteProjectBtn" class="danger">프로젝트 삭제</button>
           <hr>
-          <button type="button" id="shareBtn">공유 링크 복사</button>
-          <button type="button" id="unshareBtn" hidden>공유 중지</button>
-          <hr>
           <button type="button" id="backupBtn">백업 저장 (전체 프로젝트)</button>
           <button type="button" id="restoreBtn">백업 불러오기</button>
           <div class="muted">오프라인판 데이터는 그쪽에서 ‘백업 저장’ 후 여기서 ‘백업 불러오기’로 옮길 수 있습니다. (사진 파일은 백업에 포함되지 않음)</div>
@@ -221,6 +219,9 @@ body.readonly .round-ctl select{pointer-events:none}
         <summary class="btn small ok">내보내기 ▾</summary>
         <div class="menu-pop">
           <button type="button" id="copyBtn">정산 결과 복사</button>
+          <button type="button" id="shareBtn">공유 링크 복사</button>
+          <button type="button" id="unshareBtn" hidden>공유 중지</button>
+          <hr>
           <button type="button" id="exportCsvBtn">CSV 내보내기</button>
           <button type="button" id="printBtn">인쇄</button>
         </div>
@@ -282,8 +283,9 @@ body.readonly .round-ctl select{pointer-events:none}
         <div class="muted" style="margin-top:6px">1원 단위 나머지는 앞사람부터(감면이 있으면 감면받지 않은 사람부터) 1원씩 배정해 총액이 정확히 맞습니다.</div>
       </div>
 
-      <div class="foot">Supabase에 자동 저장 · ver1.07 온라인
+      <div class="foot">Supabase에 자동 저장 · ver1.08 온라인
         <details><summary>변경 이력</summary><ul>
+          <li><b>ver1.08 온라인</b> — ‘공유 링크 복사·공유 중지’를 내보내기 메뉴(정산 결과 복사 아래)로 이동. config.js의 SHARE_BASE_URL(대표 주소)이 있으면 공유 링크를 항상 그 주소로 생성 — Vercel “-git-” 주소는 받는 사람에게 Vercel 로그인을 요구하므로. 하위 폴더(/expense-settlement/) 배포 지원, 주소 끝 index.html 정리. “-git-” 주소에서 링크를 만들면 경고. 로그인 화면에 공유 링크 안내 추가.</li>
           <li><b>ver1.07 온라인</b> — GitHub·Vercel·Supabase 버전: 이메일 로그인, 계정별 서버 저장(PC·휴대폰 동기화), 저장 상태 표시와 연결 끊김 시 자동 재시도, 읽기 전용 공유 링크, 지출별 영수증 사진(자동 축소 후 업로드, 공유 링크에서도 보기, 지출·프로젝트 삭제 시 사진도 삭제). 오프라인판 백업 파일을 ‘백업 불러오기’로 옮겨 올 수 있음.</li>
           <li><b>ver1.06</b> — 송금액 단위 맞춤(절삭) 추가: 프로젝트별로 단위(10·100·500·1,000·10,000원)와 방식(올림·버림·반올림) 선택. 모든 송금액이 그 단위로 맞춰지고, 생기는 차액은 가장 많이 받는 사람에게 반영. 개인별 정산·복사·CSV에 반영, 항목별 부담표는 정확한 금액 유지.</li>
           <li><b>ver1.05</b> — 휴대폰 화면 개선: 날짜 칸이 화면 밖으로 넘쳐 아이폰에서 페이지 전체가 축소되던 문제 수정. 글씨·입력칸·버튼·체크박스·하단 탭을 크게, 입력 칸 1열 배치, 개인별 정산을 카드형으로 표시. 화면 맨 아래에 ‘made by yoonsungho’ 표기(컴퓨터·휴대폰). 컴퓨터·태블릿 배치는 변경 없음.</li>
@@ -385,7 +387,7 @@ body.readonly .round-ctl select{pointer-events:none}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
-const APP_VERSION='ver1.07';
+const APP_VERSION='ver1.08';
 const TABLE='expense_projects',BUCKET='expense-receipts';
 let db={currentId:'',projects:[]};
 let state=null; // 현재 프로젝트 객체 {id,name,memo,createdAt,updatedAt,people,expenses}
@@ -457,11 +459,14 @@ async function doSetPw(){const pw=$('#newPw').value;if(pw.length<6)return authMs
 async function doLogout(){if(hasPending()&&!confirm('아직 서버에 저장되지 않은 변경이 있습니다. 그래도 로그아웃할까요?'))return;try{localStorage.removeItem(cacheKey());}catch(e){}await sb.auth.signOut();USER=null;db={currentId:'',projects:[]};state=null;lastSynced=new Map();showAuth();authMsg('로그아웃했습니다.');}
 /* 공유 링크 */
 function randToken(n=24){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint8Array(n));return [...a].map(x=>c[x%c.length]).join('');}
-function shareUrl(t){return location.origin+location.pathname+'?s='+t;}
+function shareBase(){const cfg=window.EXPENSE_CONFIG||{};let base=String(cfg.SHARE_BASE_URL||'').trim();if(!base)base=location.origin+location.pathname.replace(/index(\.html)?$/,'');base=base.split('?')[0].split('#')[0];if(!base.endsWith('/'))base+='/';return base;}
+function shareUrl(t){return shareBase()+'?s='+t;}
+function isProtectedVercelHost(u){try{return /-git-[^.]*\.vercel\.app$/i.test(new URL(u).hostname);}catch(e){return false;}}
 async function copyText(text,okMsg){try{await navigator.clipboard.writeText(text);toast(okMsg);}catch(e){prompt('아래 내용을 복사하세요.',text);}}
 async function copyShareLink(){const created=!state.shareToken;if(created){state.shareToken=randToken();persist(false);await flush();if(hasPending()){alert('공유 설정을 서버에 저장하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.');return;}}
-  await copyText(shareUrl(state.shareToken),created?'공유 링크를 만들고 복사했습니다':'공유 링크를 복사했습니다');render();
-  if(created)alert('공유 링크를 복사했습니다.\n링크를 받은 사람은 로그인 없이 지출 내역·정산 결과·영수증 사진을 볼 수 있습니다(수정은 불가).\n공유를 끝내려면 ‘프로젝트 ▾ → 공유 중지’를 누르세요.');}
+  const link=shareUrl(state.shareToken);await copyText(link,created?'공유 링크를 만들고 복사했습니다':'공유 링크를 복사했습니다');render();
+  if(isProtectedVercelHost(link)){alert('주의: 지금 주소('+new URL(link).hostname+')는 Vercel이 자동으로 만든 “-git-” 주소라서, 링크를 받은 사람에게 Vercel 로그인 화면이 뜹니다.\n\n해결: config.js의 SHARE_BASE_URL에 대표 주소(Vercel 프로젝트의 Domains에 나오는 주소)를 넣으면, 어디서 열든 공유 링크가 대표 주소로 만들어집니다.');return;}
+  if(created)alert('공유 링크를 복사했습니다.\n\n'+shareUrl(state.shareToken)+'\n\n이 링크(끝의 ?s=… 포함)를 받은 사람은 로그인 없이 지출 내역·정산 결과·영수증 사진을 볼 수 있습니다(수정은 불가).\n공유를 끝내려면 ‘내보내기 ▾ → 공유 중지’를 누르세요.');}
 function stopShare(){if(!state.shareToken)return;if(!confirm('공유를 중지할까요?\n이미 보낸 링크로는 더 이상 볼 수 없습니다.'))return;state.shareToken=null;persist(false);render();toast('공유를 중지했습니다');}
 async function startShare(token){READONLY=true;document.body.classList.add('readonly');showGate('boot','공유된 정산을 불러오는 중…');
   let data=null,error=null;try{({data,error}=await sb.rpc('expense_get_shared',{p_token:token}));}catch(e){error=e;}
