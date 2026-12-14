@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>회식·여행 경비 정산 ver1.04</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--text:#172033;--muted:#657087;--line:#dfe4ee;--primary:#315efb;--danger:#df3b47;--ok:#1f9d61;--warn:#ed8a19;--shadow:0 6px 18px rgba(18,32,65,.07);--radius:14px;--gap:12px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR","Segoe UI",sans-serif;font-size:14px;line-height:1.45}button,input,select,textarea{font:inherit}button{cursor:pointer}
+/* 공통 컴포넌트 */
+.btn{border:0;border-radius:10px;padding:8px 12px;font-weight:750;background:#e9edf6;color:#26344f;white-space:nowrap}.btn:hover{filter:brightness(.97)}.btn.primary{background:var(--primary);color:#fff}.btn.danger{background:#ffe8ea;color:#b51f2b}.btn.ok{background:#e2f7ed;color:#147546}.btn.small{padding:6px 9px;border-radius:8px;font-size:13px}.btn.block{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.input,select{width:100%;border:1px solid #cfd6e3;border-radius:9px;padding:8px 10px;background:#fff;color:var(--text);min-width:0}.input:focus,select:focus{outline:3px solid rgba(49,94,251,.13);border-color:var(--primary)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}.card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}.card h3{margin:14px 0 8px;font-size:14px}
+.row{display:flex;gap:6px;align-items:center}.row>*{min-width:0}.grow{flex:1}
+.muted{color:var(--muted);font-size:12px}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:12px;font-weight:800;background:#eef2ff;color:#344fb8;margin:1px 0}.badge.warn,.badge.disc{background:#fff1e0;color:#a65b00}.count{font-size:12px;font-weight:800;color:var(--muted);background:#f0f3f9;border-radius:999px;padding:1px 8px}
+.empty{padding:22px;text-align:center;color:var(--muted)}.note{background:#fff8e7;border:1px solid #f3d48b;color:#6e5114;border-radius:10px;padding:8px 10px;font-size:12px}
+.ver{display:inline-block;font-size:11px;font-weight:800;background:#eef2ff;color:#344fb8;border-radius:999px;padding:2px 7px}
+/* 상단 바 */
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{flex:0 0 auto;min-width:0}.brand h1{margin:0;font-size:18px;display:flex;align-items:center;gap:6px;white-space:nowrap}.cur-project{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}.cur-project b{color:var(--text)}
+.ptabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px}
+.ptab{flex:0 0 auto;max-width:200px;border:1px solid var(--line);background:#f7f8fb;color:var(--text);border-radius:10px;padding:5px 11px;text-align:left}.ptab b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptab small{display:block;font-size:11px;color:var(--muted)}.ptab.active{background:var(--primary);border-color:var(--primary);color:#fff}.ptab.active small{color:#dce5ff}
+.top-actions{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.menu{position:relative}.menu>summary{list-style:none}.menu>summary::-webkit-details-marker{display:none}
+.menu-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(18,32,65,.18);padding:6px;min-width:210px;display:grid;gap:2px}
+.menu-pop button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:8px;font-weight:650;color:#26344f}.menu-pop button:hover{background:#f0f3f9}.menu-pop button.danger{color:#b51f2b}.menu-pop hr{border:0;border-top:1px solid var(--line);margin:4px 2px}.menu-pop .muted{padding:4px 10px}
+/* 작업 영역 */
+.app{display:flex;flex-direction:column;min-height:100vh}
+.workspace{flex:1;display:grid;grid-template-columns:minmax(280px,320px) minmax(0,1fr) minmax(320px,380px);gap:var(--gap);padding:var(--gap)}
+.col{min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
+.col-input{overflow:auto}
+/* 참여자 */
+.people{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;max-height:132px;overflow:auto}.person{display:flex;align-items:center;gap:3px;background:#f0f3f9;border:1px solid #dfe5ef;border-radius:999px;padding:3px 5px 3px 10px;font-size:13px}.person button{border:0;background:transparent;color:#9a2630;font-weight:900;padding:0 3px}.person button.edit{color:#344fb8;font-weight:700}
+/* 지출 입력 */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field label{display:block;font-size:12px;font-weight:750;color:#4d5870;margin:0 0 4px}.full{grid-column:1/-1}
+.check-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}.check-head label{margin:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:5px;padding:6px;background:#f7f8fb;border:1px solid var(--line);border-radius:10px;max-height:150px;overflow:auto}.check{display:flex;gap:7px;align-items:center;background:#fff;border:1px solid #e1e5ec;border-radius:8px;padding:5px 7px;font-size:13px;min-width:0}.field label.check{display:flex;margin:0;font-size:13px;font-weight:500;color:var(--text)}.check span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.check input{width:16px;height:16px;flex:0 0 auto;margin:0}
+.discount-box{margin-top:6px;border:1px dashed #f0b45c;background:#fffaf1;border-radius:10px;padding:8px}.discount-box .checks{background:#fff;max-height:110px}.preview{margin-top:6px;font-size:12px;font-weight:700;color:#7a4b00}.dlabel{display:block;font-size:12px;font-weight:750;color:#4d5870;margin:8px 0 4px}
+.form-actions{display:flex;gap:6px;margin-top:10px}.form-actions .btn{flex:1;padding:10px}
+.foot{font-size:11px;color:var(--muted);text-align:center;padding:2px 0 4px}.foot details{text-align:left;margin-top:4px}.foot summary{cursor:pointer;text-align:center}.foot ul{margin:6px 0 0;padding-left:18px}
+/* 패널 카드(가운데·오른쪽) */
+.panel{display:flex;flex-direction:column;min-height:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}.panel-head h2{margin:0}
+.seg{display:inline-flex;background:#f0f3f9;border-radius:10px;padding:3px;gap:2px}.seg button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-weight:750;color:#536079;font-size:13px}.seg button.active{background:#fff;color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pane{min-height:0;display:flex;flex-direction:column}.pane[hidden]{display:none}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;min-height:0}table{border-collapse:collapse;width:100%}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f5f7fb;font-size:12px;color:#536079;position:sticky;top:0;z-index:1;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fafbfe}.money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.exp-table{min-width:440px}.exp-table td.actions{width:1%}.exp-table td.actions .btn{display:block;width:100%;margin:0 0 4px}.exp-table td.actions .btn:last-child{margin:0}.sum-table{min-width:0}.sum-table td,.sum-table th{padding:7px 6px}.sum-table td:first-child{white-space:nowrap}
+.result-body{flex:1;min-height:0;overflow:auto;padding-right:2px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.metric{background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.metric b{display:block;font-size:11px;color:var(--muted)}.metric strong{font-size:17px;white-space:nowrap}
+.positive{color:var(--ok)}.negative{color:var(--danger)}
+.settle-list{display:grid;gap:6px}.settle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:#f7f8fb;border:1px solid var(--line)}.arrow{font-weight:900;color:var(--primary)}
+/* 모달 */
+.modal-back{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}.modal-back.open{display:flex}.modal{background:#fff;border-radius:16px;padding:18px;width:min(440px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}.modal h2{margin:0 0 12px;font-size:18px}.modal .field{margin-bottom:10px}.modal .row{justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#172033;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:70;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%)}
+.mnav{display:none}
+
+/* ── 컴퓨터: 한 화면 고정(각 칸만 스크롤) ── */
+@media(min-width:1100px) and (min-height:600px){
+  .app{height:100vh;min-height:0;overflow:hidden}
+  .workspace{min-height:0;overflow:hidden}
+  .col{min-height:0}
+  .col-list>.panel,.col-result>.panel{flex:1}
+  .pane{flex:1}
+  .pane .table-wrap{flex:0 1 auto}
+}
+@media(min-width:1500px){.workspace{grid-template-columns:360px minmax(0,1fr) 450px}body{font-size:15px}}
+/* ── 태블릿: 2단(입력 | 내역·정산), 페이지 스크롤 ── */
+@media(min-width:700px) and (max-width:1099px){
+  .workspace{grid-template-columns:minmax(290px,330px) minmax(0,1fr);align-items:start}
+  .col-input{position:sticky;top:var(--gap);max-height:calc(100vh - 2*var(--gap))}
+  .col-list,.col-result{grid-column:2}
+  .col-input{grid-row:1 / span 2}
+  .top-actions .label-long{display:none}
+}
+/* ── 휴대폰: 아래 탭으로 화면 전환 ── */
+@media(max-width:699px){
+  body{font-size:15px}
+  .topbar{flex-wrap:wrap;padding:10px 12px 8px;gap:8px}
+  .brand{flex:1}.cur-project{max-width:none}
+  .top-actions{order:2}.top-actions .label-long{display:none}
+  .ptabs{order:3;flex:0 0 100%}
+  .workspace{display:block;padding:10px 10px 84px}
+  .col{display:none}.col.m-active{display:flex}
+  .card{padding:12px}
+  .people{max-height:none}
+  .checks{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
+  .check{padding:8px}
+  .input,select{padding:10px 11px;font-size:16px}/* iOS 확대 방지 */
+  .btn{padding:10px 12px}.btn.small{padding:7px 10px}
+  .summary-grid{gap:5px}.metric{padding:8px}.metric strong{font-size:15px}
+  .mnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(18,32,65,.08)}
+  .mnav button{border:0;background:transparent;border-radius:10px;padding:7px 4px;font-weight:800;color:#536079;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px}
+  .mnav button small{font-size:11px;font-weight:650;color:var(--muted)}
+  .mnav button.active{background:#eef2ff;color:var(--primary)}
+  .toast{bottom:84px}
+  .exp-table{min-width:0;display:block}.exp-table thead{display:none}.exp-table tbody{display:block}
+  .exp-table tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px;border-bottom:1px solid var(--line)}.exp-table tbody tr:last-child{border-bottom:0}
+  .exp-table td{border:0;padding:0}.exp-table td:nth-child(3){grid-column:1/-1}
+  .exp-table td.actions{grid-column:1/-1;width:auto;display:flex;gap:6px;justify-content:flex-end}.exp-table td.actions .btn{display:inline-block;width:auto;margin:0;padding:6px 14px}
+  .menu-pop{position:fixed;left:12px;right:12px;top:auto;bottom:84px;min-width:0}
+}
+@media print{
+  body{background:#fff;font-size:12px}.app{height:auto;overflow:visible}.topbar .ptabs,.top-actions,.col-input,.mnav,.seg,.actions,.toast{display:none!important}
+  .workspace{display:block;padding:0}.col{display:block!important}.col.col-input{display:none!important}.card{box-shadow:none;border:0;padding:6px 0}.pane[hidden]{display:flex!important}.pane{margin-bottom:12px}.table-wrap{overflow:visible}.exp-table{min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>경비 정산 <span class="ver">ver1.04</span></h1>
+      <div id="curProjectLabel" class="cur-project"></div>
+    </div>
+    <div id="projectTabs" class="ptabs" aria-label="프로젝트 목록"></div>
+    <div class="top-actions">
+      <button class="btn small primary" id="newProjectBtn" title="새 프로젝트">+ <span class="label-long">새 프로젝트</span></button>
+      <details class="menu" id="projectMenu">
+        <summary class="btn small">프로젝트 ▾</summary>
+        <div class="menu-pop">
+          <button type="button" id="dupProjectBtn">복제</button>
+          <button type="button" id="editProjectBtn">이름·메모 수정</button>
+          <button type="button" id="resetBtn">이 프로젝트 비우기</button>
+          <button type="button" id="deleteProjectBtn" class="danger">프로젝트 삭제</button>
+          <hr>
+          <button type="button" id="backupBtn">백업 저장 (전체 프로젝트)</button>
+          <button type="button" id="restoreBtn">백업 불러오기</button>
+          <div class="muted">브라우저 데이터를 지우면 사라지므로 가끔 백업해 두세요.</div>
+        </div>
+      </details>
+      <details class="menu" id="outMenu">
+        <summary class="btn small ok">내보내기 ▾</summary>
+        <div class="menu-pop">
+          <button type="button" id="copyBtn">정산 결과 복사</button>
+          <button type="button" id="exportCsvBtn">CSV 내보내기</button>
+          <button type="button" id="printBtn">인쇄</button>
+        </div>
+      </details>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden />
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 1열: 입력 -->
+    <section class="col col-input m-active" data-pane="input">
+      <div class="card">
+        <h2>참여자 <span id="peopleCountChip" class="count">0명</span></h2>
+        <div class="row">
+          <input id="personName" class="input grow" placeholder="이름 (쉼표로 여러 명)" maxlength="400" />
+          <button class="btn primary" id="addPersonBtn">추가</button>
+        </div>
+        <div id="importPeopleRow" class="row" style="margin-top:6px">
+          <select id="importPeopleSelect" class="grow"></select>
+          <button class="btn small" id="importPeopleBtn" type="button">명단 가져오기</button>
+        </div>
+        <div id="people" class="people"></div>
+        <div class="muted" style="margin-top:6px">✎ 이름 수정 · × 삭제(지출 항목에서도 제외)</div>
+      </div>
+
+      <div class="card">
+        <h2 id="expenseFormTitle">지출 입력</h2>
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="field full"><label>장소·항목명</label><input id="expenseTitle" class="input" placeholder="예: 고깃집" /></div>
+          <div class="field"><label>금액(원)</label><input id="expenseAmount" class="input" type="number" min="0" step="1" inputmode="numeric" placeholder="120000" /></div>
+          <div class="field"><label>날짜</label><input id="expenseDate" class="input" type="date" /></div>
+          <div class="field full"><label>결제자 <span class="muted">(모르면 ‘입력 안 함’)</span></label><select id="payer"></select></div>
+          <div class="field full">
+            <div class="check-head"><label>비용을 나눌 사람</label><span class="row"><button class="btn small" id="allCheckBtn" type="button">전체</button><button class="btn small" id="noneCheckBtn" type="button">해제</button></span></div>
+            <div id="participantChecks" class="checks"></div>
+            <div class="discount-box">
+              <label class="check" style="border:0;background:transparent;padding:0;font-weight:750"><input type="checkbox" id="discountOn" /> <span>술 안 마신 사람 감면</span></label>
+              <div id="discountBody" style="display:none">
+                <label class="dlabel">1인당 감면액(원)</label>
+                <input id="discountAmount" class="input" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 5000" />
+                <label class="dlabel">감면받을 사람</label>
+                <div id="discountChecks" class="checks"></div>
+                <div id="discountPreview" class="preview"></div>
+                <div class="muted" style="margin-top:4px">감면액은 나머지 분담자가 똑같이 나눠 부담합니다.</div>
+              </div>
+            </div>
+          </div>
+          <div class="field full"><label>메모</label><input id="expenseMemo" class="input" placeholder="선택 입력" /></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="addExpenseBtn">지출 추가</button>
+          <button class="btn" id="cancelEditBtn" style="display:none">수정 취소</button>
+        </div>
+        <div class="muted" style="margin-top:6px">1원 단위 나머지는 앞사람부터(감면이 있으면 감면받지 않은 사람부터) 1원씩 배정해 총액이 정확히 맞습니다.</div>
+      </div>
+
+      <div class="foot">LocalStorage 자동 저장 · ver1.04
+        <details><summary>변경 이력</summary><ul>
+          <li><b>ver1.04</b> — 화면 구성 개편: 컴퓨터는 3단(입력 | 지출 내역·부담표 | 정산) 한 화면 고정, 칸별 스크롤. 태블릿 2단, 휴대폰은 아래 탭(입력·내역·정산) 전환. 프로젝트·내보내기 메뉴로 버튼 정리. 지출 표를 날짜·메모 묶음으로 압축. 기능·저장 데이터는 변경 없음.</li>
+          <li><b>ver1.03</b> — 술 안 마신 사람 감면 추가: 항목별로 감면자와 1인당 감면액을 지정하면 감면액을 나머지 분담자가 나눠 부담. 입력 중 1인 부담액 미리보기, 지출표·CSV·복사 텍스트에 감면 표시.</li>
+          <li><b>ver1.02</b> — 전체 백업(JSON 저장)·복원(합치기/전체 교체) 추가. 참여자 쉼표·줄바꿈으로 여러 명 한 번에 추가, 다른 프로젝트 명단 가져오기. 프로젝트 복제(명단만 또는 지출 포함). 참여자 이름 수정(✎). 휴대폰에서 참여자를 추가하면 화면이 옆으로 넘치던 문제 수정.</li>
+          <li><b>ver1.01</b> — 프로젝트(모임) 단위 정산 추가: 새로 만들기·전환·이름/메모 수정·삭제. 이전 버전 데이터는 ‘기존 정산’ 프로젝트로 자동 이전. ‘전체 초기화’ → ‘이 프로젝트 비우기’. 오전 9시 이전 날짜가 하루 전으로 들어가던 문제 수정. 결제자 미입력 항목이 있을 때 ‘정산 결과 복사’에 잘못된 송금 안내가 나오던 문제 수정. 분담자가 모두 삭제된 지출 항목 경고 표시.</li>
+          <li><b>ver1.00</b> — 최초 버전.</li>
+        </ul></details>
+      </div>
+    </section>
+
+    <!-- 2열: 지출 내역 / 항목별 부담표 -->
+    <section class="col col-list" data-pane="list">
+      <div class="card panel">
+        <div class="panel-head">
+          <h2>지출 <span id="expenseCountChip" class="count">0건</span></h2>
+          <div class="seg"><button type="button" id="tabExpenses" class="active">지출 내역</button><button type="button" id="tabMatrix">항목별 부담표</button></div>
+        </div>
+        <div class="pane" id="paneExpenses"><div id="expenseTable"></div></div>
+        <div class="pane" id="paneMatrix" hidden>
+          <div class="muted" style="margin-bottom:6px">행은 지출 항목, 열은 참여자입니다. 각 칸은 그 항목에서 그 사람이 부담할 금액입니다.</div>
+          <div id="burdenMatrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3열: 정산 결과 -->
+    <section class="col col-result" data-pane="result">
+      <div class="card panel">
+        <div class="panel-head"><h2>정산 결과</h2></div>
+        <div class="result-body">
+          <div class="summary-grid">
+            <div class="metric"><b>총 지출</b><strong id="totalExpense">0원</strong></div>
+            <div class="metric"><b>참여자</b><strong id="peopleCount">0명</strong></div>
+            <div class="metric"><b>지출 항목</b><strong id="expenseCount">0건</strong></div>
+          </div>
+          <div id="orphanNote"></div>
+          <h3 style="margin-top:0">최종 송금 안내</h3>
+          <div id="settlementList" class="settle-list"></div>
+          <h3>개인별 정산</h3>
+          <div id="personSummary"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mnav" aria-label="화면 전환">
+  <button type="button" data-tab="input" class="active">입력<small id="mnavInput">참여자·지출</small></button>
+  <button type="button" data-tab="list">내역<small id="mnavList">0건</small></button>
+  <button type="button" data-tab="result">정산<small id="mnavResult">0원</small></button>
+</nav>
+<div id="toast" class="toast"></div>
+
+<div id="projectModal" class="modal-back" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 id="projectModalTitle">새 프로젝트</h2>
+    <input type="hidden" id="projectModalMode" />
+    <div class="field"><label>프로젝트 이름</label><input id="projectNameInput" class="input" maxlength="30" placeholder="예: 3학년부 송년회" /></div>
+    <div class="field"><label>메모 (선택)</label><input id="projectMemoInput" class="input" maxlength="60" placeholder="예: 12/20 강화도 1박" /></div>
+    <div class="field" id="dupOptionRow" style="display:none"><label class="check" style="font-weight:600;color:var(--text)"><input type="checkbox" id="dupWithExpenses" /> <span>지출 내역도 함께 복사 (체크 안 하면 참여자 명단만)</span></label></div>
+    <div class="row">
+      <button class="btn" id="projectCancelBtn" type="button">취소</button>
+      <button class="btn primary" id="projectSaveBtn" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="restoreModal" class="modal-back" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2>백업 불러오기</h2>
+    <div id="restoreInfo" class="muted" style="margin-bottom:12px;line-height:1.6"></div>
+    <div class="note" style="margin-bottom:14px"><b>추가로 합치기</b>: 지금 있는 프로젝트는 그대로 두고 백업의 프로젝트를 더합니다.<br><b>전체 교체</b>: 지금 있는 프로젝트를 모두 지우고 백업 내용으로 바꿉니다.</div>
+    <div class="row" style="justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn" id="restoreCancelBtn" type="button">취소</button>
+      <button class="btn danger" id="restoreReplaceBtn" type="button">전체 교체</button>
+      <button class="btn primary" id="restoreMergeBtn" type="button">추가로 합치기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_VERSION='ver1.04';
+const STORAGE_KEY='expense_settlement_projects_v2';
+const LEGACY_KEY='expense_settlement_single_html_v1'; // ver1.00 저장 키(읽기만 하고 지우지 않음)
+let db={currentId:'',projects:[]};
+let state=null; // 현재 프로젝트 객체 {id,name,memo,createdAt,updatedAt,people,expenses}
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+
+/* ---------- 저장·불러오기 ---------- */
+function newProject(name,memo=''){const t=Date.now();return{id:uid(),name,memo,createdAt:t,updatedAt:t,people:[],expenses:[]};}
+function normalizeProject(p){if(!p||typeof p!=='object')return null;return{id:String(p.id||uid()),name:String(p.name||'이름 없는 프로젝트').slice(0,30),memo:String(p.memo||''),createdAt:Number(p.createdAt)||Date.now(),updatedAt:Number(p.updatedAt)||Date.now(),people:Array.isArray(p.people)?p.people.filter(x=>x&&x.id).map(x=>({id:String(x.id),name:String(x.name??'')})):[],expenses:Array.isArray(p.expenses)?p.expenses.filter(e=>e&&e.id).map(e=>({id:String(e.id),title:String(e.title??''),amount:Math.round(Number(e.amount))||0,payerId:e.payerId||'',participants:Array.isArray(e.participants)?e.participants.map(String):[],date:e.date||'',memo:e.memo||'',discountIds:Array.isArray(e.discountIds)?e.discountIds.map(String):[],discountAmount:Math.max(0,Math.round(Number(e.discountAmount))||0)})):[]};}
+function persist(touch=true){if(touch&&state)state.updatedAt=Date.now();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){alert('저장에 실패했습니다. 브라우저 저장 공간 또는 개인정보 보호 모드를 확인하세요.');}}
+function save(){persist(true);}
+function load(){let v=null;try{v=JSON.parse(localStorage.getItem(STORAGE_KEY));}catch(e){}
+  if(v&&Array.isArray(v.projects)){db.projects=v.projects.map(normalizeProject).filter(Boolean);db.currentId=String(v.currentId||'');}
+  else{try{const old=JSON.parse(localStorage.getItem(LEGACY_KEY));if(old&&Array.isArray(old.people)&&Array.isArray(old.expenses)&&(old.people.length||old.expenses.length)){const p=newProject('기존 정산','이전 버전에서 가져온 데이터');p.people=old.people;p.expenses=old.expenses;db.projects.push(normalizeProject(p));}}catch(e){}}
+  if(!db.projects.length)db.projects.push(newProject('새 프로젝트 1'));
+  if(!db.projects.some(p=>p.id===db.currentId))db.currentId=db.projects[0].id;
+  state=db.projects.find(p=>p.id===db.currentId);persist(false);}
+
+/* ---------- 프로젝트 관리 ---------- */
+function projectTotal(p){return p.expenses.reduce((s,e)=>s+e.amount,0)}
+function nextDefaultName(){let n=1;while(db.projects.some(p=>p.name==='새 프로젝트 '+n))n++;return '새 프로젝트 '+n;}
+function switchProject(id){if(id===db.currentId)return;const p=db.projects.find(x=>x.id===id);if(!p)return;if($('#editId').value&&!confirm('수정 중인 지출 항목이 있습니다. 저장하지 않고 다른 프로젝트로 이동할까요?'))return;db.currentId=id;state=p;persist(false);$('#personName').value='';clearExpenseForm();render();}
+function uniqueName(base){base=base.slice(0,30);if(!db.projects.some(p=>p.name===base))return base;let n=2;let s;do{const suf=` (${n})`;s=base.slice(0,30-suf.length)+suf;n++;}while(db.projects.some(p=>p.name===s));return s;}
+function duplicateProject(src,name,memo,withExpenses){const p=newProject(name,memo);const map={};src.people.forEach(x=>{const nid=uid()+Object.keys(map).length;map[x.id]=nid;p.people.push({id:nid,name:x.name});});if(withExpenses)p.expenses=src.expenses.map((e,i)=>({...e,id:uid()+'e'+i,payerId:map[e.payerId]||'',participants:e.participants.map(id=>map[id]).filter(Boolean),discountIds:(e.discountIds||[]).map(id=>map[id]).filter(Boolean)}));return p;}
+function openProjectModal(mode){$('#projectModalMode').value=mode;$('#projectModalTitle').textContent=mode==='new'?'새 프로젝트':mode==='dup'?`'${state.name}' 복제`:'프로젝트 이름·메모 수정';$('#projectNameInput').value=mode==='new'?nextDefaultName():mode==='dup'?uniqueName(state.name+' 복사본'):state.name;$('#projectMemoInput').value=mode==='new'?'':state.memo||'';$('#dupOptionRow').style.display=mode==='dup'?'':'none';$('#dupWithExpenses').checked=false;$('#projectModal').classList.add('open');setTimeout(()=>{$('#projectNameInput').focus();$('#projectNameInput').select();},0);}
+function closeProjectModal(){$('#projectModal').classList.remove('open');}
+function saveProjectModal(){const mode=$('#projectModalMode').value;const name=$('#projectNameInput').value.trim();const memo=$('#projectMemoInput').value.trim();if(!name)return alert('프로젝트 이름을 입력하세요.');if(db.projects.some(p=>p.name===name&&(mode!=='edit'||p.id!==state.id)))return alert('같은 이름의 프로젝트가 이미 있습니다.');
+  if(mode==='new'||mode==='dup'){if($('#editId').value&&!confirm('수정 중인 지출 항목이 있습니다. 저장하지 않고 새 프로젝트로 이동할까요?'))return;const p=mode==='dup'?duplicateProject(state,name,memo,$('#dupWithExpenses').checked):newProject(name,memo);db.projects.push(p);db.currentId=p.id;state=p;$('#personName').value='';clearExpenseForm();}
+  else{state.name=name;state.memo=memo;}
+  save();closeProjectModal();render();}
+function deleteProject(){const p=state;if(!confirm(`'${p.name}' 프로젝트를 삭제하시겠습니까?\n참여자 ${p.people.length}명, 지출 ${p.expenses.length}건(${fmt(projectTotal(p))})이 함께 삭제되며 되돌릴 수 없습니다.`))return;const idx=db.projects.findIndex(x=>x.id===p.id);db.projects.splice(idx,1);if(!db.projects.length)db.projects.push(newProject('새 프로젝트 1'));const nextP=db.projects[Math.min(idx,db.projects.length-1)];db.currentId=nextP.id;state=nextP;persist(false);$('#personName').value='';clearExpenseForm();render();}
+/* ---------- 백업·복원 ---------- */
+let pendingRestore=null;
+function backupData(){const payload={app:'expense-settlement',version:APP_VERSION,exportedAt:new Date().toISOString(),data:db};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`경비정산_백업_${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function parseBackup(obj){// ver1.02 이상 백업 / 저장소 원본(db) / ver1.00 단일 데이터 모두 인식
+  let projects=null;if(obj&&obj.data&&Array.isArray(obj.data.projects))projects=obj.data.projects;else if(obj&&Array.isArray(obj.projects))projects=obj.projects;else if(obj&&Array.isArray(obj.people)&&Array.isArray(obj.expenses))projects=[{name:'가져온 정산',people:obj.people,expenses:obj.expenses}];
+  if(!projects)return null;return projects.map(normalizeProject).filter(Boolean);}
+function onRestoreFile(file){if(!file)return;const r=new FileReader();r.onload=()=>{let obj;try{obj=JSON.parse(r.result);}catch(e){return alert('JSON 파일을 읽을 수 없습니다. 이 프로그램에서 저장한 백업 파일인지 확인하세요.');}const list=parseBackup(obj);if(!list||!list.length)return alert('백업 파일에서 프로젝트를 찾지 못했습니다.');pendingRestore=list;const tot=list.reduce((s,p)=>s+p.expenses.length,0);$('#restoreInfo').innerHTML=`파일: <b>${esc(file.name)}</b><br>백업 안 프로젝트 ${list.length}개 (지출 ${tot}건): ${list.map(p=>esc(p.name)).join(', ')}<br>현재 프로젝트 ${db.projects.length}개`;$('#restoreModal').classList.add('open');};r.onerror=()=>alert('파일을 읽지 못했습니다.');r.readAsText(file,'utf-8');}
+function closeRestore(){pendingRestore=null;$('#restoreModal').classList.remove('open');$('#restoreFile').value='';}
+function applyRestore(mode){if(!pendingRestore)return;const list=pendingRestore;if(mode==='replace'){if(!confirm(`현재 프로젝트 ${db.projects.length}개를 모두 지우고 백업 내용으로 바꿉니다.\n되돌릴 수 없습니다. 계속할까요?`))return;db.projects=list;}else{list.forEach(p=>{if(db.projects.some(x=>x.id===p.id))p.id=uid()+Math.random().toString(36).slice(2,5);if(db.projects.some(x=>x.name===p.name))p.name=uniqueName(p.name.slice(0,24)+' (가져옴)');db.projects.push(p);});}
+  const target=mode==='replace'?db.projects[0]:list[0];db.currentId=target.id;state=target;persist(false);$('#personName').value='';clearExpenseForm();closeRestore();render();alert(mode==='replace'?`백업으로 교체했습니다. (프로젝트 ${db.projects.length}개)`:`프로젝트 ${list.length}개를 추가했습니다.`);}
+function renderProjects(){$('#projectTabs').innerHTML=db.projects.map(p=>`<button type="button" class="ptab${p.id===state.id?' active':''}" onclick="switchProject('${p.id}')" title="${esc(p.name)}${p.memo?' — '+esc(p.memo):''}"><b>${esc(p.name)}</b><small>${p.people.length}명 · ${p.expenses.length}건 · ${fmt(projectTotal(p))}</small></button>`).join('');$('#curProjectLabel').innerHTML=`현재: <b>${esc(state.name)}</b>${state.memo?` · ${esc(state.memo)}`:''}`;document.title=`${state.name} - 회식·여행 경비 정산 ${APP_VERSION}`;}
+
+/* ---------- 참여자·지출 (기존 기능) ---------- */
+function addNames(names){const added=[],dup=[],tooLong=[];names.forEach(n=>{n=n.trim();if(!n)return;if(n.length>20){tooLong.push(n);return;}if(state.people.some(p=>p.name===n)){dup.push(n);return;}state.people.push({id:uid(),name:n});added.push(n);});return{added,dup,tooLong};}
+function reportAdd(r){const msg=[];if(r.dup.length)msg.push(`이미 있어서 건너뜀: ${r.dup.join(', ')}`);if(r.tooLong.length)msg.push(`20자가 넘어 건너뜀: ${r.tooLong.join(', ')}`);if(msg.length)alert((r.added.length?`${r.added.length}명 추가했습니다.\n`:'추가된 사람이 없습니다.\n')+msg.join('\n'));}
+function addPerson(){const raw=$('#personName').value;const names=raw.split(/[,，、;\n]+/).map(s=>s.trim()).filter(Boolean);if(!names.length)return alert('이름을 입력하세요.');const uniq=[...new Set(names)];const r=addNames(uniq);if(r.added.length){$('#personName').value='';save();render();}reportAdd(r);}
+function renamePerson(id){const p=state.people.find(x=>x.id===id);if(!p)return;const v=prompt('새 이름을 입력하세요. (20자 이내)',p.name);if(v===null)return;const name=v.trim();if(!name)return alert('이름을 입력하세요.');if(name.length>20)return alert('이름은 20자 이내로 입력하세요.');if(name===p.name)return;if(state.people.some(x=>x.id!==id&&x.name===name))return alert('같은 이름이 이미 있습니다.');p.name=name;save();render();}
+function renderImportPeople(){const others=db.projects.filter(p=>p.id!==state.id&&p.people.length);$('#importPeopleRow').style.display=others.length?'':'none';$('#importPeopleSelect').innerHTML='<option value="">다른 프로젝트 명단 선택</option>'+others.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.people.length}명)</option>`).join('');}
+function importPeople(){const id=$('#importPeopleSelect').value;if(!id)return alert('명단을 가져올 프로젝트를 선택하세요.');const src=db.projects.find(p=>p.id===id);if(!src)return;const r=addNames(src.people.map(p=>p.name));if(r.added.length){save();render();}if(!r.dup.length)alert(`'${src.name}'에서 ${r.added.length}명을 가져왔습니다.`);else reportAdd(r);}
+function removePerson(id){const p=state.people.find(x=>x.id===id);if(!p)return;if(!confirm(`${p.name}님을 삭제하시겠습니까?\n기존 지출 항목에서도 제외됩니다.`))return;state.people=state.people.filter(x=>x.id!==id);state.expenses=state.expenses.map(e=>({...e,payerId:e.payerId===id?'':e.payerId,participants:e.participants.filter(pid=>pid!==id),discountIds:(e.discountIds||[]).filter(pid=>pid!==id)}));save();render();}
+function renderPeople(){const box=$('#people');box.innerHTML=state.people.length?state.people.map(p=>`<span class="person">${esc(p.name)}<button class="edit" onclick="renamePerson('${p.id}')" title="이름 수정">✎</button><button onclick="removePerson('${p.id}')" title="삭제">×</button></span>`).join(''):'<span class="muted">참여자를 먼저 추가하세요.</span>';$('#payer').innerHTML='<option value="">입력 안 함 (기본)</option>'+state.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('#participantChecks').innerHTML=state.people.length?state.people.map(p=>`<label class="check"><input type="checkbox" value="${p.id}"><span>${esc(p.name)}</span></label>`).join(''):'<div class="muted">참여자가 없습니다.</div>';}
+function getDiscountIds(){return [...document.querySelectorAll('#discountChecks input:checked')].map(x=>x.value)}
+function renderDiscountChecks(keep){const parts=getSelectedParticipants();const prev=keep||getDiscountIds();const box=$('#discountChecks');box.innerHTML=parts.length?state.people.filter(p=>parts.includes(p.id)).map(p=>`<label class="check"><input type="checkbox" value="${p.id}"${prev.includes(p.id)?' checked':''}><span>${esc(p.name)}</span></label>`).join(''):'<div class="muted">먼저 비용을 나눌 사람을 선택하세요.</div>';updateDiscountPreview();}
+function updateDiscountPreview(){$('#discountBody').style.display=$('#discountOn').checked?'':'none';const pv=$('#discountPreview');if(!$('#discountOn').checked){pv.textContent='';return;}const amount=Math.round(Number($('#expenseAmount').value))||0,parts=getSelectedParticipants(),ids=getDiscountIds(),d=Math.round(Number($('#discountAmount').value))||0,n=parts.length,k=ids.length;
+  if(!amount||!n){pv.textContent='금액과 분담자를 입력하면 1인 부담액을 미리 보여 줍니다.';return;}if(!k){pv.textContent='감면받을 사람을 선택하세요.';return;}if(k>=n){pv.textContent='분담자 전원을 감면할 수는 없습니다.';return;}if(!d){pv.textContent='1인당 감면액을 입력하세요.';return;}const mx=maxDiscount(amount,n,k);if(d>mx){pv.textContent=`감면액이 너무 큽니다. 최대 ${fmt(mx)}까지 가능합니다.`;return;}
+  const sp=splitExpense({amount,participants:parts,discountIds:ids,discountAmount:d});const drink=parts.filter(id=>!ids.includes(id)),vals=a=>[...new Set(a.map(id=>sp[id]))].sort((x,y)=>x-y).map(fmt).join('~');pv.textContent=`미리보기: 일반 ${drink.length}명 각 ${vals(drink)} / 감면 ${k}명 각 ${vals(ids)}`;}
+function getSelectedParticipants(){return [...document.querySelectorAll('#participantChecks input:checked')].map(x=>x.value)}
+function clearExpenseForm(){ $('#editId').value='';$('#expenseTitle').value='';$('#expenseAmount').value='';$('#payer').value='';$('#expenseDate').value=today();$('#expenseMemo').value='';document.querySelectorAll('#participantChecks input').forEach(x=>x.checked=false);$('#discountOn').checked=false;$('#discountAmount').value='';renderDiscountChecks([]);$('#addExpenseBtn').textContent='지출 추가';$('#cancelEditBtn').style.display='none';$('#expenseFormTitle').textContent='지출 입력';}
+function addOrUpdateExpense(){const title=$('#expenseTitle').value.trim();const amount=Math.round(Number($('#expenseAmount').value));const payerId=$('#payer').value;const participants=getSelectedParticipants();if(!title)return alert('장소·항목명을 입력하세요.');if(!Number.isFinite(amount)||amount<=0)return alert('금액을 올바르게 입력하세요.');if(!participants.length)return alert('비용을 나눌 사람을 한 명 이상 선택하세요.');let discountIds=[],discountAmount=0;if($('#discountOn').checked){discountIds=getDiscountIds().filter(id=>participants.includes(id));discountAmount=Math.round(Number($('#discountAmount').value));if(!discountIds.length)return alert('감면받을 사람을 선택하세요. 감면하지 않으려면 ‘술 안 마신 사람 감면’ 체크를 해제하세요.');if(discountIds.length>=participants.length)return alert('분담자 전원을 감면할 수는 없습니다. 술 마신 사람이 최소 한 명은 있어야 합니다.');if(!Number.isFinite(discountAmount)||discountAmount<=0)return alert('1인당 감면액을 올바르게 입력하세요.');const mx=maxDiscount(amount,participants.length,discountIds.length);if(discountAmount>mx)return alert(`감면액이 너무 큽니다. 이 항목에서는 1인당 최대 ${fmt(mx)}까지 감면할 수 있습니다.`);}
+const data={id:$('#editId').value||uid(),title,amount,payerId,participants,date:$('#expenseDate').value||'',memo:$('#expenseMemo').value.trim(),discountIds,discountAmount};const idx=state.expenses.findIndex(e=>e.id===data.id);const isNew=idx<0;if(idx>=0)state.expenses[idx]=data;else state.expenses.push(data);save();clearExpenseForm();render();toast(isNew?`‘${title}’ ${fmt(amount)} 추가됨`:`‘${title}’ 수정됨`);}
+function editExpense(id){const e=state.expenses.find(x=>x.id===id);if(!e)return;$('#editId').value=e.id;$('#expenseTitle').value=e.title;$('#expenseAmount').value=e.amount;$('#payer').value=e.payerId;$('#expenseDate').value=e.date||today();$('#expenseMemo').value=e.memo||'';document.querySelectorAll('#participantChecks input').forEach(x=>x.checked=e.participants.includes(x.value));const ad=activeDiscount(e);$('#discountOn').checked=!!ad.d;$('#discountAmount').value=ad.d||'';renderDiscountChecks(ad.ids);$('#addExpenseBtn').textContent='수정 저장';$('#cancelEditBtn').style.display='inline-block';$('#expenseFormTitle').textContent='지출 수정 중: '+e.title;focusExpenseForm();}
+function deleteExpense(id){if(!confirm('이 지출 항목을 삭제하시겠습니까?'))return;state.expenses=state.expenses.filter(e=>e.id!==id);if($('#editId').value===id)clearExpenseForm();save();render();}
+function personName(id){if(!id)return '입력 안 함';return state.people.find(p=>p.id===id)?.name||'(삭제됨)'}
+function activeDiscount(e){const d=Math.max(0,Math.round(Number(e.discountAmount))||0);const ids=(e.discountIds||[]).filter(id=>e.participants.includes(id));if(!d||!ids.length||ids.length>=e.participants.length)return{d:0,ids:[]};return{d,ids};}
+function maxDiscount(amount,n,k){return n-k>0?Math.floor(amount/(n-k)):0}
+// 감면: 전원에게 (총액+감면합계)를 균등 배분한 뒤 감면자에게서 감면액을 빼면 합계가 총액과 정확히 일치. 1원 나머지는 음주자 → 감면자 순으로 배정
+function splitExpense(e){const n=e.participants.length;if(!n)return{};const {d,ids}=activeDiscount(e);const total=e.amount+d*ids.length;const base=Math.floor(total/n),rest=total-base*n,result={};const order=[...e.participants.filter(id=>!ids.includes(id)),...e.participants.filter(id=>ids.includes(id))];order.forEach((id,i)=>result[id]=base+(i<rest?1:0)-(ids.includes(id)?d:0));return result;}
+function calculate(){const totals={};state.people.forEach(p=>totals[p.id]={paid:0,share:0,balance:0});state.expenses.forEach(e=>{if(totals[e.payerId])totals[e.payerId].paid+=e.amount;const parts=splitExpense(e);Object.entries(parts).forEach(([id,v])=>{if(totals[id])totals[id].share+=v;});});Object.values(totals).forEach(x=>x.balance=x.paid-x.share);return totals;}
+function settle(totals){const creditors=[],debtors=[];Object.entries(totals).forEach(([id,v])=>{if(v.balance>0)creditors.push({id,amount:v.balance});if(v.balance<0)debtors.push({id,amount:-v.balance});});creditors.sort((a,b)=>b.amount-a.amount);debtors.sort((a,b)=>b.amount-a.amount);const tx=[];let i=0,j=0;while(i<debtors.length&&j<creditors.length){const amount=Math.min(debtors[i].amount,creditors[j].amount);if(amount>0)tx.push({from:debtors[i].id,to:creditors[j].id,amount});debtors[i].amount-=amount;creditors[j].amount-=amount;if(debtors[i].amount===0)i++;if(creditors[j].amount===0)j++;}return tx;}
+function renderExpenses(){const wrap=$('#expenseTable');if(!state.expenses.length){wrap.innerHTML='<div class="empty">등록된 지출이 없습니다.<br>왼쪽(휴대폰은 ‘입력’ 탭)에서 지출을 추가하세요.</div>';return;}wrap.innerHTML=`<div class="table-wrap"><table class="exp-table"><thead><tr><th>항목</th><th class="money">금액 · 결제자</th><th>분담자</th><th></th></tr></thead><tbody>${state.expenses.map(e=>{const ad=activeDiscount(e);const sub=[e.date,e.memo].filter(Boolean).map(esc).join(' · ');const parts=e.participants.length?e.participants.map(id=>ad.ids.includes(id)?`<span class="badge disc" title="술 안 마심 감면">${esc(personName(id))} −${ad.d.toLocaleString('ko-KR')}</span>`:`<span class="badge">${esc(personName(id))}</span>`).join(' '):'<span class="badge warn">분담자 없음</span>';return `<tr><td><b>${esc(e.title)}</b>${sub?`<div class="muted">${sub}</div>`:''}</td><td class="money"><b>${fmt(e.amount)}</b><div class="muted">${e.payerId?esc(personName(e.payerId))+' 결제':'결제자 입력 안 함'}</div></td><td>${parts}</td><td class="actions expense-actions"><button class="btn small" onclick="editExpense('${e.id}')">수정</button><button class="btn small danger" onclick="deleteExpense('${e.id}')">삭제</button></td></tr>`}).join('')}</tbody></table></div>`;}
+function renderSummary(){const totals=calculate(),totalExpense=state.expenses.reduce((s,e)=>s+e.amount,0),allPaid=state.expenses.every(e=>e.payerId);const tx=allPaid?settle(totals):[];$('#totalExpense').textContent=fmt(totalExpense);$('#peopleCount').textContent=state.people.length+'명';$('#expenseCount').textContent=state.expenses.length+'건';$('#peopleCountChip').textContent=state.people.length+'명';$('#expenseCountChip').textContent=state.expenses.length+'건';$('#mnavList').textContent=state.expenses.length+'건';$('#mnavResult').textContent=fmt(totalExpense);$('#mnavInput').textContent=state.people.length+'명';
+const orphans=state.expenses.filter(e=>!e.participants.length);$('#orphanNote').innerHTML=orphans.length?`<div class="note" style="margin-bottom:12px">분담자가 없는 항목이 ${orphans.length}건 있습니다(${orphans.map(e=>esc(e.title)).join(', ')}). 이 금액은 아무에게도 배분되지 않으므로 ‘수정’에서 분담자를 다시 선택하세요.</div>`:'';
+const box=$('#personSummary');if(!state.people.length){box.innerHTML='<div class="empty">참여자가 없습니다.</div>';}else{box.innerHTML=`<div class="table-wrap"><table class="sum-table"><thead><tr><th>이름</th><th class="money">실제 결제액</th><th class="money">본인 부담액</th><th class="money">정산 결과</th></tr></thead><tbody>${state.people.map(p=>{const v=totals[p.id];const result=allPaid?(v.balance>0?fmt(v.balance)+' 받기':v.balance<0?fmt(-v.balance)+' 보내기':'정산 완료'):'결제자 미입력 항목 있음';return `<tr><td><b>${esc(p.name)}</b></td><td class="money">${fmt(v.paid)}</td><td class="money">${fmt(v.share)}</td><td class="money ${allPaid&&v.balance>0?'positive':allPaid&&v.balance<0?'negative':''}"><b>${result}</b></td></tr>`}).join('')}</tbody></table></div>`;}
+const matrix=$('#burdenMatrix');if(!state.people.length||!state.expenses.length){matrix.innerHTML='<div class="empty">참여자와 지출 항목을 등록하면 표가 표시됩니다.</div>';}else{const personTotals=Object.fromEntries(state.people.map(p=>[p.id,0]));matrix.innerHTML=`<div class="table-wrap"><table style="min-width:${Math.max(650,220+state.people.length*130)}px"><thead><tr><th>항목명</th><th class="money">총금액</th>${state.people.map(p=>`<th class="money">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${state.expenses.map(e=>{const parts=splitExpense(e);state.people.forEach(p=>personTotals[p.id]+=(parts[p.id]||0));return `<tr><td><b>${esc(e.title)}</b><div class="muted">${esc(e.date||'')}</div></td><td class="money"><b>${fmt(e.amount)}</b></td>${state.people.map(p=>`<td class="money">${parts[p.id]?fmt(parts[p.id]):'-'}</td>`).join('')}</tr>`}).join('')}<tr><th>합계</th><th class="money">${fmt(totalExpense)}</th>${state.people.map(p=>`<th class="money">${fmt(personTotals[p.id])}</th>`).join('')}</tr></tbody></table></div>`;}
+const sbox=$('#settlementList');if(!state.expenses.length)sbox.innerHTML='<div class="empty">등록된 지출이 없습니다.</div>';else if(!allPaid)sbox.innerHTML='<div class="note">결제자가 입력되지 않은 항목이 있어 송금 관계는 계산하지 않습니다. 개인별·항목별 부담액은 위 표에서 확인할 수 있습니다.</div>';else sbox.innerHTML=tx.length?tx.map(t=>`<div class="settle"><div><b>${esc(personName(t.from))}</b> <span class="arrow">→</span> <b>${esc(personName(t.to))}</b></div><strong>${fmt(t.amount)}</strong></div>`).join(''):'<div class="empty">송금할 금액이 없습니다.</div>';}
+function render(){const payerVal=$('#payer')?.value;const checked=[...document.querySelectorAll('#participantChecks input:checked')].map(x=>x.value);renderProjects();renderPeople();renderImportPeople();if(payerVal)$('#payer').value=payerVal;const dkeep=getDiscountIds();document.querySelectorAll('#participantChecks input').forEach(x=>x.checked=checked.includes(x.value));renderDiscountChecks(dkeep);renderExpenses();renderSummary();}
+function csvEscape(v){const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function safeFileName(s){return String(s).replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_').slice(0,40)}
+function exportCSV(){const totals=calculate();const rows=[];rows.push(['[프로젝트]',state.name,state.memo||'']);rows.push([]);rows.push(['[지출내역]']);rows.push(['날짜','항목','금액','결제자','분담자','분담인원','감면자','1인당감면액','메모']);state.expenses.forEach(e=>{const ad=activeDiscount(e);rows.push([e.date||'',e.title,e.amount,e.payerId?personName(e.payerId):'',e.participants.map(personName).join('|'),e.participants.length,ad.ids.map(personName).join('|'),ad.d||'',e.memo||''])});rows.push([]);rows.push(['[항목별 개인 부담액]']);rows.push(['항목명','총금액',...state.people.map(p=>p.name)]);const personTotals=Object.fromEntries(state.people.map(p=>[p.id,0]));state.expenses.forEach(e=>{const parts=splitExpense(e);state.people.forEach(p=>personTotals[p.id]+=(parts[p.id]||0));rows.push([e.title,e.amount,...state.people.map(p=>parts[p.id]||0)]);});rows.push(['합계',state.expenses.reduce((s,e)=>s+e.amount,0),...state.people.map(p=>personTotals[p.id])]);rows.push([]);rows.push(['[개인별정산]']);rows.push(['이름','실제결제액','본인부담액','받을금액','보낼금액']);state.people.forEach(p=>{const v=totals[p.id];rows.push([p.name,v.paid,v.share,Math.max(v.balance,0),Math.max(-v.balance,0)]);});if(state.expenses.every(e=>e.payerId)){rows.push([]);rows.push(['[최종송금]']);rows.push(['보내는사람','받는사람','금액']);settle(totals).forEach(t=>rows.push([personName(t.from),personName(t.to),t.amount]));}const csv='﻿'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`경비정산_${safeFileName(state.name)}_${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function buildResultText(){const totals=calculate(),allPaid=state.expenses.every(e=>e.payerId),tx=allPaid?settle(totals):[];let text=`[${state.name}] 경비 정산\n`;if(state.memo)text+=`${state.memo}\n`;text+=`총 지출: ${fmt(state.expenses.reduce((s,e)=>s+e.amount,0))}\n`;const discs=state.expenses.map(e=>({e,ad:activeDiscount(e)})).filter(x=>x.ad.d);if(discs.length)text+='[감면] '+discs.map(x=>`${x.e.title}: ${x.ad.ids.map(personName).join(', ')} 각 ${fmt(x.ad.d)}`).join(' / ')+'\n';text+=`\n[개인별 정산]\n`;state.people.forEach(p=>{const v=totals[p.id];text+=allPaid?`${p.name}: 결제 ${fmt(v.paid)} / 부담 ${fmt(v.share)} / ${v.balance>0?fmt(v.balance)+' 받기':v.balance<0?fmt(-v.balance)+' 보내기':'정산 완료'}\n`:`${p.name}: 부담 ${fmt(v.share)}\n`;});text+='\n[최종 송금]\n';text+=!allPaid?'결제자 미입력 항목이 있어 송금 관계는 계산하지 않았습니다.':tx.length?tx.map(t=>`${personName(t.from)} → ${personName(t.to)}: ${fmt(t.amount)}`).join('\n'):'송금 없음';return text;}
+async function copyResult(){const text=buildResultText();try{await navigator.clipboard.writeText(text);alert('정산 결과를 복사했습니다.');}catch(e){prompt('아래 내용을 복사하세요.',text);}}
+
+/* ---------- 화면 전환·메뉴 (ver1.04) ---------- */
+let toastTimer=null;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);}
+function setMobileTab(tab){document.querySelectorAll('.col').forEach(c=>c.classList.toggle('m-active',c.dataset.pane===tab));document.querySelectorAll('.mnav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(matchMedia('(max-width:699px)').matches)window.scrollTo({top:0});}
+function setListTab(tab){$('#tabExpenses').classList.toggle('active',tab==='expenses');$('#tabMatrix').classList.toggle('active',tab==='matrix');$('#paneExpenses').hidden=tab!=='expenses';$('#paneMatrix').hidden=tab!=='matrix';}
+function focusExpenseForm(){setMobileTab('input');const card=$('#expenseFormTitle').closest('.card');card.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#expenseTitle').focus({preventScroll:true}),250);}
+function closeMenus(except){document.querySelectorAll('details.menu[open]').forEach(d=>{if(d!==except)d.open=false;});}
+document.addEventListener('click',e=>{const m=e.target.closest('details.menu');closeMenus(m);if(e.target.closest('.menu-pop button'))closeMenus();});
+document.querySelectorAll('.mnav button').forEach(b=>b.onclick=()=>setMobileTab(b.dataset.tab));
+$('#tabExpenses').onclick=()=>setListTab('expenses');$('#tabMatrix').onclick=()=>setListTab('matrix');
+$('#printBtn').onclick=()=>setTimeout(()=>window.print(),50);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});
+
+/* ---------- 이벤트 ---------- */
+$('#addPersonBtn').onclick=addPerson;$('#personName').addEventListener('keydown',e=>{if(e.key==='Enter')addPerson()});$('#addExpenseBtn').onclick=addOrUpdateExpense;$('#cancelEditBtn').onclick=clearExpenseForm;$('#allCheckBtn').onclick=()=>{document.querySelectorAll('#participantChecks input').forEach(x=>x.checked=true);renderDiscountChecks();};$('#noneCheckBtn').onclick=()=>{document.querySelectorAll('#participantChecks input').forEach(x=>x.checked=false);renderDiscountChecks();};$('#exportCsvBtn').onclick=exportCSV;$('#copyBtn').onclick=copyResult;
+$('#resetBtn').onclick=()=>{if(confirm(`'${state.name}' 프로젝트의 참여자와 지출 내역을 모두 지우시겠습니까?\n다른 프로젝트는 그대로 유지됩니다.`)){state.people=[];state.expenses=[];save();clearExpenseForm();render();}};
+$('#participantChecks').addEventListener('change',()=>renderDiscountChecks());$('#discountChecks').addEventListener('change',updateDiscountPreview);$('#discountOn').addEventListener('change',updateDiscountPreview);$('#discountAmount').addEventListener('input',updateDiscountPreview);$('#expenseAmount').addEventListener('input',updateDiscountPreview);
+$('#dupProjectBtn').onclick=()=>openProjectModal('dup');$('#importPeopleBtn').onclick=importPeople;
+$('#backupBtn').onclick=backupData;$('#restoreBtn').onclick=()=>$('#restoreFile').click();$('#restoreFile').onchange=e=>onRestoreFile(e.target.files[0]);
+$('#restoreCancelBtn').onclick=closeRestore;$('#restoreMergeBtn').onclick=()=>applyRestore('merge');$('#restoreReplaceBtn').onclick=()=>applyRestore('replace');
+$('#restoreModal').addEventListener('click',e=>{if(e.target.id==='restoreModal')closeRestore();});
+$('#newProjectBtn').onclick=()=>openProjectModal('new');$('#editProjectBtn').onclick=()=>openProjectModal('edit');$('#deleteProjectBtn').onclick=deleteProject;
+$('#projectCancelBtn').onclick=closeProjectModal;$('#projectSaveBtn').onclick=saveProjectModal;
+$('#projectModal').addEventListener('click',e=>{if(e.target.id==='projectModal')closeProjectModal();});
+$('#projectModal').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveProjectModal();}else if(e.key==='Escape')closeProjectModal();});
+load();$('#expenseDate').value=today();render();
+</script>
+</body>
+</html>
