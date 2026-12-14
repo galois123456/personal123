@@ -2,4 +2,7 @@
 window.DRAWER_CONFIG = {
   url: "https://rpivyfmjsuohaaijyalw.supabase.co",
   key: "sb_publishable_iOL0tXEFYJULCsU0z4Ok3Q_3QcvdnEU"
+
+  DRAWER_ID: "personal",
+  GITHUB_REPO: "galois123456/personal123"
 };
