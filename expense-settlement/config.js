@@ -3,5 +3,6 @@
 // ⚠ service_role(또는 secret) 키는 절대 넣지 마세요.
 window.EXPENSE_CONFIG = {
   SUPABASE_URL: 'https://rpivyfmjsuohaaijyalw.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_iOL0tXEFYJULCsU0z4Ok3Q_3QcvdnEU'
+  SUPABASE_ANON_KEY: 'sb_publishable_iOL0tXEFYJULCsU0z4Ok3Q_3QcvdnEU',
+  SHARE_BASE_URL: 'https://personal123.vercel.app/expense-settlement/'
 };
