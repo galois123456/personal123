@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://www.googleapis.com https://accounts.google.com; object-src 'none'; base-uri 'none'; img-src data: blob:"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light"><title>집필용 포토 스튜디오 v1.04</title><style>:root{--ink:#24352f;--muted:#56695f;--line:#dce2da;--soft:#f2f5ef;--teal:#196750;--mint:#e2f0e7;--paper:#fdfdf9;--red:#ca4035;--left:246px;--right:254px;font-family:"Inter","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:14px}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://www.googleapis.com https://accounts.google.com; object-src 'none'; base-uri 'none'; img-src data: blob:"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light"><title>집필용 포토 스튜디오 v1.06</title><style>:root{--ink:#24352f;--muted:#56695f;--line:#dce2da;--soft:#f2f5ef;--teal:#196750;--mint:#e2f0e7;--paper:#fdfdf9;--red:#ca4035;--left:246px;--right:254px;font-family:"Inter","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:14px}
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--paper)}button,input,select,textarea{font:inherit;color:inherit}button{appearance:none;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;white-space:nowrap;line-height:1.4}button:hover:enabled{background:#edf4eb;border-color:#b5c9bb}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #258060;outline-offset:2px}button:disabled{opacity:.39;cursor:default}button.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:700}button.primary:enabled:hover{background:#10573f;color:#fff}button.quiet,button.icon{background:transparent;border-color:transparent}.icon{padding:5px;width:30px;height:30px;flex-shrink:0}.compact{font-size:12px;padding:5px 8px}.active,button.active{background:var(--mint);color:#125d43;border-color:#a9cbb3}button.danger{color:#ad342b}i[data-icon],[data-icon].brand-mark,[data-icon].file-symbol{display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal}svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;display:block}h1,h2,h3,p{margin:0}input[type=checkbox]{accent-color:var(--teal);width:15px;height:15px;vertical-align:middle;flex-shrink:0}input:not([type=checkbox]):not([type=range]):not([type=color]),select,textarea{background:#fff;border:1px solid #cdd6cd;border-radius:6px;min-height:34px;padding:6px 8px;min-width:0}input[type=range]{accent-color:var(--teal);min-width:0;width:100%;height:25px}input[type=color]{width:42px;height:30px;padding:2px;border:1px solid #ccd5cc;background:white;border-radius:6px;cursor:pointer}input:disabled,select:disabled{opacity:.55}textarea{resize:vertical;width:100%;min-height:64px}[hidden]{display:none!important}
 .app-head{height:68px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cdd8ce;background:#fbfcf7}.brand,.brand>div,.head-actions,.panel-head,.panel-head h2,.doc-title,.mini-group,.zoom,.tabs,.presets,.list-options label,.statusbar>span{display:flex;align-items:center}.brand{gap:12px;min-width:0}.brand>div{gap:9px}.brand-mark{background:var(--teal);color:#fff;width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff32}.brand-mark svg{width:26px;height:26px}.brand h1{font-size:20px;letter-spacing:-1.1px;white-space:nowrap}.version{font-size:10px;letter-spacing:.3px;color:var(--muted);font-variant-numeric:tabular-nums}.head-actions{gap:8px}.head-actions button{height:36px}.head-actions .primary{padding:7px 17px}
 #layout{height:calc(100% - 68px);display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);position:relative;isolation:isolate;overflow:hidden}#layout.hide-left{--left:0px}#layout.hide-right{--right:0px}.panel{display:flex;flex-direction:column;min-width:0;background:var(--paper);overflow:hidden}.left-panel{border-right:1px solid var(--line)}.right-panel{border-left:1px solid var(--line)}.panel-head{height:52px;flex-shrink:0;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line)}.panel-head h2{gap:8px;font-size:14px}.count{font-size:11px;background:#e8eee6;border-radius:20px;color:#476850;min-width:21px;text-align:center;padding:2px 5px}.hide-left #leftPanel,.hide-right #rightPanel{visibility:hidden}.list-options{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px 14px;color:var(--muted);font-size:11px}.list-options label{gap:4px}#photoList{flex:1;overflow:auto;padding:0 8px 12px}.list-empty{color:#6c7b70;font-size:12px;line-height:1.65;padding:29px 5px;display:grid;justify-items:center;gap:11px}.list-empty svg{width:31px;height:31px;color:#92a498}.left-foot{padding:12px 13px;border-top:1px solid var(--line)}.left-foot button{width:100%;font-size:12px}.photo-row{display:grid;grid-template-columns:14px 46px minmax(0,1fr);gap:6px;align-items:center;border:1px solid #dce4dc;background:#fff;border-radius:8px;padding:8px 6px;margin-bottom:5px;cursor:pointer}.photo-row.current{border-color:#75a38a;background:#edf5eb;box-shadow:inset 2px 0 var(--teal)}.row-grip{padding:0;width:14px;height:25px;touch-action:none;cursor:grab;border:0;background:transparent;color:#668074}.row-grip svg{width:13px}.row-grip:active{cursor:grabbing}.row-side{display:grid;justify-items:center;gap:2px}.row-side input{width:13px;height:13px;margin:0}.thumb{width:46px;height:46px;object-fit:contain;border:1px solid #dbe1d9;border-radius:4px;background:#f2f2ec}.row-info{min-width:0;display:grid;gap:3px}.orig-name,.row-meta{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.row-info input.name-input{width:100%;font-size:12px;font-weight:650;min-height:25px;padding:2px 4px;background:#ffffffb8}.row-meta .edit-dot{color:var(--teal);font-weight:bold}.row-target{outline:2px dashed var(--teal)}
@@ -122,11 +122,17 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .trashAsk .copyKeep{padding:6px 14px}
 .trashError:not(:empty){margin-top:8px;color:#a5221b}
 #driveMsg.copySuccess{color:var(--teal);margin-top:8px}
+#syncNow{padding:4px 9px;min-height:26px;border-radius:20px;background:#edf5ee;border:1px solid #c4dfcc;font-weight:650;color:#186148;font-size:11px;flex:none}
+#syncNow.pending{color:#8d4700;background:#fff3d8;border-color:#edd099}
+#allSave.pending:after{content:"";background:#ffdd8f;width:6px;height:6px;border-radius:50%}
+.statusbar{gap:5px}#photoStatus{margin-right:auto}
+@media(max-width:650px){.statusbar #photoStatus{display:none}.statusbar #syncNow{max-width:38vw;overflow:hidden;text-overflow:ellipsis}.zoom{gap:1px}.zoom .vsep{display:none}}
+@media(max-width:380px){.zoom .icon{width:25px}#zoomFit{padding:3px}#allSave.pending:after{display:none}}
 </style><script src="/google-config.js"></script><script src="/google-drive.js"></script><script src="/photo-studio/session.js"></script></head>
 <body>
 <header class="app-head">
-  <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><h1>집필용 포토 스튜디오</h1><span class="version">v1.04</span></div><span class="project-tag" id="saveState">프로젝트 여는 중</span></div>
-  <div class="head-actions"><button id="helpBtn" aria-label="사용 안내" class="quiet"><i data-icon="help"></i><span>사용 안내</span></button><button id="projectBtn"><i data-icon="folder"></i><span id="projectLabel">프로젝트</span><b class="menu-caret" aria-hidden="true">▾</b></button><button id="addBtn"><i data-icon="plus"></i><span>사진 추가</span></button><button id="cloudShelf" disabled><span id="cloudText">확인 중</span></button><button id="allSave" class="primary" title="현재 프로젝트의 모든 사진을 Google Drive에 저장"><i data-icon="save"></i><span>전체 저장</span></button><button id="exportBtn" class="primary" disabled><i data-icon="download"></i><span>내보내기</span></button></div>
+  <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><h1>집필용 포토 스튜디오</h1><span class="version">v1.06</span></div><span class="project-tag" id="saveState">프로젝트 여는 중</span></div>
+  <div class="head-actions"><button id="helpBtn" aria-label="사용 안내" class="quiet"><i data-icon="help"></i><span>사용 안내</span></button><button id="projectBtn"><i data-icon="folder"></i><span id="projectLabel">프로젝트</span><b class="menu-caret" aria-hidden="true">▾</b></button><button id="addBtn"><i data-icon="plus"></i><span>사진 추가</span></button><button id="cloudShelf" disabled><span id="cloudText">확인 중</span></button><button id="allSave" class="primary" title="현재 프로젝트를 Google Drive에 저장 · 사진이 없어도 저장 가능"><i data-icon="save"></i><span>전체 저장</span></button><button id="exportBtn" class="primary" disabled><i data-icon="download"></i><span>내보내기</span></button></div>
 </header>
 <main id="layout">
 <aside id="leftPanel" class="panel left-panel" aria-label="사진 목록">
@@ -148,7 +154,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
     <span id="stageHint" hidden></span>
   </div>
   <div class="presets"><span class="strip-label">집필 스타일</span><button data-preset="outline"><i class="preset-sample outline"></i>빨간 테두리</button><button data-preset="highlight"><i class="preset-sample highlight"></i>노란 강조</button><button data-preset="arrow"><i class="preset-sample red-arrow">↗</i>빨간 화살표</button><button data-preset="number"><i class="preset-sample mark">1</i>원형 번호</button></div>
-  <div class="statusbar"><span id="photoStatus"><i data-icon="lock"></i>기기 내 편집</span><div class="zoom"><button id="zoomOut" class="icon" aria-label="축소"><i data-icon="minus"></i></button><button id="zoom100" title="원본 픽셀 100%">100%</button><button id="zoomIn" class="icon" aria-label="확대"><i data-icon="plus"></i></button><span class="vsep"></span><button id="zoomFit" class="compact" title="화면에 맞춤"><i data-icon="fit"></i>맞춤</button></div></div>
+  <div class="statusbar"><button id="syncNow" aria-live="polite">Drive 확인 중</button><span id="photoStatus"><i data-icon="lock"></i>기기 내 편집</span><div class="zoom"><button id="zoomOut" class="icon" aria-label="축소"><i data-icon="minus"></i></button><button id="zoom100" title="원본 픽셀 100%">100%</button><button id="zoomIn" class="icon" aria-label="확대"><i data-icon="plus"></i></button><span class="vsep"></span><button id="zoomFit" class="compact" title="화면에 맞춤"><i data-icon="fit"></i>맞춤</button></div></div>
 </section>
 <aside id="rightPanel" class="panel right-panel" aria-label="속성 패널"><div class="panel-head"><h2><i data-icon="sliders"></i>속성</h2><button id="closeRight" class="icon" title="속성 접기" aria-label="속성 접기"><i data-icon="panelRight"></i></button></div>
 <div id="tabs" class="tabs"><button data-tab="tool" class="active">도구</button><button data-tab="photo">사진</button><button data-tab="layers">개체</button></div><div id="properties"></div></aside>
@@ -4122,8 +4128,8 @@ let db=null,saveTimer=0,dirtySeq=0,completedSeq=0,saveQueue=Promise.resolve(),sw
 const memoryProjects=new Map(),memoryFiles=new Map(),persistedAssets=new Set(),writerId=uid(),baseStyles=clone(styles);
 function requestIDB(req){return new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})}
 function txDone(tx){return new Promise((ok,no)=>{tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error||Error('저장이 중단되었습니다.'))})}
-function projectLabel(s){$('projectLabel').textContent=state.project?.name||'프로젝트';$('projectBtn').title='프로젝트 관리 · '+(state.project?.name||'');$('saveState').textContent=s||(db?'기기 저장됨':'이 탭에 보관 중')}
-function markDirty(){if(!state.project||switching)return;dirtySeq++;projectLabel(db?'기기 저장 대기':'이 탭에 보관 중');clearTimeout(saveTimer);saveTimer=setTimeout(()=>flushSave().catch(()=>{}),400)}
+function projectLabel(s){$('projectLabel').textContent=state.project?.name||'프로젝트';$('projectBtn').title='프로젝트 관리 · '+(state.project?.name||'');showSync();if(s)$('saveState').textContent=s}
+function markDirty(){if(!state.project||switching)return;dirtySeq++;trackEdits();projectLabel();clearTimeout(saveTimer);saveTimer=setTimeout(()=>flushSave().catch(()=>{}),400)}
 function packPhoto(p){return {id:p.id,original:p.original,name:p.name,w:p.w,h:p.h,format:p.format,note:p.note,engine:p.engine,thumb:p.thumb,edited:p.edited,checked:p.checked,type:p.file.type,size:p.file.size,edit:p.edit}}
 function snapshot(){return {id:state.project.id,name:state.project.name,updated:Date.now(),active:state.id,styles:clone(styles),photos:state.items.map(packPhoto),writer:writerId}}
 async function commitProject(record,assets){
@@ -4150,7 +4156,7 @@ async function commitProject(record,assets){
   for(const a of assets){persistedAssets.add(a.id);memoryFiles.delete(a.id)}memoryProjects.delete(record.id);
 }
 async function flushSave(){clearTimeout(saveTimer);if(!state.project)return;const seq=dirtySeq,record=snapshot(),assets=state.items.map(p=>({id:p.id,file:p.file}));
-  saveQueue=saveQueue.catch(()=>{}).then(async()=>{if(seq<=completedSeq)return;try{await commitProject(record,assets);completedSeq=seq;if(state.project?.id===record.id){state.project.readTime=record.updated;if(seq===dirtySeq)projectLabel()}}catch(e){projectLabel('자동 저장 실패');toast(e.name==='QuotaExceededError'?'저장 공간이 부족합니다. 프로젝트 파일로 보관하세요.':e.message);throw e}});return saveQueue
+  saveQueue=saveQueue.catch(()=>{}).then(async()=>{if(seq<=completedSeq)return;try{await commitProject(record,assets);completedSeq=seq;if(state.project?.id===record.id){state.project.readTime=record.updated;if(seq===dirtySeq)projectLabel()}}catch(e){projectLabel('기기 백업 실패');toast(e.name==='QuotaExceededError'?'저장 공간이 부족합니다. 프로젝트 파일로 보관하세요.':e.message);throw e}});return saveQueue
 }
 async function allProjects(){let rows=db?await requestIDB(db.transaction('projects').objectStore('projects').getAll()):[];const by=new Map(rows.map(r=>[r.id,r]));for(const r of memoryProjects.values())by.set(r.id,r);return [...by.values()].sort((a,b)=>b.updated-a.updated)}
 function cleanStyleSet(s){
@@ -4162,28 +4168,78 @@ async function restoreRecord(r,providedFiles=null){switching=true;try{
   const originals=providedFiles||await Promise.all(r.photos.map(p=>memoryFiles.has(p.id)?memoryFiles.get(p.id):db?requestIDB(db.transaction('files').objectStore('files').get(p.id)):null));
   if(!providedFiles&&db)for(const p of r.photos)persistedAssets.add(p.id);if(originals.some(f=>!f))throw Error('프로젝트 원본 사진을 불러오지 못했습니다.');
   releaseCache();state.items=r.photos.map((p,i)=>({...p,file:originals[i] instanceof Blob?originals[i]:new Blob([originals[i]],{type:p.type||''}),undo:[],redo:[],edit:Object.assign(defaultEdit(p.w,p.h),p.edit)}));state.project={id:r.id,name:r.name,readTime:r.updated};changeStyleSet(r.styles);state.id=null;state.selected=null;state.clipboard=null;state.compare=false;state.draft=null;state.cropDraft=null;state.loupeSource=null;state.tool='select';state.tab='tool';fitView();syncTool();refreshList();if(state.items.length)await activate(byId(r.active)?.id||state.items[0].id);else syncCurrent();
-  try{localStorage.setItem('bps-last-project',r.id)}catch(_){}projectLabel();
+  projectLabel();
   }finally{switching=false}
 }
-async function newProject(name){if(state.op||switching)return;await flushSave();const r={id:uid(),name:name.trim()||'새 프로젝트',updated:Date.now(),photos:[],active:null};await restoreRecord(r,[]);markDirty();await flushSave();closeDialog();toast('“'+r.name+'” 프로젝트를 열었습니다.')}
-async function initProjects(){try{const req=indexedDB.open('book-photo-studio-1',1);req.onupgradeneeded=()=>{req.result.createObjectStore('projects',{keyPath:'id'});req.result.createObjectStore('files')};db=await requestIDB(req);db.onversionchange=()=>db.close()}catch(_){db=null}
-  let rows=[];try{rows=await allProjects()}catch(_){db=null}let last;try{last=localStorage.getItem('bps-last-project')}catch(_){}const r=rows.find(x=>x.id===last)||rows[0];
-  if(r){try{await restoreRecord(r);return}catch(e){toast(e.message)}}await newProject('첫 프로젝트')
+async function newProject(name){if(state.op||switching)return;await flushSave();const r={id:uid(),name:name.trim()||'새 프로젝트',updated:Date.now(),photos:[],active:null};await restoreRecord(r,[]);localView();markDirty();await flushSave();closeDialog();toast('“'+r.name+'” 프로젝트를 열었습니다.')}
+async function initProjects(){
+ try{
+  const req=indexedDB.open('book-photo-studio-1',1);
+  req.onupgradeneeded=()=>{req.result.createObjectStore('projects',{keyPath:'id'});req.result.createObjectStore('files')};
+  db=await requestIDB(req);db.onversionchange=()=>{db.close();db=null}
+ }catch(_){db=null}
+ await restoreRecord({id:uid(),name:'새 프로젝트',photos:[],updated:Date.now(),active:null},[]);
+ showSync()
 }
-async function projectHub(){if(state.op||switching){toast('현재 작업이 끝나면 프로젝트를 전환할 수 있습니다.');return}try{await flushSave()}catch(_){}const rows=await allProjects();
-  openDialog('이 기기의 프로젝트','<button id="driveBtn" class="primary" style="width:100%;margin-bottom:12px">Google Drive · 계정 및 저장본 관리</button><div class="actions-list"><div class="project-create"><input id="newProjectName" aria-label="새 프로젝트 이름" placeholder="새 프로젝트 이름" maxlength="100"><button id="newProject" class="primary">'+icon('plus')+'새 프로젝트</button></div></div><div class="project-rows">'+rows.map(r=>'<section class="project-row" data-project="'+esc(r.id)+'"><div class="prj-thumb">'+(r.photos[0]?.thumb?'<img src="'+esc(r.photos[0].thumb)+'" alt="">':icon('folder'))+'</div><div class="prj-info"><strong>'+esc(r.name)+'</strong><small>'+r.photos.length+'장 · '+new Date(r.updated).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</small></div><button data-paction="open" class="compact">'+(r.id===state.project.id?'작업 중':'열기')+'</button><button data-paction="more" class="compact" aria-label="프로젝트 이름 변경 및 삭제">···</button></section>').join('')+'</div><div class="divider-line"></div><h3 class="subhead">프로젝트 파일</h3><p class="hint">원본 사진과 편집 개체를 함께 보관합니다. 프로젝트 파일에는 가리기 전 원본도 들어 있습니다.</p><div class="modal-actions"><button id="openArchive">'+icon('folder')+'프로젝트 파일 열기</button><button id="saveArchive">'+icon('save')+'현재 프로젝트 파일 저장</button></div>');
-  $('newProject').onclick=()=>{const name=$('newProjectName').value.trim();if(!name){$('newProjectName').focus();return}newProject(name).catch(report)};$('newProjectName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('newProject').click()};
-  $('driveBtn').onclick=()=>driveMenu(); $('openArchive').onclick=()=>$('projectPick').click();$('saveArchive').onclick=()=>saveArchive().catch(report);
-  document.querySelectorAll('[data-paction]').forEach(b=>b.onclick=async()=>{const r=rows.find(x=>x.id===b.closest('[data-project]').dataset.project);if(b.dataset.paction==='open'){if(r.id!==state.project.id){await flushSave();await restoreRecord(r)}closeDialog()}else projectOptions(r)});
+async function projectHub(){
+ if(state.op||switching||!state.project)return toast('현재 작업이 끝난 뒤 다시 시도하세요.');
+ openDialog('프로젝트 관리','<div class="driveSummary"><strong>'+esc(statusText())+'</strong><p class="hint">전체 저장을 완료하면 다른 기기에서도 이 작업이 열립니다. '+(db?'기기 백업은 복구할 때만 사용합니다.':'기기 백업을 사용할 수 없습니다.')+'</p></div>'+
+ '<label class="field full">현재 프로젝트 이름<input id="editProjectName" maxlength="100" value="'+esc(state.project.name)+'"></label><div class="modal-actions"><button id="applyProject">이름 적용</button><button id="saveProject" class="primary">전체 저장</button></div>'+
+ '<div class="divider-line"></div><div class="project-create"><input id="newProjectName" aria-label="새 프로젝트 이름" maxlength="100" placeholder="새 프로젝트 이름"><button id="newProject">새로 만들기</button></div>'+
+ '<div class="modal-actions"><button id="backupHub">기기 백업 복구</button><button id="driveBtn" class="primary">Google Drive</button></div><div class="divider-line"></div><p class="hint">프로젝트 ZIP에는 가리기 전 원본이 포함됩니다.</p><div class="modal-actions"><button id="openArchive">ZIP 열기</button><button id="saveArchive">ZIP 다운로드</button></div>');
+ function applyName(){
+  const name=$('editProjectName').value.trim();
+  if(!name){$('editProjectName').focus();return false}
+  if(name!==state.project.name){state.project.name=name;markDirty()}
+  closeDialog();return true
+ }
+ $('applyProject').onclick=applyName;
+ $('editProjectName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)applyName()};
+ $('saveProject').onclick=()=>{if(applyName())setTimeout(()=>saveAll(),100)};
+ $('newProject').onclick=()=>{const n=$('newProjectName').value.trim();if(!n)return $('newProjectName').focus();if(allowReplace())newProject(n).catch(report)};
+ $('newProjectName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('newProject').click()};
+ $('driveBtn').onclick=()=>driveMenu();
+ $('backupHub').onclick=()=>backupHub().catch(report);
+ $('openArchive').onclick=()=>$('projectPick').click();
+ $('saveArchive').onclick=()=>saveArchive().catch(report)
 }
-function projectOptions(r){openDialog('프로젝트 설정','<label class="field full">프로젝트 이름<input id="prjRename" maxlength="100" value="'+esc(r.name)+'"></label><div class="modal-actions"><button id="prjDelete" class="danger">기기에서 삭제</button><button id="prjBack">목록</button><button id="prjNameSave" class="primary">이름 저장</button></div>');$('prjBack').onclick=()=>projectHub().catch(report);$('prjNameSave').onclick=async()=>{const name=$('prjRename').value.trim();if(!name)return;if(r.id===state.project.id){state.project.name=name;markDirty();await flushSave()}else{r.name=name;r.writer=writerId;r.updated=Date.now();if(db){const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(r);await txDone(tx)}else memoryProjects.set(r.id,r)}await projectHub()};$('prjDelete').onclick=()=>{openDialog('프로젝트 삭제','<p>“'+esc(r.name)+'” 프로젝트와 이 기기에 저장한 원본 '+r.photos.length+'장을 삭제할까요? Google Drive 저장본은 유지됩니다.</p><div class="modal-actions"><button id="noDelete">취소</button><button id="yesDelete" class="danger">이 기기에서 삭제</button></div>');$('noDelete').onclick=()=>projectHub().catch(report);$('yesDelete').onclick=async()=>{const active=state.project.id===r.id;if(active){clearTimeout(saveTimer);await flushSave()}if(db){const tx=db.transaction(['projects','files'],'readwrite');tx.objectStore('projects').delete(r.id);for(const p of r.photos)tx.objectStore('files').delete(p.id);await txDone(tx)}memoryProjects.delete(r.id);for(const p of r.photos){memoryFiles.delete(p.id);persistedAssets.delete(p.id)}if(active){state.project=null;const rows=await allProjects();if(rows.length)await restoreRecord(rows[0]);else await newProject('첫 프로젝트')}await projectHub()}}}
+async function backupHub(){
+ if(state.op||switching)return;
+ try{await flushSave()}catch{}
+ const rows=await allProjects();
+ openDialog('기기 백업 복구','<p class="hint">이 브라우저에서 보관하는 복구용 자료입니다. 복구한 내용을 다른 기기에서도 사용하려면 전체 저장을 누르세요.</p><div class="project-rows" id="backupRows"></div><div class="modal-actions"><button id="backupBack">돌아가기</button></div>');
+ $('backupBack').onclick=()=>projectHub().catch(report);
+ if(!rows.length)$('backupRows').textContent='저장된 기기 백업이 없습니다.';
+ for(const r of rows){
+  const el=document.createElement('section');el.className='project-row';
+  el.innerHTML='<div class="prj-info"><strong>'+esc(r.name)+'</strong><small>'+r.photos.length+'장 · '+esc(new Date(r.updated).toLocaleString('ko-KR'))+'</small></div><button class="compact">복구</button><button class="compact danger">삭제</button>';
+  const [load,remove]=el.querySelectorAll('button');
+  load.onclick=async()=>{
+   if(state.op||switching||!allowReplace())return;
+   try{await restoreRecord(r);localView();closeDialog();toast('기기 백업을 복구했습니다. 전체 저장을 눌러 Drive에 반영하세요.')}catch(e){alert(e.message)}
+  };
+  remove.onclick=async()=>{
+   if(!confirm('“'+r.name+'” 기기 백업만 삭제할까요? 작업 화면과 Drive 사본은 유지됩니다.'))return;
+   try{
+    if(db){
+     const tx=db.transaction(['projects','files'],'readwrite'),done=txDone(tx),ps=tx.objectStore('projects'),read=ps.get(r.id);
+     read.onsuccess=()=>{const v=read.result;if(v&&v.updated!==r.updated)return tx.abort();ps.delete(r.id);for(const p of v?.photos||[])tx.objectStore('files').delete(p.id)};
+     await done
+    }
+    memoryProjects.delete(r.id);for(const p of r.photos){memoryFiles.delete(p.id);persistedAssets.delete(p.id)}
+    el.remove();if(!$('backupRows').children.length)$('backupRows').textContent='저장된 기기 백업이 없습니다.'
+   }catch(e){alert('백업이 변경되었거나 삭제할 수 없습니다. 다시 확인하세요.')}
+  };
+  $('backupRows').append(el)
+ }
+}
 function report(e){toast(e?.message||String(e))}
 
 let activation=0;
 function refreshList(){const list=$('photoList');list.innerHTML=state.items.length?'':'<div class="list-empty">'+icon('photos')+'<span>추가한 사진이 여기에 표시됩니다.</span></div>';for(const p of state.items){const row=document.createElement('div');row.className='photo-row';row.dataset.pid=p.id;row.innerHTML='<div class="row-side"><input type="checkbox" class="pick-photo" aria-label="일괄 작업에 선택"><button class="row-grip" title="끌어서 순서 변경" aria-label="순서 변경">'+icon('grip')+'</button></div><img class="thumb" alt=""><div class="row-info"><span class="orig-name"></span><input class="name-input" aria-label="출력 파일명" title="확장자는 저장 형식에 맞춰 붙습니다." spellcheck="false"><span class="row-meta"></span></div><button class="morePhoto" aria-label="사진 옵션" title="사진 편집 및 삭제">⋯</button>';row.querySelector('.morePhoto').setAttribute('aria-label',p.name+' 사진 옵션');list.append(row);updateRow(p)}syncCounts()}
 function updateRow(p){const row=[...$('photoList').children].find(el=>el.dataset.pid===p.id);if(!row)return;row.classList.toggle('current',state.id===p.id);const id=state.items.indexOf(p)+1;row.querySelector('.orig-name').textContent=id+'. '+p.original;row.querySelector('.orig-name').title=p.original;row.querySelector('.thumb').src=p.thumb;row.querySelector('.pick-photo').checked=p.checked;const ip=row.querySelector('.name-input');if(document.activeElement!==ip)ip.value=p.name;row.querySelector('.row-meta').innerHTML=p.w+'×'+p.h+' · '+bytes(p.file.size)+(p.edited||p.name!==stemOf(p.original)?' <span class="edit-dot">· 수정</span>':'')}
 function syncCounts(){const n=state.items.length,s=state.items.filter(p=>p.checked).length;$('count').textContent=n;$('selCount').textContent=s+'장 선택';$('checkAll').checked=n>0&&s===n;$('checkAll').indeterminate=s>0&&s<n;$('checkAll').disabled=!n;$('renameBtn').disabled=!n}
-async function activate(id){const item=byId(id);if(!item)return;const token=++activation;state.id=id;state.activeSource=null;state.selected=null;state.draft=null;state.compare=false;state.loupeSource=null;state.cropDraft=state.tool==='crop'?{...item.edit.crop}:null;fitView();syncCurrent();try{const im=await sourceFor(item);if(token!==activation||state.id!==id)return;state.activeSource=im;requestPaint();markDirty()}catch(e){if(token===activation)toast(item.original+' · '+e.message)}}
+async function activate(id){const item=byId(id);if(!item)return;const token=++activation;state.id=id;state.activeSource=null;state.selected=null;state.draft=null;state.compare=false;state.loupeSource=null;state.cropDraft=state.tool==='crop'?{...item.edit.crop}:null;fitView();syncCurrent();try{const im=await sourceFor(item);if(token!==activation||state.id!==id)return;state.activeSource=im;requestPaint()}catch(e){if(token===activation)toast(item.original+' · '+e.message)}}
 function syncCurrent(){const p=current();$('emptyStage').hidden=!!p;$('docName').textContent=p?p.name:'편집 화면';$('photoStatus').innerHTML=p?'<span>'+p.w+' × '+p.h+' px · '+esc(p.format)+'</span>':icon('lock')+'기기 내 편집';$('exportBtn').disabled=!p;$('compare').disabled=!p;document.querySelectorAll('.photo-row').forEach(r=>r.classList.toggle('current',r.dataset.pid===state.id));document.querySelectorAll('[data-preset],[data-tool]').forEach(b=>b.disabled=!p);syncTool();refreshHistory();properties();syncCounts();requestPaint()}
 async function addFiles(files){if(!state.project||switching)return;const arr=Array.from(files);if(!arr.length)return;const job=startWork('사진 불러오는 중');if(!job)return;const failures=[];let first=state.items.length===0,added=0;try{
   for(let i=0;i<arr.length;i++){if(job.cancel)break;const file=arr[i],name=file.name||'붙여넣은 캡처.png';job.progress(i,arr.length,name);try{const decoded=(!first&&await quickThumbnail(file,name))||await decodeFile(file,name);if(job.cancel){decoded.im?.close?.();break}const {im,w,h,note,engine,format}=decoded;const p={id:uid(),file,original:name,name:stemOf(name)||'사진',w,h,note,engine,format,checked:true,edited:false,thumb:decoded.thumb||thumbFor(im),edit:defaultEdit(w,h),undo:[],redo:[]};state.items.push(p);if(im)cacheSource(p.id,im);added++;if(first){first=false;await activate(p.id)}markDirty();if(added===1||added%5===0)refreshList()}catch(e){failures.push(name+' · '+e.message)}await delay()}
@@ -4201,7 +4257,7 @@ function photoMenu(p){
  $('upOne').disabled=!idx;$('downOne').disabled=idx===n-1;
  const commit=()=>{
   if(state.op||switching||byId(p.id)!==p)return false;
-  p.name=outputStem($('photoName').value);closeDialog();updateRow(p);markDirty();
+  const old=p.name;p.name=outputStem($('photoName').value);closeDialog();updateRow(p);if(p.name!==old)markDirty();
   if(p.id===state.id)$('docName').textContent=p.name;return true
  };
  $('finishOne').onclick=commit;
@@ -4234,7 +4290,7 @@ function photoMenu(p){
 function rowForEvent(e){return byId(e.target.closest('.photo-row')?.dataset.pid)}
 $('photoList').addEventListener('click',e=>{const p=rowForEvent(e);if(!p)return;if(e.target.closest('.morePhoto')){photoMenu(p);return}if(e.target.matches('.pick-photo')){p.checked=e.target.checked;syncCounts();markDirty();return}if(!e.target.closest('.row-grip')&&state.id!==p.id)activate(p.id)});
 $('photoList').addEventListener('input',e=>{if(!e.target.matches('.name-input'))return;const p=rowForEvent(e);p.name=e.target.value;if(p.id===state.id)$('docName').textContent=p.name;markDirty()});
-$('photoList').addEventListener('focusout',e=>{if(!e.target.matches('.name-input'))return;const p=rowForEvent(e);p.name=outputStem(p.name);e.target.value=p.name;updateRow(p);if(p.id===state.id)$('docName').textContent=p.name;markDirty()});
+$('photoList').addEventListener('focusout',e=>{if(!e.target.matches('.name-input'))return;const p=rowForEvent(e);if(!p)return;const old=p.name;p.name=outputStem(p.name);e.target.value=p.name;updateRow(p);if(p.id===state.id)$('docName').textContent=p.name;if(old!==p.name)markDirty()});
 $('photoList').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!e.target.matches('.name-input'))return;e.preventDefault();const inputs=[...$('photoList').querySelectorAll('.name-input')],next=inputs[inputs.indexOf(e.target)+1];if(next){next.focus();next.select();activate(next.closest('.photo-row').dataset.pid)}else e.target.blur()});
 let dragRow=null;
 $('photoList').addEventListener('pointerdown',e=>{const grip=e.target.closest('.row-grip');if(!grip)return;e.preventDefault();dragRow={id:rowForEvent(e).id,target:null};grip.setPointerCapture(e.pointerId)});
@@ -4389,6 +4445,100 @@ async function exportBatch(original){const rows=targetItems($('scope').value),op
  if(job.cancel)break;const name=uniqueName(p.name,ext,used);if(rows.length>1)archive.file(name,await b.arrayBuffer());else single={b,name};n++}catch(e){if(!job.cancel)failures.push(p.original+' · '+e.message)}await delay()}if(job.cancel){toast('내보내기를 취소했습니다.');return}if(n){job.progress(rows.length,rows.length,'저장 파일 준비');if(rows.length>1){const zipped=await makeZip(archive,job);if(!job.cancel)download(zipped,safeName(state.project.name)+(original?'_원본':'_편집본')+'.zip')}else download(single.b,single.name)}if(failures.length)showFailures('내보내기 결과',n,failures);else toast(n+'장 저장 파일을 만들었습니다.')}finally{endWork(job)}}
 function askDialog(title,description,yesLabel){return new Promise(resolve=>{openDialog(title,'<p class="notice">'+esc(description)+'</p><div class="modal-actions"><button id="askNo">취소</button><button id="askYes" class="primary">'+esc(yesLabel)+'</button></div>');let accepted=false;$('modal').addEventListener('close',()=>resolve(accepted),{once:true});$('askNo').onclick=closeDialog;$('askYes').onclick=()=>{accepted=true;closeDialog()}})}
 const cloud=window.PhotoSession;
+// Drive is authoritative. A browser backup is only opened by explicit recovery.
+let remoteID='',observedID='',accountSeen='',syncBusy=false,queuedFile=null,latestTime=0,manualHold=false;
+let remoteDirty=false,notice='',checkAt=0,generation=0;
+const statusText=()=>notice||(remoteDirty?'Drive 미저장':remoteID?'Drive 저장본':cloud?.live()?'새 작업':'로그인 필요');
+function showSync(){
+ const text=statusText(),b=$('syncNow');
+ if(!b)return;
+ b.textContent=queuedFile?'새 저장본 확인':text;
+ b.classList.toggle('pending',remoteDirty||!!queuedFile);
+ b.title='Google Drive 최신 작업 확인 · '+text;
+ $('saveState').textContent=text;
+ $('allSave').classList.toggle('pending',remoteDirty);
+}
+function trackEdits(){
+ remoteDirty=true;notice='';showSync()
+}
+function localView(){
+ generation++;remoteID='';manualHold=true;queuedFile=null;trackEdits()
+}
+function allowReplace(){
+ return !remoteDirty||confirm('Google Drive에 아직 저장하지 않은 변경이 있습니다. 현재 화면을 바꿀까요?\n\n취소 후 전체 저장을 누르면 다른 기기에서도 이어서 작업할 수 있습니다.')
+}
+function acceptDrive(file,manual=false){
+ generation++;remoteID=file.id;remoteDirty=false;notice='';queuedFile=null;manualHold=false;
+ if(!manual||observedID===file.id){observedID=file.id;latestTime=Date.parse(file.createdTime)||0}
+ else manualHold=true;
+ accountSeen=cloud.account;showSync();
+}
+function uploaded(file,seq){
+ if(!file?.id)throw Error('전송 응답을 확인하지 못했습니다. Drive 목록을 확인하세요.');
+ acceptDrive(file);if(seq!==dirtySeq)trackEdits()
+}
+function safeMoment(){
+ return !!state.project&&!switching&&!state.op&&!$('modal').open&&!drag&&!gesture&&!dragRow&&!state.draft&&!state.loupeSource&&!state.compare&&state.tool!=='crop'&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')
+}
+async function latestFile(){
+ const p=new URLSearchParams({q:"trashed=false and appProperties has { key='studio' and value='bps1' }",fields:'nextPageToken,files(id,name,size,createdTime,appProperties)',orderBy:'createdTime desc',pageSize:'5'});
+ for(let i=0;i<8;i++){
+  const data=await (await cloud.request('drive/v3/files?'+p,{cache:'no-store',signal:AbortSignal.timeout(20000)})).json();
+  if(data.files?.length)return data.files[0];
+  if(!data.nextPageToken)return null;
+  p.set('pageToken',data.nextPageToken)
+ }
+ throw Error('Drive 목록을 확인하세요.')
+}
+function fileName(f){return f.name.replace(/_\d{4}-\d\d-\d\d-\d\d-\d\d-\d\d(?:-\d+)?\.bps\.zip$/,'')}
+async function syncLatest(force=false){
+ if(!cloud?.live()){if(force)driveMenu();return}
+ if(syncBusy||!state.project||state.op||switching||$('modal').open)return;
+ if(!force&&(document.hidden||Date.now()-checkAt<3000||!safeMoment()))return;
+ const gen=generation,owner=cloud.account;
+ syncBusy=true;checkAt=Date.now();
+ try{
+  if(!remoteID&&!remoteDirty&&!accountSeen){notice='Drive 확인 중';showSync()}
+  const f=await latestFile();
+  if(gen!==generation||!cloud.live()||owner!==cloud.account)return;
+  if(accountSeen!==owner){observedID='';latestTime=0;accountSeen=owner}
+  notice='';
+  if(!f){
+   if(remoteID){remoteID='';trackEdits()}
+   observedID='';latestTime=0;queuedFile=null;
+   if(force)toast('Drive에 저장된 프로젝트가 없습니다.');return
+  }
+  const time=Date.parse(f.createdTime)||0;
+  if(!force&&time<latestTime){
+   if(!queuedFile)notice='저장본 확인'
+   return
+  }
+  const known=observedID===f.id;
+  if(f.id===remoteID&&!remoteDirty){manualHold=false;observedID=f.id;latestTime=time;queuedFile=null;if(force)toast('현재 화면이 최신 저장본입니다.');return}
+  if(!force&&known&&!queuedFile)return;
+  if(!force&&manualHold&&!observedID){observedID=f.id;latestTime=time;if(remoteID&&remoteID!==f.id)queuedFile=f;return}
+  if(!force&&!safeMoment())return;
+  if(force&&!safeMoment()&&($('modal').open||state.op||switching||drag||gesture))return;
+  if(remoteDirty||manualHold){
+   if(!force){
+    if(f.id!==remoteID&&queuedFile?.id!==f.id){queuedFile=f;toast('Drive에 새 저장본이 있습니다. 현재 작업을 유지했습니다.')}
+    return
+   }
+   if(!confirm('“'+fileName(f)+'” · '+new Date(f.createdTime).toLocaleString('ko-KR')+'\nDrive 최신 저장본을 열까요?'+(remoteDirty?' 현재 화면의 미저장 변경은 교체됩니다.':'')))return;
+  }
+  if(owner!==cloud.account||gen!==generation)return;
+  await getCopy(f,'open',true);
+ }catch(e){notice='Drive 재확인';if(force||!remoteID)toast('Drive 확인 실패 · 연결 상태를 확인하거나 프로젝트에서 기기 백업을 여세요.')}
+ finally{syncBusy=false;showSync()}
+}
+$('syncNow').onclick=()=>syncLatest(true);
+const resumeSync=()=>{if(!document.hidden)syncLatest().catch(report)};
+window.addEventListener('focus',resumeSync);
+window.addEventListener('online',()=>{checkAt=0;resumeSync()});
+document.addEventListener('visibilitychange',resumeSync);
+setInterval(resumeSync,20000);
+window.addEventListener('beforeunload',e=>{if(remoteDirty){e.preventDefault();e.returnValue=''}});
+
 function cloudStatus(){
  const b=$('cloudShelf');
  b.disabled=cloud?.mode==='checking';
@@ -4405,22 +4555,29 @@ function cloudError(e){
 }
 async function saveAll(){
  if(state.op||switching||!state.project)return toast('진행 중인 작업이 끝난 뒤 다시 시도하세요.');
- if(!state.items.length)return toast('먼저 사진을 추가하세요.');
  if(!cloud?.live())return driveMenu(true);
  const pid=state.project.id,recipient=cloud.account;
  const count=state.items.length;
- if(!await askDialog('전체 저장 · '+count+'장','“'+state.project.name+'”의 모든 사진과 편집 정보를 '+cloud.account+' 계정에 새 사본으로 저장합니다. 체크하지 않은 사진과 가리기 전 원본, 위치 정보도 포함될 수 있습니다.','전체 저장'))return;
+ const warning=queuedFile?'다른 기기의 새 저장본이 있습니다. 지금 저장하면 이 작업이 가장 최근 저장본이 됩니다. 이전 사본도 유지됩니다. ':'';
+ const detail=count?'모든 사진과 편집 정보를 저장합니다. 체크하지 않은 사진과 가리기 전 원본, 위치 정보도 포함될 수 있습니다.':'사진이 없어 프로젝트 이름과 편집 스타일 설정을 저장합니다. 이전 저장본의 사진은 그대로 유지됩니다.';
+ if(!await askDialog('전체 저장 · 사진 '+count+'장','“'+state.project.name+'”의 현재 상태를 '+recipient+' 계정에 새 사본으로 저장합니다. '+warning+detail,'전체 저장'))return;
  if(state.project.id!==pid||state.items.length!==count||!cloud.live()||cloud.account!==recipient)return toast('프로젝트 또는 계정이 변경되었습니다. 다시 저장하세요.');
  try{await saveArchive(true)}catch(e){cloudError(e)}
 }
-async function getCopy(f,how){
- if(state.op)return;
+async function getCopy(f,how,automatic=false){
+ if(state.op||switching)return;
+ if(how==='open'&&!automatic&&!allowReplace())return;
+ const captured=dirtySeq,owner=cloud.account;
+
  closeDialog();const j=startWork('Drive에서 다운로드 중');if(!j)return;
  const ctrl=new AbortController();j.abortZip=()=>ctrl.abort();
  try{
   const blob=await (await cloud.request('drive/v3/files/'+encodeURIComponent(f.id)+'?alt=media',{signal:ctrl.signal})).blob();
-  if(j.cancel)return;
-  if(how==='open'){endWork(j);return await openArchive(blob)}
+  if(j.cancel){if(automatic){manualHold=true;queuedFile=f;showSync()}return}
+  if(how==='open'){
+   if(captured!==dirtySeq||!cloud.live()||owner!==cloud.account||$('modal').open||state.draft||drag||gesture){queuedFile=f;showSync();return}
+   endWork(j);return await openArchive(blob,f,automatic)
+  }
   if(how==='zip')return download(blob,f.name);
   const src=await JSZip.loadAsync(await blob.arrayBuffer()),z=new JSZip(),used=new Set();
   const m=JSON.parse(await src.file('project.json').async('string'));
@@ -4434,15 +4591,20 @@ async function getCopy(f,how){
    await delay()
   }
   const out=await makeZip(z,j);if(!j.cancel)download(out,safeName(m.project.name)+'_원본.zip');
- }catch(e){if(!j.cancel)cloudError(e)}finally{endWork(j)}
+ }catch(e){if(!j.cancel){if(automatic){notice='Drive 재확인';checkAt=Date.now()+57000;toast('최신 저장본을 열 수 없습니다. 불러오기에서 저장본을 확인하세요.')}else cloudError(e)}}finally{endWork(j)}
 }
 function driveCopyCard(f,box,msg){
  const name=f.name.replace(/_\d{4}-\d\d-\d\d-\d\d-\d\d-\d\d(?:-\d+)?\.bps\.zip$/,'');
+ const count=f.appProperties?.photoCount;
+ const label=/^\d{1,8}$/.test(count)?(count==='0'?'사진 0장 · 설정만':'사진 '+count+'장'):'';
  const stamp=new Date(f.createdTime).toLocaleString('ko-KR');
  const row=document.createElement('section');row.className='driveCard';
- row.innerHTML='<header class="copyHead"><section><strong>'+esc(name)+'</strong><p class="hint">'+esc(stamp)+' · '+bytes(+f.size)+'</p></section><button class="copyTrash" type="button" aria-expanded="false" aria-label="'+esc(name+' '+stamp+' 저장본 삭제')+'">삭제</button></header><div class="copyTools"><button class="primary" data-save="open">열기</button><button data-save="original">원본 ZIP</button><button data-save="zip">프로젝트 ZIP</button></div><section class="trashAsk" hidden><p>이 저장본만 Google Drive 휴지통으로 옮길까요? 기기 프로젝트와 다른 저장본은 유지됩니다.</p><footer><button type="button" class="copyKeep">취소</button><button type="button" class="copyConfirm">휴지통으로 이동</button></footer><p class="trashError" role="alert"></p></section>';
+ row.innerHTML='<header class="copyHead"><section><strong>'+esc(name)+'</strong>'+(label?'<p class="hint">'+esc(label)+'</p>':'')+'<p class="hint">'+esc(stamp)+' · '+bytes(+f.size)+'</p></section><button class="copyTrash" type="button" aria-expanded="false" aria-label="'+esc(name+' '+stamp+' 저장본 삭제')+'">삭제</button></header><div class="copyTools"><button class="primary" data-save="open">열기</button><button data-save="original">원본 ZIP</button><button data-save="zip">프로젝트 ZIP</button></div><section class="trashAsk" hidden><p>이 저장본만 Google Drive 휴지통으로 옮길까요? 기기 프로젝트와 다른 저장본은 유지됩니다.</p><footer><button type="button" class="copyKeep">취소</button><button type="button" class="copyConfirm">휴지통으로 이동</button></footer><p class="trashError" role="alert"></p></section>';
  const find=sel=>row.querySelector(sel),del=find('.copyTrash'),ask=find('.trashAsk'),keep=find('.copyKeep'),yes=find('.copyConfirm'),err=find('.trashError'),tools=find('.copyTools');
- for(const b of row.querySelectorAll('[data-save]'))b.onclick=()=>getCopy(f,b.dataset.save);
+ for(const b of row.querySelectorAll('[data-save]')){
+  if(count==='0'&&b.dataset.save==='original'){b.disabled=true;b.title='저장된 원본 사진이 없습니다.';continue}
+  b.onclick=()=>getCopy(f,b.dataset.save)
+ }
  const account=cloud.account;
  let busy=false;
  function toggle(on){
@@ -4461,6 +4623,8 @@ function driveCopyCard(f,box,msg){
    if(result.id!==f.id||result.trashed!==true)throw Error('휴지통 이동을 확인하지 못했습니다.');
    const next=row.nextElementSibling||row.previousElementSibling;
    row.remove();
+   if(f.id===remoteID){localView();latestTime=0;observedID=''}
+   if(queuedFile?.id===f.id){queuedFile=null;showSync()}
    if(!box.isConnected||!$('modal').open)return;
    if(!box.children.length&&box.dataset.loaded==='yes')box.textContent='아직 저장된 사본이 없습니다.';
    msg.textContent='“'+name+'” · '+stamp+' 저장본을 휴지통으로 옮겼습니다.';
@@ -4479,8 +4643,8 @@ function driveMenu(saveAfter=false){
  cloudStatus();
  const active=cloud.live();
  openDialog('Google Drive', '<div class="driveSummary"><strong>'+esc(active?cloud.account:state.project.name)+'</strong><p class="hint">'+(active?(cloud.mode==='temporary'?'이번 탭에서만 로그인됨':'로그인 유지 중')+' · '+esc(state.project.name)+' · '+state.items.length+'장':saveAfter?'전체 저장을 위해 Google 계정으로 로그인하세요.':'휴대폰에서 저장한 사진을 같은 Google 계정으로 열 수 있습니다.')+'</p></div>'+
- (active?'<div class="modal-actions"><button id="disconnectDrive">로그아웃</button><button id="driveSave" class="primary">전체 저장</button></div><h3 class="subhead">Google Drive 저장본 · 최신순</h3><p class="hint">열면 기기에 새 프로젝트가 생깁니다. 삭제하면 선택한 사본만 Drive 휴지통으로 이동합니다. 원본 ZIP에는 가리기 전 사진이 포함됩니다.</p><div id="cloudRows">불러오는 중…</div>':
- '<div class="modal-actions"><button class="primary" id="driveLogin">Google 계정으로 로그인</button></div>')+'<p class="hint" id="driveMsg" role="status"></p><p class="hint">로그아웃해도 이 기기의 프로젝트는 남습니다.</p>');
+ (active?'<div class="modal-actions"><button id="disconnectDrive">로그아웃</button><button id="driveSave" class="primary">전체 저장</button></div><h3 class="subhead">Google Drive 저장본 · 최신순</h3><p class="hint">앱을 열면 가장 최근에 전체 저장한 작업이 표시됩니다. 삭제하면 선택한 사본만 Drive 휴지통으로 이동합니다. 원본 ZIP에는 가리기 전 사진이 포함됩니다.</p><div id="cloudRows">불러오는 중…</div>':
+ '<div class="modal-actions"><button class="primary" id="driveLogin">Google 계정으로 로그인</button></div>')+'<p class="hint" id="driveMsg" role="status"></p><p class="hint">기기 백업은 프로젝트 관리에서 복구할 수 있습니다.</p>');
  const msg=$('driveMsg');
  if(!active){
   const btn=$('driveLogin');
@@ -4494,7 +4658,7 @@ function driveMenu(saveAfter=false){
    msg.textContent=!db?'기기 저장소를 열지 못했습니다. 사진 보호를 위해 임시 로그인을 사용합니다.':'로그인 유지용 서버가 설정되지 않았습니다. 임시 로그인은 탭을 닫거나 인증이 만료되면 종료됩니다.';
    btn.disabled=true;
    const ready=()=>{btn.disabled=false;btn.onclick=async()=>{
-    btn.disabled=true;try{await cloud.temporary();if(saveAfter){closeDialog();setTimeout(()=>saveAll(),100)}else driveMenu()}catch(e){btn.disabled=false;msg.textContent=e.message}
+    btn.disabled=true;try{await cloud.temporary();closeDialog();if(saveAfter)setTimeout(()=>saveAll(),100);else setTimeout(()=>syncLatest(),100)}catch(e){btn.disabled=false;msg.textContent=e.message}
    }};
    if(window.google?.accounts?.oauth2)ready();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ready;s.onerror=()=>msg.textContent='Google 로그인 모듈을 불러오지 못했습니다.';document.head.append(s)}
    return
@@ -4503,18 +4667,19 @@ function driveMenu(saveAfter=false){
    btn.disabled=true;
    try{
     await flushSave();
-    sessionStorage.setItem('photo-return',JSON.stringify({save:saveAfter,id:state.project.id}));
-    await cloud.login()
+    sessionStorage.setItem('photo-return',JSON.stringify({save:saveAfter,id:state.project.id,resume:remoteDirty||saveAfter,at:Date.now()}));
+    if(remoteDirty)remoteDirty=false;
+    await cloud.login().catch(e=>{if(dirtySeq)trackEdits();throw e})
    }catch(e){btn.disabled=false;msg.textContent=e.message}
   };return
  }
- $('disconnectDrive').onclick=async()=>{try{await cloud.logout();closeDialog();toast('이 기기에서 로그아웃했습니다.')}catch(e){msg.textContent=e.message}};
+ $('disconnectDrive').onclick=async()=>{try{if(!allowReplace())return;await flushSave();await cloud.logout();closeDialog();generation++;remoteDirty=false;remoteID=observedID=accountSeen=notice='';manualHold=false;latestTime=0;queuedFile=null;await restoreRecord({id:uid(),name:'새 프로젝트',updated:Date.now(),photos:[],active:null},[]);toast('이 기기에서 로그아웃했습니다.')}catch(e){msg.textContent=e.message}};
  $('driveSave').onclick=()=>{closeDialog();setTimeout(()=>saveAll(),100)};
  const box=$('cloudRows');
  (async()=>{
  let page='',total=0;
  do{
- const params=new URLSearchParams({q:"trashed=false and appProperties has { key='studio' and value='bps1' }",fields:'nextPageToken,files(id,name,size,createdTime)',orderBy:'createdTime desc',pageSize:'100'});
+ const params=new URLSearchParams({q:"trashed=false and appProperties has { key='studio' and value='bps1' }",fields:'nextPageToken,files(id,name,size,createdTime,appProperties)',orderBy:'createdTime desc',pageSize:'100'});
  if(page)params.set('pageToken',page);
  const data=await (await cloud.request('drive/v3/files?'+params)).json();
  if(!box.isConnected||!$('modal').open)return;
@@ -4534,32 +4699,40 @@ async function beginCloud(){
  cloudStatus();
  const result=new URLSearchParams(location.search).get('drive');
  if(result)history.replaceState(null,'',location.pathname);
- try{await cloud.start()}catch(e){toast(e.message);return}
- if(result==='ok'&&cloud.live()){
-  let last;try{last=JSON.parse(sessionStorage.getItem('photo-return'));sessionStorage.removeItem('photo-return')}catch{}
-  if(last?.save&&last.id===state.project?.id)saveAll();else driveMenu()
- }else if(result)toast(result==='cancel'?'로그인을 취소했습니다.':'로그인 유지에 실패했습니다. 쿠키와 Google 설정을 확인하세요.');
+ let last;
+ try{if(result)last=JSON.parse(sessionStorage.getItem('photo-return'));sessionStorage.removeItem('photo-return')}catch{}
+ if(last?.resume&&Date.now()-last.at<900000&&!remoteDirty&&db){
+  try{
+   const r=await requestIDB(db.transaction('projects').objectStore('projects').get(last.id));
+   if(r&&!remoteDirty){await restoreRecord(r);localView()}
+  }catch{toast('로그인 전 작업을 기기 백업에서 확인하세요.')}
+ }
+ try{await cloud.start()}catch(e){notice='연결 재확인';showSync();toast(e.message);return}
+ showSync();
+ if(result==='ok'&&cloud.live()&&last?.save&&last.id===state.project.id){await saveAll();return}
+ if(result&&result!=='ok')toast('Google 로그인을 다시 확인하세요.');
+ if(cloud.live()){checkAt=0;await syncLatest()}
 }
-async function uploadDrive(blob,title,job){
+async function uploadDrive(blob,title,job,count){
  const name=safeName(title)+'_'+new Date(Date.now()+32400000).toISOString().slice(0,23).replace(/[:T.]/g,'-')+'.bps.zip';
  const ctrl=new AbortController();job.abortZip=()=>ctrl.abort();
  $('workText').textContent='Google Drive에 업로드 중…';
  const parent=await cloud.appFolder('photo-studio','집필용 포토 스튜디오',ctrl.signal);
- const r=await cloud.request('upload/drive/v3/files?uploadType=resumable',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','X-Upload-Content-Type':'application/zip','X-Upload-Content-Length':String(blob.size)},body:JSON.stringify({name,parents:[parent],appProperties:{studio:'bps1'}})});
+ const r=await cloud.request('upload/drive/v3/files?uploadType=resumable&fields=id,createdTime,name',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','X-Upload-Content-Type':'application/zip','X-Upload-Content-Length':String(blob.size)},body:JSON.stringify({name,parents:[parent],appProperties:{studio:'bps1',photoCount:String(count)}})});
  const dest=r.headers.get('Location');
  if(!dest||new URL(dest).origin!=='https://www.googleapis.com')throw Error('Drive 업로드 주소를 확인할 수 없습니다.');
  const done=await new Promise((ok,no)=>{
  const xhr=new XMLHttpRequest();xhr.open('PUT',dest);xhr.setRequestHeader('Content-Type','application/zip');
  xhr.upload.onprogress=e=>{if(e.lengthComputable){const pct=Math.round(100*e.loaded/e.total);$('workProgress').max=100;$('workProgress').value=pct;$('workText').textContent='Drive에 전체 저장 중 · '+pct+'%'}};
  xhr.onerror=()=>no(Error('전송 중 연결이 끊겼습니다. Drive 저장본을 확인하세요.'));
- xhr.onabort=()=>no(Error('취소됨'));xhr.onload=()=>ok({status:xhr.status,ok:xhr.status>=200&&xhr.status<300});
+ xhr.onabort=()=>no(Error('취소됨'));xhr.onload=()=>{let file;try{file=JSON.parse(xhr.responseText)}catch{}ok({status:xhr.status,ok:xhr.status>=200&&xhr.status<300,file})};
  if(job.cancel)return no(Error('취소됨'));job.abortZip=()=>xhr.abort();xhr.send(blob)
  });
  if(!done.ok)throw Error('Drive 저장 실패 ('+done.status+'). 용량과 연결을 확인하세요.');
- $('workProgress').value=100;toast('전체 저장 완료 · '+title+' · '+new Date().toLocaleTimeString('ko-KR'))
+ $('workProgress').value=100;toast('전체 저장 완료 · '+title+' · '+new Date().toLocaleTimeString('ko-KR'));return done.file
 }
 
-async function saveArchive(cloud=false){const r=snapshot(),rows=state.items.slice();r.photos.forEach(p=>p.edit=clone(p.edit));closeDialog();const job=startWork('프로젝트 파일 저장');if(!job)return;try{const z=new JSZip();for(const [i,p] of rows.entries()){if(job.cancel)return;job.progress(i,rows.length,p.name);z.file('originals/'+p.id,await p.file.arrayBuffer());await delay()}z.file('project.json',JSON.stringify({app:'BookPhotoStudio',version:1,project:r}));const b=await makeZip(z,job);if(!job.cancel){if(cloud)await uploadDrive(b,r.name,job);else download(b,safeName(r.name)+'.bps.zip')}}finally{endWork(job)}}
+async function saveArchive(cloud=false){const seq=dirtySeq,r=snapshot(),rows=state.items.slice();r.photos.forEach(p=>p.edit=clone(p.edit));closeDialog();const job=startWork('프로젝트 파일 저장');if(!job)return;try{const z=new JSZip();for(const [i,p] of rows.entries()){if(job.cancel)return;job.progress(i,rows.length,p.name);z.file('originals/'+p.id,await p.file.arrayBuffer());await delay()}z.file('project.json',JSON.stringify({app:'BookPhotoStudio',version:1,project:r}));const b=await makeZip(z,job);if(!job.cancel){if(cloud)uploaded(await uploadDrive(b,r.name,job,r.photos.length),seq);else download(b,safeName(r.name)+'.bps.zip')}}finally{endWork(job)}}
 function archiveEditor(p){
   const e=defaultEdit(p.w,p.h),v=p.edit,c=v.crop,number=(n,lo,hi)=>Math.min(hi,Math.max(lo,Number.isFinite(Number(n))?Number(n):lo));
   function rect(r){if(!r||!['x','y','w','h'].every(k=>Number.isFinite(r[k]))||r.w<=0||r.h<=0)throw Error('잘못된 이미지 영역입니다.');return {x:r.x,y:r.y,w:r.w,h:r.h}}
@@ -4577,14 +4750,18 @@ function archiveEditor(p){
     if(o.type==='loupe')o.source=rect(src.source);return o
   });return e
 }
-async function openArchive(file){if(!file||state.op)return;const name=state.project?.name;closeDialog();const job=startWork('프로젝트 파일 열기');if(!job)return;try{await flushSave();const z=await JSZip.loadAsync(await file.arrayBuffer()),part=z.file('project.json');if(!part)throw Error('집필용 포토 스튜디오 프로젝트 파일을 선택하세요.');const manifest=JSON.parse(await part.async('string')),r=manifest.project;if(manifest.app!=='BookPhotoStudio'||manifest.version!==1||!r||!Array.isArray(r.photos))throw Error('지원하지 않는 프로젝트 파일입니다.');const blobs=[],idMap=new Map();r.styles=cleanStyleSet(r.styles);for(const [i,p] of r.photos.entries()){if(job.cancel)return;job.progress(i,r.photos.length,p.original);saneSize(p.w,p.h);if(!p.edit||!Array.isArray(p.edit.objects)||!p.edit.crop||typeof p.original!=='string')throw Error('사진 편집 정보가 손상되었습니다.');p.edit=archiveEditor(p);const f=z.file('originals/'+p.id);if(!f)throw Error(p.original+' 원본이 누락되었습니다.');blobs.push(new Blob([await f.async('arraybuffer')],{type:p.type||''}));const old=p.id;p.id=uid();idMap.set(old,p.id);if(!p.thumb?.startsWith('data:image/png;base64,'))p.thumb='';p.name=safeName(p.name);await delay()}if(job.cancel)return;r.active=idMap.get(r.active);r.id=uid();const existing=new Set((await allProjects()).map(q=>q.name));let base=String(r.name||'가져온 프로젝트'),candidate=base,n=1;while(existing.has(candidate))candidate=base+' (가져오기 '+(n++)+')';r.name=candidate;r.updated=Date.now();await restoreRecord(r,blobs);markDirty();await flushSave();toast('“'+r.name+'” 프로젝트를 열었습니다.')}catch(e){openDialog('프로젝트 열기 결과',hint(esc(e.message)+(name?'<br>기존 프로젝트 · '+esc(name):'')))}finally{endWork(job)}}
+async function openArchive(file,remote=null,automatic=false){if(!file||state.op||switching)return;if(!remote&&!allowReplace())return;const before=dirtySeq,owner=cloud?.account;const name=state.project?.name;closeDialog();const job=startWork('프로젝트 파일 열기');if(!job)return;try{await flushSave().catch(()=>{});const z=await JSZip.loadAsync(await file.arrayBuffer()),part=z.file('project.json');if(!part)throw Error('집필용 포토 스튜디오 프로젝트 파일을 선택하세요.');const manifest=JSON.parse(await part.async('string')),r=manifest.project;if(manifest.app!=='BookPhotoStudio'||manifest.version!==1||!r||!Array.isArray(r.photos))throw Error('지원하지 않는 프로젝트 파일입니다.');const blobs=[],idMap=new Map();r.styles=cleanStyleSet(r.styles);for(const [i,p] of r.photos.entries()){if(job.cancel)return;job.progress(i,r.photos.length,p.original);saneSize(p.w,p.h);if(!p.edit||!Array.isArray(p.edit.objects)||!p.edit.crop||typeof p.original!=='string')throw Error('사진 편집 정보가 손상되었습니다.');p.edit=archiveEditor(p);const f=z.file('originals/'+p.id);if(!f)throw Error(p.original+' 원본이 누락되었습니다.');blobs.push(new Blob([await f.async('arraybuffer')],{type:p.type||''}));const old=p.id;p.id=uid();idMap.set(old,p.id);if(!p.thumb?.startsWith('data:image/png;base64,'))p.thumb='';p.name=safeName(p.name);await delay()}if(job.cancel)return;r.active=idMap.get(r.active);r.id=uid();r.name=String(r.name||'가져온 프로젝트').slice(0,100);r.updated=Date.now();
+ if(dirtySeq!==before||(remote&&(!cloud.live()||owner!==cloud.account||$('modal').open||state.draft||drag||gesture))){if(remote)queuedFile=remote;showSync();return}
+ await restoreRecord(r,blobs);
+ if(remote)acceptDrive(remote,!automatic);else{localView();markDirty();await flushSave().catch(()=>{})}
+ toast('“'+r.name+'” 프로젝트를 열었습니다.')}catch(e){openDialog('프로젝트 열기 결과',hint(esc(e.message)+(name?'<br>기존 프로젝트 · '+esc(name):'')))}finally{endWork(job)}}
 
 function smallLayout(){return matchMedia('(max-width:1000px)').matches}
 function showPanel(side){const l=$('layout');if(smallLayout()){l.classList.remove('mobile-left','mobile-right');l.classList.add('mobile-'+side)}else l.classList.remove('hide-'+side);requestPaint()}
 function hidePanels(){const l=$('layout');l.classList.remove('mobile-left','mobile-right');requestPaint()}
 function fold(side){if(smallLayout())hidePanels();else $('layout').classList.add('hide-'+side);requestPaint()}
 function applyPreset(name){const type=name==='arrow'?'arrow':name==='number'?'number':'rect';if(name==='outline')Object.assign(styles.rect,{stroke:'#e23830',strokeOn:true,strokeAlpha:100,strokeW:4,fillOn:false});if(name==='highlight')Object.assign(styles.rect,{strokeOn:false,fill:'#ffdf26',fillOn:true,fillAlpha:32});if(name==='arrow')Object.assign(styles.arrow,{stroke:'#df382f',strokeAlpha:100,strokeW:5,head:'end',headSize:23});if(name==='number')Object.assign(styles.number,{numberFill:'#ce3d33',numberText:'#ffffff',numberStroke:'#b53028'});setTool(type);markDirty()}
-function help(){const exp=availableOut.map(k=>k==='jpg'?'JPEG':k.toUpperCase()).join(' · ');openDialog('사용 안내와 지원 형식','<h3 class="subhead">책에 넣을 캡처 편집하기</h3><ol class="help-list"><li>상단 폴더 버튼에서 프로젝트를 만들거나 이전 프로젝트를 엽니다. 사진과 편집 내용은 프로젝트별로 이 브라우저에 자동 저장됩니다. 상단 전체 저장은 체크 여부와 관계없이 현재 프로젝트의 원본과 편집 정보를 Google Drive에 새 사본으로 저장합니다. 다른 기기에서는 같은 계정으로 로그인한 후 불러오기를 누르세요. 사진 오른쪽 ⋯에서 이름 변경, 이동, 복제, 삭제가 가능합니다.</li><li>사진 추가 또는 붙여넣기로 캡처를 모읍니다. 목록 왼쪽 손잡이를 끌어 순서를 바꾸고, 이름 칸에서 Enter로 다음 사진을 편집합니다.</li><li>아래 집필 스타일을 선택해 사진에 표시합니다. 선택 도구로 개체를 눌러 위치와 모양을 다시 조절합니다.</li><li>내보내기에서 적용 대상과 출력 형식을 선택합니다. 두 장 이상은 한글 이름을 유지한 ZIP으로 저장됩니다.</li></ol><h3 class="subhead">이미지 형식</h3><div class="table-wrap"><table><thead><tr><th>형식</th><th>열기</th><th>편집본 출력</th><th>범위</th></tr></thead><tbody>'+[
+function help(){const exp=availableOut.map(k=>k==='jpg'?'JPEG':k.toUpperCase()).join(' · ');openDialog('사용 안내와 지원 형식','<h3 class="subhead">책에 넣을 캡처 편집하기</h3><ol class="help-list"><li>상단 폴더 버튼에서 프로젝트를 만들거나 이전 프로젝트를 엽니다. 로그인하면 Google Drive의 최신 저장본을 자동으로 엽니다. 브라우저의 백업은 복구용입니다. 기기를 바꾸기 전에 전체 저장 완료를 확인하세요. 상단 전체 저장은 체크 여부와 관계없이 현재 프로젝트의 원본과 편집 정보를 Google Drive에 새 사본으로 저장합니다. 사진이 없으면 프로젝트 이름과 편집 스타일 설정을 저장합니다. 다른 기기에서는 같은 계정으로 로그인한 후 불러오기를 누르세요. 사진 오른쪽 ⋯에서 이름 변경, 이동, 복제, 삭제가 가능합니다.</li><li>사진 추가 또는 붙여넣기로 캡처를 모읍니다. 목록 왼쪽 손잡이를 끌어 순서를 바꾸고, 이름 칸에서 Enter로 다음 사진을 편집합니다.</li><li>아래 집필 스타일을 선택해 사진에 표시합니다. 선택 도구로 개체를 눌러 위치와 모양을 다시 조절합니다.</li><li>내보내기에서 적용 대상과 출력 형식을 선택합니다. 두 장 이상은 한글 이름을 유지한 ZIP으로 저장됩니다.</li></ol><h3 class="subhead">이미지 형식</h3><div class="table-wrap"><table><thead><tr><th>형식</th><th>열기</th><th>편집본 출력</th><th>범위</th></tr></thead><tbody>'+[
  ['PNG · JPEG','기본 디코더',exp,'PNG 투명 배경 유지'],['WebP · GIF · BMP','기본 디코더',exp,'애니메이션은 첫 정지 프레임'],['AVIF','기본 → 내장 디코더',exp,'대표 정지 프레임 · 코덱 프로필에 따라 다름'],['HEIC · HEIF','기본 → 내장 libheif',exp,'아이폰 대표 정지 사진 · SDR 편집 · Live Photo의 MOV는 별도'],['TIFF','내장 UTIF',exp,'첫 이미지 · 지원 압축/색상 형식에 한함'],['DNG · NEF · CR2 · CR3 · ARW 등','내장 JPEG 미리보기 추출',exp,'미리보기가 들어 있는 파일만 · 편집 가능한 크기는 사진 정보에 표시']
  ].map(r=>'<tr>'+r.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="hint">이름만 바꾼 원본 사본은 입력 파일의 바이트와 확장자를 유지합니다. 일반 편집본은 표시용 색상과 8비트 픽셀로 합성됩니다.</p><div class="divider-line"></div><h3 class="subhead">조작과 저장</h3><p class="hint">두 손가락 또는 휠로 확대 · 스페이스를 누르고 드래그해 이동 · 방향키 1px / Shift+방향키 10px · Ctrl/⌘ Z 실행 취소 · Ctrl/⌘ C/V 개체 복사·붙여넣기 · Delete 개체 삭제. 텍스트와 파일명 입력 중에는 입력칸의 편집 기능을 사용합니다.</p><p class="note">PC에서는 이 HTML을 브라우저로 열고, 아이패드에서는 정적 웹 주소를 Safari로 여세요. 브라우저 또는 파일 위치를 옮길 때는 프로젝트 파일로 저장해 가져갈 수 있습니다. 프로젝트 파일과 원본 사본에는 가리기 전 내용이 들어 있습니다.</p><details><summary>오픈소스 라이선스</summary><pre class="licenses" id="licenseBody"></pre></details>',true);$('licenseBody').textContent=$('licenseData').textContent}
 async function demo(){const c=canvas(2000,1180),g=ctx2(c);g.fillStyle='#f8f6ee';g.fillRect(0,0,c.width,c.height);g.fillStyle='#204b3b';g.fillRect(0,0,2000,95);g.font='bold 34px sans-serif';g.fillStyle='#fff';g.fillText('원고 작업실',65,61);g.fillStyle='#e2eade';g.fillRect(0,95,380,1085);g.fillStyle='#4c6654';g.font='26px sans-serif';['작업 목록','원고 관리','이미지 자료','내보내기'].forEach((t,i)=>g.fillText(t,54,192+i*92));g.fillStyle='#fff';g.fillRect(458,162,1440,912);g.fillStyle='#315442';g.font='bold 56px sans-serif';g.fillText('수업 자료 편집',535,295);g.fillStyle='#789281';g.font='27px sans-serif';g.fillText('2장  ·  활동지 초안',540,367);g.fillStyle='#c8d7c8';g.fillRect(540,404,1240,2);g.fillStyle='#435448';g.font='bold 30px sans-serif';g.fillText('기본 정보',540,479);g.font='27px sans-serif';g.fillText('담당자',542,562);g.fillText('이메일',542,657);g.fillStyle='#edf2eb';g.fillRect(750,509,910,65);g.fillRect(750,605,910,65);g.fillStyle='#3a5042';g.fillText('예시 작성자',775,552);g.fillText('writer@example.org',775,649);g.fillStyle='#527f61';g.fillRect(1410,863,288,83);g.fillStyle='#fff';g.font='bold 30px sans-serif';g.fillText('변경 사항 저장',1452,916);const b=await toBlob(c,'image/png');await addFiles([new File([b],'예제_원고_설정.png',{type:'image/png'})])}
