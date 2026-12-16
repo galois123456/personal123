@@ -13,7 +13,8 @@ module.exports=async function handler(req,res){
  res.setHeader('Referrer-Policy','no-referrer');
  res.setHeader('X-Content-Type-Options','nosniff');
  const reply=(status,x)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(x))};
- const back=msg=>{res.statusCode=303;res.setHeader('Location','/photo-studio/?drive='+msg);res.end()};
+ let landing='/photo-studio/';
+ const back=msg=>{res.statusCode=303;res.setHeader('Location',landing+'?drive='+msg);res.end()};
  const secret=process.env.GOOGLE_CLIENT_SECRET?.trim();
  if(req.headers.host!==new URL(ORIGIN).host||!secret)return reply(503,{configured:false});
  const url=new URL(req.url,ORIGIN),q=url.searchParams;
@@ -41,6 +42,7 @@ module.exports=async function handler(req,res){
  const session=v=>cookie(SESSION,seal(SESSION,v,ttl),ttl);
  if(req.method==='GET'){
   const flow=read(LOGIN);
+  if(flow?.office===true)landing='/office-studio/';
   if(!flow||!flow.state||flow.state!==q.get('state'))return back('expired');
   res.setHeader('Set-Cookie',cookie(LOGIN,'',0));
   if(!q.get('code'))return back('cancel');
@@ -59,7 +61,7 @@ module.exports=async function handler(req,res){
  }
  if(action==='login'){
   const state=random(),verifier=random();
-  res.setHeader('Set-Cookie',cookie(LOGIN,seal(LOGIN,{state,verifier},600),600));
+  res.setHeader('Set-Cookie',cookie(LOGIN,seal(LOGIN,{state,verifier,office:q.get('app')==='office'},600),600));
   const params=new URLSearchParams({client_id:CLIENT,redirect_uri:CALLBACK,response_type:'code',scope:SCOPE,access_type:'offline',prompt:'select_account consent',state,code_challenge_method:'S256',code_challenge:enc(createHash('sha256').update(verifier).digest())});
   return reply(200,{url:'https://accounts.google.com/o/oauth2/v2/auth?'+params});
  }
