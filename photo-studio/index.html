@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src https://www.googleapis.com https://accounts.google.com; object-src 'none'; base-uri 'none'; img-src data: blob:"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light"><title>집필용 포토 스튜디오 v1.01</title><style>:root{--ink:#24352f;--muted:#56695f;--line:#dce2da;--soft:#f2f5ef;--teal:#196750;--mint:#e2f0e7;--paper:#fdfdf9;--red:#ca4035;--left:246px;--right:254px;font-family:"Inter","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:14px}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src https://www.googleapis.com https://accounts.google.com; object-src 'none'; base-uri 'none'; img-src data: blob:"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light"><title>집필용 포토 스튜디오 v1.02</title><style>:root{--ink:#24352f;--muted:#56695f;--line:#dce2da;--soft:#f2f5ef;--teal:#196750;--mint:#e2f0e7;--paper:#fdfdf9;--red:#ca4035;--left:246px;--right:254px;font-family:"Inter","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:14px}
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--paper)}button,input,select,textarea{font:inherit;color:inherit}button{appearance:none;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;white-space:nowrap;line-height:1.4}button:hover:enabled{background:#edf4eb;border-color:#b5c9bb}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #258060;outline-offset:2px}button:disabled{opacity:.39;cursor:default}button.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:700}button.primary:enabled:hover{background:#10573f;color:#fff}button.quiet,button.icon{background:transparent;border-color:transparent}.icon{padding:5px;width:30px;height:30px;flex-shrink:0}.compact{font-size:12px;padding:5px 8px}.active,button.active{background:var(--mint);color:#125d43;border-color:#a9cbb3}button.danger{color:#ad342b}i[data-icon],[data-icon].brand-mark,[data-icon].file-symbol{display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal}svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;display:block}h1,h2,h3,p{margin:0}input[type=checkbox]{accent-color:var(--teal);width:15px;height:15px;vertical-align:middle;flex-shrink:0}input:not([type=checkbox]):not([type=range]):not([type=color]),select,textarea{background:#fff;border:1px solid #cdd6cd;border-radius:6px;min-height:34px;padding:6px 8px;min-width:0}input[type=range]{accent-color:var(--teal);min-width:0;width:100%;height:25px}input[type=color]{width:42px;height:30px;padding:2px;border:1px solid #ccd5cc;background:white;border-radius:6px;cursor:pointer}input:disabled,select:disabled{opacity:.55}textarea{resize:vertical;width:100%;min-height:64px}[hidden]{display:none!important}
 .app-head{height:68px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cdd8ce;background:#fbfcf7}.brand,.brand>div,.head-actions,.panel-head,.panel-head h2,.doc-title,.mini-group,.zoom,.tabs,.presets,.list-options label,.statusbar>span{display:flex;align-items:center}.brand{gap:12px;min-width:0}.brand>div{gap:9px}.brand-mark{background:var(--teal);color:#fff;width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff32}.brand-mark svg{width:26px;height:26px}.brand h1{font-size:20px;letter-spacing:-1.1px;white-space:nowrap}.version{font-size:10px;letter-spacing:.3px;color:var(--muted);font-variant-numeric:tabular-nums}.head-actions{gap:8px}.head-actions button{height:36px}.head-actions .primary{padding:7px 17px}
 #layout{height:calc(100% - 68px);display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);position:relative;isolation:isolate;overflow:hidden}#layout.hide-left{--left:0px}#layout.hide-right{--right:0px}.panel{display:flex;flex-direction:column;min-width:0;background:var(--paper);overflow:hidden}.left-panel{border-right:1px solid var(--line)}.right-panel{border-left:1px solid var(--line)}.panel-head{height:52px;flex-shrink:0;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line)}.panel-head h2{gap:8px;font-size:14px}.count{font-size:11px;background:#e8eee6;border-radius:20px;color:#476850;min-width:21px;text-align:center;padding:2px 5px}.hide-left #leftPanel,.hide-right #rightPanel{visibility:hidden}.list-options{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px 14px;color:var(--muted);font-size:11px}.list-options label{gap:4px}#photoList{flex:1;overflow:auto;padding:0 8px 12px}.list-empty{color:#6c7b70;font-size:12px;line-height:1.65;padding:29px 5px;display:grid;justify-items:center;gap:11px}.list-empty svg{width:31px;height:31px;color:#92a498}.left-foot{padding:12px 13px;border-top:1px solid var(--line)}.left-foot button{width:100%;font-size:12px}.photo-row{display:grid;grid-template-columns:14px 46px minmax(0,1fr);gap:6px;align-items:center;border:1px solid #dce4dc;background:#fff;border-radius:8px;padding:8px 6px;margin-bottom:5px;cursor:pointer}.photo-row.current{border-color:#75a38a;background:#edf5eb;box-shadow:inset 2px 0 var(--teal)}.row-grip{padding:0;width:14px;height:25px;touch-action:none;cursor:grab;border:0;background:transparent;color:#668074}.row-grip svg{width:13px}.row-grip:active{cursor:grabbing}.row-side{display:grid;justify-items:center;gap:2px}.row-side input{width:13px;height:13px;margin:0}.thumb{width:46px;height:46px;object-fit:contain;border:1px solid #dbe1d9;border-radius:4px;background:#f2f2ec}.row-info{min-width:0;display:grid;gap:3px}.orig-name,.row-meta{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.row-info input.name-input{width:100%;font-size:12px;font-weight:650;min-height:25px;padding:2px 4px;background:#ffffffb8}.row-meta .edit-dot{color:var(--teal);font-weight:bold}.row-target{outline:2px dashed var(--teal)}
@@ -19,10 +19,10 @@ dialog{inset:0;padding:0;width:min(620px,94vw);max-width:96vw;max-height:90vh;ma
 .licenses{font-size:10px;white-space:pre-wrap;max-height:230px;overflow:auto;background:#f3f6f0;padding:7px}
 
 .menu-caret{font-size:9px;color:#617565}.paper-arrow{font-size:0!important;width:18px;height:2px;background:#bd493c;transform:rotate(-18deg)!important;left:68px!important;top:58px!important}.paper-arrow:before{content:"";width:6px;height:6px;border-left:2px solid #bd493c;border-bottom:2px solid #bd493c;position:absolute;left:0;top:-3px;transform:rotate(45deg)}
-</style><script src="./google-config.js"></script></head>
+</style><script src="/google-config.js"></script><script src="/google-drive.js"></script></head>
 <body>
 <header class="app-head">
-  <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><h1>집필용 포토 스튜디오</h1><span class="version">v1.01</span></div><span class="project-tag" id="saveState">프로젝트 여는 중</span></div>
+  <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><h1>집필용 포토 스튜디오</h1><span class="version">v1.02</span></div><span class="project-tag" id="saveState">프로젝트 여는 중</span></div>
   <div class="head-actions"><button id="helpBtn" class="quiet"><i data-icon="help"></i><span>사용 안내</span></button><button id="projectBtn"><i data-icon="folder"></i><span id="projectLabel">프로젝트</span><b class="menu-caret" aria-hidden="true">▾</b></button><button id="addBtn"><i data-icon="plus"></i><span>사진 추가</span></button><button id="exportBtn" class="primary" disabled><i data-icon="download"></i><span>내보내기</span></button></div>
 </header>
 <main id="layout">
@@ -4245,16 +4245,10 @@ async function exportBatch(original){const rows=targetItems($('scope').value),op
  const job=startWork('내보내는 중');if(!job)return;const archive=new JSZip(),used=new Set(),failures=[];let n=0,single;try{for(const [i,p] of rows.entries()){if(job.cancel)break;job.progress(i,rows.length,p.name);try{let b,ext;if(original){b=p.file;ext=extOf(p.original)||'bin'}else{ext=opt.ext;const out=cached?.id===p.id&&cached.key===JSON.stringify(opt)?cached.out:await encodePhoto(p,await sourceFor(p),opt,()=>job.cancel);b=out.blob}
  if(job.cancel)break;const name=uniqueName(p.name,ext,used);if(rows.length>1)archive.file(name,await b.arrayBuffer());else single={b,name};n++}catch(e){if(!job.cancel)failures.push(p.original+' · '+e.message)}await delay()}if(job.cancel){toast('내보내기를 취소했습니다.');return}if(n){job.progress(rows.length,rows.length,'저장 파일 준비');if(rows.length>1){const zipped=await makeZip(archive,job);if(!job.cancel)download(zipped,safeName(state.project.name)+(original?'_원본':'_편집본')+'.zip')}else download(single.b,single.name)}if(failures.length)showFailures('내보내기 결과',n,failures);else toast(n+'장 저장 파일을 만들었습니다.')}finally{endWork(job)}}
 function askDialog(title,description,yesLabel){return new Promise(resolve=>{openDialog(title,'<p class="notice">'+esc(description)+'</p><div class="modal-actions"><button id="askNo">취소</button><button id="askYes" class="primary">'+esc(yesLabel)+'</button></div>');let accepted=false;$('modal').addEventListener('close',()=>resolve(accepted),{once:true});$('askNo').onclick=closeDialog;$('askYes').onclick=()=>{accepted=true;closeDialog()}})}
-let driveToken='',expires=0,account='';
-const clientID=window.PHOTO_GOOGLE_CLIENT_ID?.trim();
-function connected(){return driveToken&&Date.now()<expires}
-async function driveFetch(path,opts={}){
- if(!connected())throw Error('Google에 다시 로그인하세요.');
- const r=await fetch('https://www.googleapis.com/'+path,{...opts,headers:{...opts.headers,Authorization:'Bearer '+driveToken}});
- if(r.status===401)driveToken='';
- if(!r.ok){const err=await r.json().catch(()=>({}));throw Error(err.error?.message||'Google Drive 요청 실패 ('+r.status+')')}
- return r;
-}
+let account='';
+const clientID=window.DrawerDrive&&window.DRAWER_GOOGLE_CLIENT_ID;
+const connected=()=>window.DrawerDrive?.connected();
+const driveFetch=(...args)=>window.DrawerDrive.request(...args);
 function driveMenu(){
  if(state.op||switching||!state.project)return;
  const active=connected();
@@ -4264,21 +4258,17 @@ function driveMenu(){
  const msg=$('driveMsg');
  if(!active){
  const btn=$('driveLogin');
- if(!clientID||location.protocol==='file:'){btn.disabled=true;msg.textContent='배포 주소에서 실행하고 photo-studio/google-config.js에 Google 웹 클라이언트 ID를 입력하세요. 현재 출처 '+location.origin;return}
+ if(!clientID||location.protocol==='file:'){btn.disabled=true;msg.textContent='배포 주소에서 실행하고 google-config.js에 Google 웹 클라이언트 ID를 입력하세요. 현재 출처 '+location.origin;return}
  btn.disabled=true;
  const ready=()=>{btn.disabled=false;btn.onclick=()=>{
  btn.disabled=true;msg.textContent='계정을 선택하세요.';
  const fail=()=>{btn.disabled=false;msg.textContent='로그인이 완료되지 않았습니다. 팝업 허용 및 Google 설정을 확인하세요.'};
- try{google.accounts.oauth2.initTokenClient({client_id:clientID,scope:'https://www.googleapis.com/auth/drive.file',include_granted_scopes:false,error_callback:fail,callback:async t=>{
- if(!t.access_token)return fail();
- driveToken=t.access_token;expires=Date.now()+(Number(t.expires_in)-60)*1000;
- try{account=(await (await driveFetch('drive/v3/about?fields=user(emailAddress)')).json()).user.emailAddress||'Google Drive';if(msg.isConnected&&$('modal').open)driveMenu()}catch(e){driveToken='';fail();msg.textContent=e.message}
- }}).requestAccessToken({prompt:'select_account'})}catch{fail()}
+ DrawerDrive.login().then(email=>{account=email;if(msg.isConnected&&$('modal').open)driveMenu()}).catch(e=>{fail();msg.textContent=e.message});
  }};
  if(window.google?.accounts?.oauth2)ready();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ready;s.onerror=()=>msg.textContent='Google 로그인 모듈을 불러오지 못했습니다.';document.head.append(s)}
  return;
  }
- $('disconnectDrive').onclick=()=>{driveToken='';account='';driveMenu()};
+ $('disconnectDrive').onclick=()=>{DrawerDrive.logout();account='';driveMenu()};
  $('driveSave').onclick=async()=>{
  if(await askDialog('Google Drive에 저장',account+' 계정에 가리기 전 원본 사진과 메타데이터까지 업로드합니다. 계속할까요?','사본 저장'))saveArchive(true).catch(report)
  };
@@ -4310,7 +4300,8 @@ async function uploadDrive(blob,title,job){
  const name=safeName(title)+'_'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.bps.zip';
  const ctrl=new AbortController();job.abortZip=()=>ctrl.abort();
  $('workText').textContent='Google Drive에 업로드 중…';
- const r=await driveFetch('upload/drive/v3/files?uploadType=resumable',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','X-Upload-Content-Type':'application/zip','X-Upload-Content-Length':String(blob.size)},body:JSON.stringify({name,appProperties:{studio:'bps1'}})});
+ const parent=await DrawerDrive.appFolder('photo-studio','집필용 포토 스튜디오',ctrl.signal);
+ const r=await driveFetch('upload/drive/v3/files?uploadType=resumable',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','X-Upload-Content-Type':'application/zip','X-Upload-Content-Length':String(blob.size)},body:JSON.stringify({name,parents:[parent],appProperties:{studio:'bps1'}})});
  const dest=r.headers.get('Location');
  if(!dest||new URL(dest).origin!=='https://www.googleapis.com')throw Error('Drive 업로드 주소를 확인할 수 없습니다.');
  const done=await fetch(dest,{method:'PUT',signal:ctrl.signal,headers:{'Content-Type':'application/zip'},body:blob});
