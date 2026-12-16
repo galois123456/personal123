@@ -1,0 +1,1 @@
+window.PHOTO_GOOGLE_CLIENT_ID = '';
