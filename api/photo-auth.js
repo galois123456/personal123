@@ -42,7 +42,8 @@ module.exports=async function handler(req,res){
  const session=v=>cookie(SESSION,seal(SESSION,v,ttl),ttl);
  if(req.method==='GET'){
   const flow=read(LOGIN);
-  if(flow?.office===true)landing='/office-studio/';
+  if(flow?.doc===true)landing='/doc-all-in-one/';
+  else if(flow?.office===true)landing='/office-studio/';
   if(!flow||!flow.state||flow.state!==q.get('state'))return back('expired');
   res.setHeader('Set-Cookie',cookie(LOGIN,'',0));
   if(!q.get('code'))return back('cancel');
@@ -61,7 +62,7 @@ module.exports=async function handler(req,res){
  }
  if(action==='login'){
   const state=random(),verifier=random();
-  res.setHeader('Set-Cookie',cookie(LOGIN,seal(LOGIN,{state,verifier,office:q.get('app')==='office'},600),600));
+  res.setHeader('Set-Cookie',cookie(LOGIN,seal(LOGIN,{state,verifier,office:q.get('app')==='office',doc:q.get('app')==='doc'},600),600));
   const params=new URLSearchParams({client_id:CLIENT,redirect_uri:CALLBACK,response_type:'code',scope:SCOPE,access_type:'offline',prompt:'select_account consent',state,code_challenge_method:'S256',code_challenge:enc(createHash('sha256').update(verifier).digest())});
   return reply(200,{url:'https://accounts.google.com/o/oauth2/v2/auth?'+params});
  }
@@ -76,3 +77,4 @@ module.exports=async function handler(req,res){
   return reply(200,{active:true,access_token:a.access_token,expires_in:a.expires_in});
  }catch{return reply(502,{error:'retry'})}
 };
+
