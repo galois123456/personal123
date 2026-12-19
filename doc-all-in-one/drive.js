@@ -8,19 +8,18 @@ const DocDrive=(()=>{
  const err=e=>UI.toast(e.message||String(e),'err',5500);
  function paint(){
   const live=connectedNow();
-  for(const id of ['docGoogle','homeLogin']){
+  for(const id of ['docGoogle']){
    const b=el(id);if(!b)continue;
-   b.title=live?session.account+' · Google Drive':label();
+   b.title=label();
    b.setAttribute('aria-label',b.title);b.classList.toggle('signed',live);
    b.querySelector('span').textContent=label();
   }
-  if(el('docWho'))el('docWho').textContent=live?session.account:'로그인하면 다른 기기에서도 저장한 문서를 열 수 있습니다.';
   if(connected&&!live&&el('docShelf')){el('docShelf').replaceChildren();el('docShelf').textContent='로그인이 종료되었습니다. 창을 닫고 다시 연결하세요.'}
   connected=live;
  }
  async function refresh(show=false){
   if(!session)return;
-  try{await session.start();if(show)UI.toast(connectedNow()?'로그인 완료 · '+session.account:'로그인 상태를 확인할 수 없습니다. 쿠키 설정을 확인하세요.',connectedNow()?'ok':'err')}
+  try{await session.start();if(show)UI.toast(connectedNow()?'로그인 완료':'로그인 상태를 확인할 수 없습니다. 쿠키 설정을 확인하세요.',connectedNow()?'ok':'err')}
   catch(e){if(show)err(e)}
   finally{paint()}
  }
@@ -44,7 +43,6 @@ const DocDrive=(()=>{
  function init(){
   if(started)return;started=true;
   el('docGoogle').onclick=show;
-  el('homeLogin').onclick=show;
   window.addEventListener('doc-session',paint);
   window.addEventListener('storage',e=>{
    if(e.key==='docaio.auth.callback'&&e.newValue){
@@ -156,7 +154,7 @@ const DocDrive=(()=>{
      const fmt=formats[Number(select.value)];
      const ext=fmt.id.split('-')[0];
      const update=doc.cloudRef?.account===account&&canonical(field.value+'.'+ext)===canonical(doc.cloudRef.name);
-     hint.textContent=(update?'현재 Drive 저장본을 업데이트합니다.':'새 파일로 저장합니다.')+(fmt.hint?' · '+fmt.hint:'')+(fmt.id==='xlsx'?' · 값과 수식 위주로 저장됩니다.':'');
+     hint.textContent=(update?'현재 Drive 저장본을 업데이트합니다.':'새 파일로 저장합니다.')+(fmt.hint?' · '+fmt.hint:'')+(fmt.id==='xlsx'?' · 기본 서식과 수식을 저장합니다. 기존 차트는 원본 서식 유지로 저장하세요.':'');
     };
     field.oninput=select.onchange=explain;explain();
     el('toDrive').onclick=()=>{

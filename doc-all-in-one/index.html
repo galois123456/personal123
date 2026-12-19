@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="문서 올인원">
 <meta name="theme-color" content="#1c2333">
-<title>Doc All in One · 멀티 문서 편집기 ver1.03</title>
+<title>Doc All in One ver1.04</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/400.css">
@@ -132,7 +132,7 @@ body.compact #btnPrint{display:none}
 .drop .big{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:700}
 .drop .big svg{width:20px;height:20px}
 .drop p{color:var(--muted);margin:10px 0 0;font-size:13px}
-.newgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 8px}
+.newgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0 8px}
 .newcard{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
 .newcard:hover{border-color:#b9c4e8;box-shadow:0 2px 10px rgba(30,50,110,.08)}
 .newcard .ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
@@ -243,9 +243,9 @@ body.compact #btnPrint{display:none}
 .sh-ch .rz{position:absolute;right:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:2;touch-action:none}
 .sh-rows{position:absolute;left:0;top:24px}
 .sh-row{position:absolute;left:0;display:flex;height:24px}
-.sh-rh{position:sticky;left:0;z-index:2;flex:0 0 auto;background:#f3f4f7;border-right:1px solid #c9ced8;border-bottom:1px solid #e1e4ea;font-size:12px;color:#4a5160;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+.sh-rh{position:sticky;left:0;z-index:2;flex:0 0 auto;background:#f3f4f7;border-right:1px solid #c9ced8;border-bottom:1px solid #cbd0d7;font-size:12px;color:#4a5160;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
 .sh-rh.sel{background:#dfe6fb;color:#1f43c9;font-weight:700}
-.sh-c{flex:0 0 auto;border-right:1px solid #e3e6ec;border-bottom:1px solid #e3e6ec;padding:0 4px;font-size:13px;line-height:23px;white-space:nowrap;overflow:hidden;text-overflow:clip;color:#111;background:#fff}
+.sh-c{flex:0 0 auto;border-right:1px solid #cbd0d7;border-bottom:1px solid #cbd0d7;padding:0 4px;font-size:13px;line-height:23px;white-space:nowrap;overflow:hidden;text-overflow:clip;color:#111;background:#fff}
 .sh-c.num{text-align:right}
 .sh-c.err{color:#c0392b}
 .sh-c.insel{background:#e8eeff}
@@ -372,12 +372,12 @@ body.viewer.night .pdf-scroll{background:#d9dce1}
 #docGoogle{border:1px solid #62708c;color:white;background:#303b53;font-size:13px}
 #docGoogle.signed{border-color:#479487;background:#195b53}
 .docG{font:bold 16px Arial;color:#305fd5;background:white;display:inline-grid;place-items:center;border-radius:50%;width:21px;height:21px;flex-shrink:0}
-.docWelcome,.docAccount,.docFile{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.docWelcome{margin:0 0 18px;padding:14px 18px;background:#fff;border:1px solid var(--line2);border-radius:14px}
-.docWelcome small,.docFile small,#docShelf small,#driveHint{color:var(--muted);display:block;font-size:12px;line-height:1.5;margin:4px 0 0}
-.docWelcome div,.docFile div,.docAccount strong{min-width:0;overflow-wrap:anywhere}
-#homeLogin{background:var(--accent);color:white;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:10px 15px;border-radius:9px;font-weight:650}
-#homeLogin.signed{background:#126b55}
+.docAccount,.docFile{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+.docFile small,#docShelf small,#driveHint{color:var(--muted);display:block;font-size:12px;line-height:1.5;margin:4px 0 0}
+.docFile div,.docAccount strong{min-width:0;overflow-wrap:anywhere}
+
+
 #docShelf .btn{flex-shrink:0;min-height:37px;font-size:13px}
 .docAccount{padding:6px 0 10px}
 .docForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
@@ -388,7 +388,42 @@ body.viewer.night .pdf-scroll{background:#d9dce1}
 @media(max-width:1030px){#topbar .brand .ver,#docGoogle span{display:none}#topbar .tbtn{padding:0 8px}}
 @media(max-width:910px){#topbar .brand b,#topbar .tbtn .lbl{display:none}#topbar{gap:4px;padding-inline:6px}}
 @media(max-width:570px){#topbar .brand,#topbar .tbsp{display:none}#topbar{justify-content:space-between;gap:1px}#topbar .tbtn{padding:0 4px;flex:1;justify-content:center;min-width:0;height:38px}
-.docWelcome{align-items:stretch;flex-direction:column;padding:13px}.docWelcome button{justify-content:center}.docForm{grid-template-columns:1fr}.docForm input,.docForm select{font-size:16px}.docFile{flex-wrap:wrap;gap:6px}.docFile div{flex-basis:100%}#docRows{max-height:35dvh}}
+.docForm{grid-template-columns:1fr}.docForm input,.docForm select{font-size:16px}.docFile{flex-wrap:wrap;gap:6px}.docFile div{flex-basis:100%}#docRows{max-height:35dvh}}
+.ed-text.on{display:flex;flex-direction:column;background:#fff}
+.ed-text textarea.src{border:0;outline:0;resize:none;background:white;color:#20232a;font:16px/1.55 Consolas,'SFMono-Regular',Menlo,'Malgun Gothic',monospace;letter-spacing:0;tab-size:4;border-radius:0;width:100%;min-height:0;flex:1;padding:12px 16px;overflow:auto;white-space:pre;user-select:text;-webkit-user-select:text}
+.ed-text textarea.soft{white-space:pre-wrap;overflow-wrap:anywhere}
+.source-search{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 12px;background:#f6f8fc;border-bottom:1px solid #d9dfe9;font-size:13px}
+.source-search[hidden]{display:none}
+.source-search input:not([type=checkbox]){width:155px;max-width:42vw;border:1px solid #c7cedb;border-radius:6px;padding:6px;background:#fff}
+.source-search button,.mix-actions button,.lab-pick{border:1px solid #d6dce7;border-radius:7px;background:#fff;padding:6px 10px;font-size:13px;color:#26344b;cursor:pointer}
+.source-search button:hover,.mix-actions button:hover,.lab-pick:hover{background:#edf2ff;border-color:#a7baff}
+.mix-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.dual-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dual-fields label{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.dual-fields input,.dual-fields select{min-width:0;width:100%;padding:8px;border:1px solid #c7cedb;background:white;border-radius:7px}
+.dual-fields input[type=color]{padding:3px;height:34px}
+.modal .help-small{font-size:12px;color:#5d687f;margin:8px 0;line-height:1.6}
+@media(max-width:540px){.newgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.newcard{padding:10px 8px;gap:7px}.newcard .ico{flex-shrink:0}.newcard span b{font-size:13px}}
+.sl-stage.bg-selected{outline:2px solid #4972dc;outline-offset:3px}
+.bg-preview{position:relative;margin:0 auto 16px;max-width:100%;overflow:hidden;box-shadow:0 0 0 1px #cbd3df,0 3px 14px #0a326217;border-radius:6px}
+.bg-preview .sl-slide{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0}
+.bg-box [hidden]{display:none!important}
+.bg-box .mix-actions{margin:12px 0}
+.bg-box button.swatch{min-width:36px;height:30px;flex:1;border:1px solid #3333}
+.bg-box .drop-img{margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bg-box .drop-img input{max-width:100%}
+.bg-box select{padding:7px;background:#fff;border-radius:6px;border:1px solid #cbd3df}
+@supports not (inset:0){
+  .ed,#welcome,.modal-bg,.busy,.doc-scroll,.sh-wrap,.sl-wrap,.sl-el .txb,.sl-el.ph-empty .txb::before,.sl-show,.pdf-scroll,.pdf-page canvas.pc,.pdf-page .ov,.pdf-page .ov svg,#vnight,.sl-view{top:0;right:0;bottom:0;left:0}
+}
+#toolbar:not(.compact) .tbrow.main .tbg{max-width:100%;flex-wrap:wrap}
+#toolbar:not(.compact){max-height:41vh;overflow-y:auto}
+#toolbar:not(.compact) .tbrow.main{row-gap:4px}
+#toolbar .ib[aria-pressed=true]{background:var(--accent-w);color:#2147bc}
+.ed-sheet .sh-bin{user-select:none;-webkit-user-select:none}
+.ed-sheet .sh-editor{user-select:text;-webkit-user-select:text}
+@media (max-width:540px){.wl .newcard:last-child{grid-column:1/-1}.wl .newcard>span:last-child{min-width:0;white-space:normal}.wl .newcard>.ico{width:32px;height:32px}.wl .newcard>span>span{font-size:11px}}
+
 </style>
 <script>
 (()=>{
@@ -402,15 +437,15 @@ body.viewer.night .pdf-scroll{background:#d9dce1}
  if(code!=='ok')window.addEventListener('load',()=>UI.toast('Google 로그인을 완료하지 못했습니다. 다시 시도하세요.','err'));
 })();
 </script>
-<script src="/doc-all-in-one/session.js"></script>
-<script src="/doc-all-in-one/drive.js"></script>
+<script src="/doc-all-in-one/session.js?v=104"></script>
+<script src="/doc-all-in-one/drive.js?v=104"></script>
 </head>
 <body>
 <div id="app">
   <header id="topbar">
     <div class="brand">
       <svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2a3347"/><rect x="14" y="12" width="26" height="34" rx="3" fill="#4f7cff"/><rect x="24" y="20" width="26" height="34" rx="3" fill="#fff"/><path d="M30 30h14M30 36h14M30 42h9" stroke="#1c2333" stroke-width="3" stroke-linecap="round"/></svg>
-      <b>Doc All in One</b><span class="ver">ver1.03</span>
+      <b>Doc All in One</b><span class="ver">ver1.04</span>
     </div>
     <button class="tbtn" id="btnTools" title="편집 메뉴 펼치기·접기" aria-expanded="false"></button>
     <span class="tbsp"></span>
@@ -1741,7 +1776,7 @@ const DocModel = (() => {
         }
         if (n.classList && n.classList.contains('eq')) {
           const r = n.getBoundingClientRect();
-          out.push(Object.assign({ eq: { script: n.getAttribute('data-script') || n.textContent, size: parseFloat(n.getAttribute('data-size')) || 0, w: r.width, h: r.height } }, runStyle(n, block)));
+          out.push(Object.assign({ eq: { latex: n.dataset.latex === '1', display: n.dataset.mode === 'display', script: n.getAttribute('data-script') || n.textContent, size: parseFloat(n.getAttribute('data-size')) || 0, w: r.width, h: r.height } }, runStyle(n, block)));
           continue;
         }
         if (n.classList && n.classList.contains('img-missing')) continue;
@@ -1907,6 +1942,7 @@ const DocModel = (() => {
       if (r.br) { s += '  \n'; continue; }
       if (r.tab) { s += '\t'; continue; }
       if (r.img) { s += `![그림](${r.img.src})`; continue; }
+      if (r.eq && r.eq.latex) { const d=r.eq.display?'$$':'$'; s+=d+r.eq.script+d; continue; }
       if (r.eq) { s += '`' + r.eq.script + '`'; continue; }
       let t = (r.text || '').replace(/([*_`\\[\]])/g, '\\$1');
       if (!t.trim()) { s += t; continue; }
@@ -2632,8 +2668,8 @@ const HwpEq = (() => {
     const script = el.getAttribute('data-script') || '';
     if (!katexLib) { el.textContent = script; el.classList.add('raw'); return false; }
     try {
-      const tex = '\\displaystyle ' + toLatex(script);
-      katexLib.render(tex, el, { throwOnError: true, strict: 'ignore', displayMode: false, trust: false });
+      const tex = el.dataset.latex==='1' ? ((el.dataset.mode==='display'?'\\displaystyle ':'')+script) : '\\displaystyle ' + toLatex(script);
+      katexLib.render(tex, el, { throwOnError: true, strict: 'ignore', displayMode: false, trust: false, maxSize: 30, maxExpand: 1000 });
       el.classList.remove('raw');
       el.title = script;
       return true;
@@ -2646,7 +2682,7 @@ const HwpEq = (() => {
 })();
 
 /* ===== 공통: 아이콘·UI·라이브러리·앱 ===== */
-const APP_VER = '1.03';
+const APP_VER = '1.04';
 const P = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICON = {
   open: P('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
@@ -2708,7 +2744,7 @@ const ICON = {
   moon: P('<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>'),
   sun: P('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>')
 };
-const KIND = { doc: { name: '문서', color: 'var(--k-doc)', icon: 'doc' }, sheet: { name: '스프레드시트', color: 'var(--k-sheet)', icon: 'sheet' }, slide: { name: '프레젠테이션', color: 'var(--k-slide)', icon: 'slide' }, pdf: { name: 'PDF', color: 'var(--k-pdf)', icon: 'pdf' } };
+const KIND = { text: {name:'텍스트',color:'#596579',icon:'text'}, doc: { name: '문서', color: 'var(--k-doc)', icon: 'doc' }, sheet: { name: '스프레드시트', color: 'var(--k-sheet)', icon: 'sheet' }, slide: { name: '프레젠테이션', color: 'var(--k-slide)', icon: 'slide' }, pdf: { name: 'PDF', color: 'var(--k-pdf)', icon: 'pdf' } };
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, attrs = {}, html) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'style' && typeof attrs[k] === 'object') Object.assign(e.style, attrs[k]); else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] != null) e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; };
 const isIOS = /iP(ad|hone|od)/.test(navigator.platform) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -2961,6 +2997,7 @@ const Store = {
 /* ---------- 파일 형식 판별 ---------- */
 async function detectFormat(name, u8) {
   const ext = (name.split('.').pop() || '').toLowerCase();
+  if (['txt','md','markdown','htm','html','xhtml','mht'].includes(ext)) return {kind:'text',fmt:ext};
   const m = (...b) => b.every((v, i) => u8[i] === v);
   if (m(0x25, 0x50, 0x44, 0x46)) return { kind: 'pdf', fmt: 'pdf' };
   if (m(0x89, 0x50, 0x4E, 0x47) || m(0xFF, 0xD8, 0xFF) || m(0x47, 0x49, 0x46) || (m(0x52, 0x49, 0x46, 0x46) && u8[8] === 0x57)) return { kind: 'image', fmt: 'image' };
@@ -2986,13 +3023,13 @@ async function detectFormat(name, u8) {
     return { kind: null, error: '지원하지 않는 ZIP 기반 형식입니다.' };
   }
   if (['csv', 'tsv'].includes(ext)) return { kind: 'sheet', fmt: ext };
-  if (['html', 'htm', 'xhtml', 'mht'].includes(ext)) return { kind: 'doc', fmt: 'html' };
-  if (['md', 'markdown'].includes(ext)) return { kind: 'doc', fmt: 'md' };
+
+
   if (['xls', 'xlsx', 'xlsm', 'ods', 'numbers'].includes(ext)) return { kind: 'sheet', fmt: ext };
   // 텍스트로 보이면 TXT
   let bin = 0; const n = Math.min(u8.length, 4000);
   for (let i = 0; i < n; i++) { const c = u8[i]; if (c === 0 && !(u8[0] === 0xFF || u8[0] === 0xFE)) bin++; }
-  if (bin === 0) return { kind: 'doc', fmt: 'txt' };
+  if (bin === 0) return { kind: 'text', fmt: 'txt' };
   if (ext === 'hwp') return { kind: null, error: 'HWP 3.0 이하 구버전 파일이거나 손상된 파일입니다.' };
   return { kind: null, error: '지원하지 않는 파일 형식입니다.' };
 }
@@ -3062,6 +3099,7 @@ const App = {
     $('#fileInput').onchange = e => { const fs = Array.from(e.target.files || []); e.target.value = ''; App.openFiles(fs); };
     $('#btnNew').onclick = e => UI.menu(e.currentTarget, [
       { icon: 'doc', label: '새 문서', hint: 'HWPX·DOCX', action: () => App.newDoc('doc') },
+      { icon: 'text', label: '새 텍스트', hint: 'TXT·MD·HTML', action: () => App.newDoc('text') },
       { icon: 'sheet', label: '새 스프레드시트', hint: 'XLSX·CSV', action: () => App.newDoc('sheet') },
       { icon: 'slide', label: '새 프레젠테이션', hint: 'PPTX', action: () => App.newDoc('slide') },
       '-', { icon: 'pdf', label: '사진 → PDF 만들기', action: () => { const i = $('#fileInput'); i.setAttribute('accept', 'image/*'); i.click(); setTimeout(() => i.removeAttribute('accept'), 1000); } }
@@ -3084,7 +3122,7 @@ const App = {
     };
     App.renderWelcome();
     if(window.DocSession && typeof DocDrive!=='undefined') DocDrive.init();
-    else {const warn=()=>UI.toast('앱 서랍에 doc-all-in-one 폴더를 올린 뒤 배포 주소로 접속하세요.','err');$('#docGoogle').onclick=$('#homeLogin').onclick=warn;}
+    else {const warn=()=>UI.toast('앱 서랍에 doc-all-in-one 폴더를 올린 뒤 배포 주소로 접속하세요.','err');$('#docGoogle').onclick=warn;}
     // 끌어다 놓기
     window.addEventListener('dragover', e => { e.preventDefault(); $('.drop') && $('.drop').classList.add('over'); });
     window.addEventListener('dragleave', e => { if (e.target === document.documentElement || e.clientX <= 0) $('.drop') && $('.drop').classList.remove('over'); });
@@ -3108,28 +3146,29 @@ const App = {
   renderWelcome() {
     const cap = [
       ['HWP (한글 2002~)', 'y', '○ 편집 후 HWPX/DOCX로', '배포용·암호 문서 불가, 구버전(3.0) 불가'],
-      ['HWPX (한글)', 'y', 'y', '표·그림·수식 지원, 글상자·머리말은 단순화'],
+      ['HWPX (한글)', 'y', 'y', '표·그림 지원 · LaTeX 수식은 원문을 담은 그림으로 저장'],
       ['DOCX (워드)', 'y', 'y', '서식·표·그림·목록 지원'],
-      ['XLSX (엑셀)', 'y', 'y', '셀 서식·차트 유지 저장 (행·열·시트 구조를 바꾸면 값·수식만)'],
+      ['XLSX (엑셀)', 'y', 'y', '셀 서식·차트 유지 저장 (구조 변경 시 기본 서식·값·수식 저장)'],
       ['XLS · ODS', 'y', '○ XLSX·CSV로', '값·수식 저장'],
       ['CSV · TSV', 'y', 'y', 'UTF-8/EUC-KR 자동 판별'],
       ['PPTX (파워포인트)', 'y', 'y', '원본 디자인 유지 저장, 애니메이션 보존'],
       ['PDF', 'y', '○ 주석·페이지', '기존 글자 직접 수정 불가 → 가리고 덧쓰기'],
-      ['TXT · HTML · MD', 'y', 'y', ''],
+      ['TXT · HTML · MD', 'y', 'y', '메모장 방식으로 원문 편집 · HTML 태그와 마크다운 기호 표시'],
       ['모든 형식 → PDF', '-', 'y', 'PDF 파일로 바로 저장(글자는 그림) · 인쇄 창에서 프린터나 ‘PDF로 저장’'],
       ['PPT · DOC (구형)', 'n', 'n', '새 형식으로 변환 후 사용']
     ];
     const mark = v => v === 'y' ? '<span class="y">●</span>' : v === 'n' ? '<span class="n">✕</span>' : v === '-' ? '' : `<span class="p">${U.escHTML(v)}</span>`;
     $('#welcome').innerHTML = `<div class="wl">
-      <h1>멀티 문서 편집기</h1>
-      <p class="sub">한글·워드·엑셀·파워포인트·PDF를 브라우저에서 열고 고칩니다. 편집 중인 문서는 이 기기에 자동 저장됩니다.</p>
-      <div class="docWelcome"><div><strong>Google Drive</strong><small id="docWho">로그인하면 다른 기기에서도 저장한 문서를 열 수 있습니다.</small></div><button type="button" id="homeLogin"><b class="docG" aria-hidden="true">G</b><span>Google 로그인</span></button></div>
+
+
+
       <div class="drop"><button class="big" id="wOpen">${ICON.open}파일 열기</button><p>여기로 파일을 끌어다 놓아도 됩니다 · 여러 개를 한꺼번에 열 수 있어요</p></div>
       <div class="recover" id="recover"></div>
       <div class="newgrid">
         <button class="newcard" data-k="doc"><span class="ico" style="background:var(--k-doc)">${ICON.doc}</span><span><b>새 문서</b><span>HWPX·DOCX로 저장</span></span></button>
         <button class="newcard" data-k="sheet"><span class="ico" style="background:var(--k-sheet)">${ICON.sheet}</span><span><b>새 스프레드시트</b><span>XLSX·CSV로 저장</span></span></button>
         <button class="newcard" data-k="slide"><span class="ico" style="background:var(--k-slide)">${ICON.slide}</span><span><b>새 프레젠테이션</b><span>PPTX로 저장</span></span></button>
+        <button class="newcard" data-k="text"><span class="ico" style="background:#596579">${ICON.text}</span><span><b>새 텍스트</b><span>TXT·MD·HTML 원문</span></span></button>
         <button class="newcard" data-k="img2pdf"><span class="ico" style="background:var(--k-pdf)">${ICON.pdf}</span><span><b>사진 → PDF</b><span>여러 장을 한 PDF로</span></span></button>
       </div>
       <h2>지원 형식</h2>
@@ -3223,8 +3262,8 @@ const App = {
     } finally { b.close(); }
   },
   async newDoc(kind) {
-    const names = { doc: '새 문서', sheet: '새 스프레드시트', slide: '새 프레젠테이션' };
-    const ext = { doc: 'hwpx', sheet: 'xlsx', slide: 'pptx' }[kind];
+    const names = { text: '새 텍스트', doc: '새 문서', sheet: '새 스프레드시트', slide: '새 프레젠테이션' };
+    const ext = { text: 'txt', doc: 'hwpx', sheet: 'xlsx', slide: 'pptx' }[kind];
     const n = App.docs.filter(d => d.kind === kind).length + 1;
     const doc = App.createDoc(kind, `${names[kind]} ${n}.${ext}`, ext);
     const b = kind === 'slide' ? UI.busy('새 프레젠테이션 준비 중…') : null;
@@ -3375,8 +3414,9 @@ const App = {
       body: `<p>한글(HWP·HWPX)·워드(DOCX)·엑셀(XLSX·CSV)·파워포인트(PPTX)·PDF·TXT·HTML·MD 문서를 브라우저에서 열고 편집합니다. 상단 G 버튼에서 Google 계정을 연결하고 문서를 저장하거나 열 수 있습니다.</p>
       <p><b>되는 것</b><br>· HWP 읽기 → HWPX·DOCX로 저장 · HWPX/DOCX 읽기·쓰기<br>· XLSX/XLS/CSV 편집(주요 함수 계산) · PPTX 편집(원본 디자인 유지)<br>· PDF 펜·형광펜·글상자·도형·화이트아웃·서명, 페이지 회전·삭제·순서·병합, 텍스트 추출<br>· 모든 문서 → PDF 파일로 저장, 모든 탭 인쇄(프린터·PDF로 저장)<br>· 사진 여러 장 → PDF · 한글 수식 표시·편집</p>
       <p><b>안 되는 것</b><br>· HWP(바이너리) 형식으로 저장 · 배포용/암호 HWP 열기 · 구형 PPT·DOC 열기<br>· PDF 기존 글자 직접 수정 · 이미지 속 글자 인식(OCR)<br>· ‘PDF 파일로 저장’한 PDF의 글자 선택·검색 (화면을 그림으로 찍어 만듦 → 글자가 필요하면 PC 인쇄의 ‘PDF로 저장’)<br>· 엑셀: 행·열·시트 구조를 바꾼 뒤에는 셀 서식 없이 값·수식만 저장, 차트·피벗 편집 불가<br>· 한글/파워포인트와 완전히 같은 화면 (글꼴·쪽 나눔·글상자·머리말은 근사)</p>
+      <p><b>빠른 편집</b><br>· 텍스트 파일은 원문을 표시합니다. Ctrl/⌘+F로 찾고, Ctrl/⌘+G로 줄을 이동합니다.<br>· 문서의 LaTeX 수식은 클릭해서 수정합니다. HWPX·DOCX에는 원문이 포함된 그림으로 저장합니다.<br>· 시트에서 범위를 선택하고 자동 합계 또는 Alt+=를 누르세요. 계산 메뉴에서 방향을 바꿀 수 있습니다.<br>· 프레젠테이션에서 배경을 누르거나 빈 곳을 두 번 클릭하세요. 겹친 개체는 개체 목록에서 선택합니다.</p>
       <p><b>단축키</b> (키보드 연결 시)<br>Ctrl/⌘+S 저장 · Ctrl/⌘+O 열기 · Ctrl/⌘+P 인쇄 · 문서: Ctrl/⌘+F 찾기 · 시트: 방향키·Enter·Tab·F2·Delete · 슬라이드: Delete 삭제, 방향키 이동, F5 슬라이드쇼</p>
-      <p><b>변경 이력</b><br>ver1.03 (2026-12-19) 앱 서랍 Google 로그인 및 Drive 문서 저장·열기<br>ver1.02 (2026-12-19) 뷰어 모드(메뉴 숨김·전체 화면·편집 잠금, 톡 누르면 조절 막대: 확대·쪽 번호·밤 모드, 슬라이드 세로 보기), 파일을 뷰어 모드로 열기 설정, 화면 맞춤 보기에서 확대 시 표·그림도 함께 커짐<br>ver1.01 (2026-12-19) 모든 문서를 PDF 파일로 바로 저장, 위쪽 인쇄 단추·PDF 탭 인쇄, 시트 인쇄 개선(용지 방향·너비 맞춤·제목 행 반복), 슬라이드 A4 인쇄, 휴대폰: ‘메뉴’ 단추로 편집 도구 펼치기·접기(접으면 숨김), 태블릿: 줄바꿈 메뉴, PDF 그리기 중 두 손가락 스크롤<br>ver1.00 (2026-12-19) 최초 버전 — 한글·워드·엑셀·파워포인트·PDF 편집, NEIS 바이트 계산기</p>
+      <p><b>변경 이력</b><br>ver1.04 (2026-12-19) 텍스트 원본 편집, LaTeX 수식과 문단 모양, 시트 눈금선과 범위 계산, 슬라이드 배경과 배치<br>ver1.03 (2026-12-19) 앱 서랍 Google 로그인 및 Drive 문서 저장·열기<br>ver1.02 (2026-12-19) 뷰어 모드(메뉴 숨김·전체 화면·편집 잠금, 톡 누르면 조절 막대: 확대·쪽 번호·밤 모드, 슬라이드 세로 보기), 파일을 뷰어 모드로 열기 설정, 화면 맞춤 보기에서 확대 시 표·그림도 함께 커짐<br>ver1.01 (2026-12-19) 모든 문서를 PDF 파일로 바로 저장, 위쪽 인쇄 단추·PDF 탭 인쇄, 시트 인쇄 개선(용지 방향·너비 맞춤·제목 행 반복), 슬라이드 A4 인쇄, 휴대폰: ‘메뉴’ 단추로 편집 도구 펼치기·접기(접으면 숨김), 태블릿: 줄바꿈 메뉴, PDF 그리기 중 두 손가락 스크롤<br>ver1.00 (2026-12-19) 최초 버전 — 한글·워드·엑셀·파워포인트·PDF 편집, NEIS 바이트 계산기</p>
       <p style="font-size:12px;color:#687083">본 제품은 한글과컴퓨터의 한/글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.<br>사용 라이브러리: PDF.js, pdf-lib, SheetJS, JSZip, pako, KaTeX, PptxGenJS, html2canvas (각 라이선스 준수)</p>`
     });
   }
@@ -3861,6 +3901,74 @@ const PrintJob = {
   }
 };
 
+// Word와 한글에서는 수식을 그림으로 표시한다. 원래 LaTeX는 PNG 표준 tEXt 청크에 함께 보관한다.
+const TeXImage={
+  tag:'DocAllInOne.TeX\0',
+  pack(png,eq){
+    const content=new TextEncoder().encode('tEXt'+this.tag+U.b64(new TextEncoder().encode(JSON.stringify({tex:eq.script,size:eq.size,display:!!eq.display}))));
+    let crc=0xffffffff;
+    for(const b of content){crc^=b;for(let n=0;n<8;n++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+    const out=new Uint8Array(png.length+content.length+8),view=new DataView(out.buffer);
+    out.set(png.subarray(0,33));view.setUint32(33,content.length-4);out.set(content,37);
+    view.setUint32(37+content.length,(crc^0xffffffff)>>>0);out.set(png.subarray(33),41+content.length);
+    return out
+  },
+  recover(bytes){
+    try{
+      if(!bytes||bytes.length<60||bytes[0]!==137)return;
+      const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+      for(let p=8;p+12<=bytes.length;){
+        const n=v.getUint32(p);if(p+12+n>bytes.length)break;
+        if(v.getUint32(p+4)===0x74455874&&n<48000){
+          const str=new TextDecoder().decode(bytes.subarray(p+8,p+8+n));
+          if(str.startsWith(this.tag)){
+            const info=JSON.parse(new TextDecoder().decode(U.fromB64(str.slice(this.tag.length))));
+            if(typeof info.tex==='string'&&info.tex.length<=5000)return info
+          }
+        }
+        p+=n+12
+      }
+    }catch(e){/* 보조 정보가 없으면 일반 그림으로 유지한다. */}
+  },
+  span(tex,display,size){
+    const el=h('span',{class:'eq',contenteditable:'false','data-latex':'1','data-script':tex,'data-mode':display?'display':'inline','data-size':size,style:{fontSize:size+'pt'},title:tex});
+    el.textContent=tex;return el
+  },
+  restore(page){
+    for(const img of page.querySelectorAll('img[src^="blob:"]')){
+      const b=U.blobs.get(img.src),info=b&&this.recover(b.data);
+      if(info){const el=this.span(info.tex,info.display,Math.max(6,Math.min(80,+info.size||11)));img.replaceWith(el);el.textContent='';el.append(img)}
+    }
+  },
+  async picture(eq,color){
+    const [kt,paint]=await Promise.all([Lib.load('katex'),Lib.load('h2c')]);
+    const box=h('div',{style:{display:'inline-block',position:'absolute',left:'-30000px',top:'0',whiteSpace:'nowrap',padding:'4px 5px',lineHeight:'normal',fontSize:(eq.size||11)+'pt',color:color||'#111',background:'transparent'}});
+    const el=this.span(eq.script,eq.display,eq.size||11);
+    box.append(el);document.body.append(box);
+    try{
+      if(!HwpEq.render(el,kt))throw Error('LaTeX 수식을 확인하세요.');
+      box.getBoundingClientRect();if(document.fonts)await document.fonts.ready;
+      const rect=box.getBoundingClientRect();
+      if(rect.width>3900||rect.height>2500)throw Error('큰 수식은 여러 개로 나눠 주세요.');
+      const canvas=await paint(box,{backgroundColor:null,scale:3,logging:false,useCORS:true,removeContainer:true});
+      const bytes=this.pack(U.fromB64(canvas.toDataURL('image/png').split(',')[1]),eq);
+      const w=Math.max(2,Math.ceil(rect.width)),hgt=Math.max(2,Math.ceil(rect.height));
+      return {src:U.dataURL(bytes,'png'),w,h:hgt}
+    }finally{box.remove()}
+  },
+  async prepare(blocks,cache=new Map()){
+    for(const b of blocks){
+      if(b.type==='table')for(const row of b.rows)for(const c of row)if(c.blocks)await this.prepare(c.blocks,cache);
+      for(const run of b.runs||[]){
+        if(!run.eq||!run.eq.latex)continue;
+        const key=JSON.stringify([run.eq.script,run.eq.size,run.eq.display,run.color]);
+        if(!cache.has(key))cache.set(key,await this.picture(run.eq,run.color));
+        run.img=cache.get(key);delete run.eq
+      }
+    }
+  }
+};
+
 /* ===== 문서 편집기 (HWP·HWPX·DOCX·TXT·HTML·MD) ===== */
 const FONTS = [['함초롬바탕', '함초롬바탕'], ['함초롬돋움', '함초롬돋움'], ['맑은 고딕', '맑은 고딕'], ['바탕', '바탕'], ['돋움', '돋움'], ['굴림', '굴림'], ['궁서', '궁서'], ['나눔고딕', '나눔고딕'], ['나눔명조', '나눔명조'], ['Pretendard', '프리텐다드'], ['Noto Serif KR', '본명조'], ['Times New Roman', 'Times New Roman'], ['Arial', 'Arial'], ['Courier New', 'Courier New']];
 const SIZES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 40, 48, 60, 72];
@@ -3916,6 +4024,7 @@ class DocEditor {
     if (r.page) this.pageSet = Object.assign({}, this.pageSet, r.page);
     this.base = { font: r.font || '함초롬바탕', size: r.size || 10, color: r.color || '#000000', lineHeight: r.lineHeight || 1.6 };
     this.page.innerHTML = r.html || '<p><br></p>';
+    TeXImage.restore(this.page);
     if (!this.page.firstChild) this.page.innerHTML = '<p><br></p>';
     this.applyBase(); this.applyPage();
     this.renderEquations();
@@ -4008,6 +4117,8 @@ class DocEditor {
   destroy() { document.removeEventListener('selectionchange', this._onSel); }
   show() { this.updateState(); }
   onKey(e) {
+    if ($('.modal-bg')) return;
+    if (e.altKey && e.code==='Equal' && this.page.isContentEditable) { e.preventDefault(); return this.editEquation(null); }
     const mod = e.ctrlKey || e.metaKey;
     if (mod && e.key.toLowerCase() === 'f') { e.preventDefault(); this.openFind(); }
   }
@@ -4135,16 +4246,21 @@ class DocEditor {
     TB.select(g2, { title: '줄 간격', width: 70, options: [{ value: '', label: '줄간격' }, '1.0', '1.15', '1.3', '1.6', '1.8', '2.0', '2.5', '3.0'].map(v => typeof v === 'string' ? { value: v, label: Math.round(parseFloat(v) * 100) + '%' } : v), on: (v, s) => { if (v) this.setLineHeight(v); s.value = ''; } });
     TB.btn(g2, { icon: 'indent', title: '들여쓰기', on: () => this.shiftIndent(1) });
     TB.btn(g2, { icon: 'outdent', title: '내어쓰기', on: () => this.shiftIndent(-1) });
+    TB.btn(g2,{label:'문단 모양',on:()=>this.paragraphDialog()});
     st.insertUnorderedList = TB.btn(g2, { icon: 'ul', title: '글머리표 목록', on: () => this.exec('insertUnorderedList') });
     st.insertOrderedList = TB.btn(g2, { icon: 'ol', title: '번호 목록', on: () => this.exec('insertOrderedList') });
     const g3 = TB.group(r1, '삽입');
     TB.btn(g3, { icon: 'table', label: '표', wide: true, title: '표 넣기', on: () => this.insertTableDialog() });
     TB.btn(g3, { icon: 'image', label: '그림', wide: true, title: '그림 넣기', on: () => this.pickImage() });
-    TB.btn(g3, { icon: 'sigma', label: '수식', wide: true, title: '수식 넣기 (한글 수식 문법)', on: () => this.editEquation(null) });
+    TB.btn(g3, { icon: 'sigma', label: 'LaTeX 수식', wide: true, title: 'LaTeX 수식 넣기 (Alt+=)', on: () => this.editEquation(null) });
     TB.btn(g3, { icon: 'pagebreak', label: App.compact ? '쪽 나누기' : null, wide: App.compact, title: '쪽 나누기', on: () => this.insertHTML('<hr class="page-break" contenteditable="false"><p><br></p>') });
     TB.btn(g3, { icon: 'hr', label: App.compact ? '가로줄' : null, wide: App.compact, title: '가로줄', on: () => this.insertHTML('<hr><p><br></p>') });
+    TB.btn(g3,{label:'특수 문자',on:()=>this.symbols()});
+    TB.btn(g3,{label:'날짜',on:()=>this.exec('insertText',new Date().toLocaleDateString('ko-KR'))});
     const g4 = TB.group(r1, '도구');
     TB.btn(g4, { icon: 'search', label: App.compact ? '찾기' : null, wide: App.compact, title: '찾기·바꾸기 (Ctrl+F)', on: () => this.openFind() });
+    TB.btn(g4,{label:'문서 통계',on:()=>this.statistics()});
+    TB.btn(g4,{label:'제목 이동',title:'문서의 제목 목록에서 이동',on:(e,b)=>this.outline(b)});
     TB.btn(g4, { label: '바이트', title: 'NEIS 바이트 계산기 (선택한 글을 계산)', on: () => Neis.dialog(this.selectionText()) });
     TB.btn(g4, { icon: 'page', label: App.compact ? '쪽 설정' : null, wide: App.compact, title: '쪽 설정 (용지·여백)', on: () => this.pageDialog() });
     TB.btn(g4, { label: this.reflow ? '쪽 보기' : '화면 맞춤', title: '쪽 보기 / 화면 맞춤 보기 전환', on: (e, b) => { this.reflow = !this.reflow; b.querySelector('span').textContent = this.reflow ? '쪽 보기' : '화면 맞춤'; this._fitOnce = false; this.applyPage(); } });
@@ -4380,36 +4496,113 @@ class DocEditor {
     this.updateState();
   }
   /* ---------- 수식 ---------- */
-  async editEquation(el) {
-    const kt = await Lib.load('katex').catch(() => null);
-    const script0 = el ? el.getAttribute('data-script') : '';
-    const T = [['분수', '{a} over {b}'], ['제곱근', 'sqrt {x}'], ['n제곱근', 'root {n} of {x}'], ['거듭제곱', 'x^{2}'], ['아래첨자', 'a_{n}'], ['시그마', 'sum _{k=1} ^{n} a_{k}'], ['적분', 'int _{a} ^{b} f(x)dx'], ['극한', 'lim _{x -> 0} f(x)'], ['괄호', 'LEFT ( {a} over {b} RIGHT )'], ['행렬', 'LEFT ( matrix{a & b # c & d} RIGHT )'], ['경우', 'cases{x & (x >= 0) # -x & (x<0)}'], ['근의 공식', 'x= {-b +- sqrt {b^{2} -4ac}} over {2a}']];
-    const S = ['TIMES', 'DIV', '+-', 'LEQ', 'GEQ', 'NEQ', 'APPROX', 'INF', 'pi', 'theta', 'alpha', 'beta', 'angle', 'DEG', 'perp', 'therefore', 'RARROW', 'CDOT', 'bar{AB}', 'vec{a}'];
-    const body = h('div', {}, `<div class="field"><label>한글 수식 문법 (예: {1} over {2}, x^{2}, sqrt {x})</label><textarea id="eqs" spellcheck="false"></textarea></div>
-      <div style="min-height:56px;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:20px;overflow:auto" id="eqp"></div>
-      <div class="field"><label>틀</label><div class="chips" id="eqt"></div></div><div class="field"><label>기호</label><div class="chips" id="eqsym"></div></div>
-      ${kt ? '' : '<p style="color:#b3261e;font-size:12px">미리보기 라이브러리를 불러오지 못했습니다(오프라인). 수식은 원문으로 표시됩니다.</p>'}`);
-    const ta = body.querySelector('#eqs'), pv = body.querySelector('#eqp');
-    ta.value = script0;
-    const upd = () => { const sp = h('span', { 'data-script': ta.value }); pv.innerHTML = ''; pv.appendChild(sp); HwpEq.render(sp, kt); };
-    const ins = s => { const a = ta.selectionStart, b = ta.selectionEnd; ta.value = ta.value.slice(0, a) + (a && !/\s$/.test(ta.value.slice(0, a)) ? ' ' : '') + s + ' ' + ta.value.slice(b); ta.focus(); upd(); };
-    T.forEach(([n, s]) => { const b = h('button', { type: 'button' }, n); b.onclick = () => ins(s); body.querySelector('#eqt').appendChild(b); });
-    S.forEach(s => { const b = h('button', { type: 'button' }, s); b.onclick = () => ins(s); body.querySelector('#eqsym').appendChild(b); });
-    ta.addEventListener('input', upd); upd();
-    const btns = [{ label: '취소', value: null }];
-    if (el) btns.push({ label: '삭제', danger: true, action: () => { el.remove(); App.setDirty(this.doc); } });
-    btns.push({ label: el ? '고치기' : '넣기', primary: true, action: () => {
-      const s = ta.value.trim();
-      if (!s) return;
-      if (el) { el.setAttribute('data-script', s); HwpEq.render(el, kt); App.setDirty(this.doc); }
-      else {
-        const sz = this.savedRange ? Math.round(parseFloat(getComputedStyle(this.savedRange.startContainer.nodeType === 3 ? this.savedRange.startContainer.parentElement : this.savedRange.startContainer).fontSize) * 0.75) : this.base.size;
-        this.insertHTML(`<span class="eq" contenteditable="false" data-script="${U.escHTML(s)}" data-size="${sz}">${U.escHTML(s)}</span>\u200B`);
-        this.renderEquations();
-      }
-    } });
-    UI.dialog({ title: el ? '수식 고치기' : '수식 넣기', body, buttons: btns, width: 560 });
+  async editEquation(el){
+    if(this.viewOnly)return;
+    const saved=this.savedRange&&this.savedRange.cloneRange();
+    const kt=await Lib.load('katex').catch(()=>null);
+    if(!kt)return UI.toast('수식 도구를 불러올 수 없습니다. 인터넷 연결을 확인하세요.','err');
+    const raw=el?el.getAttribute('data-script')||'':'';
+    const body=h('div',{},'<div class="field"><label for="eqs">LaTeX 원문</label><textarea id="eqs" rows="4" maxlength="5000" spellcheck="false" autocapitalize="off" style="font:15px/1.6 Consolas,monospace" placeholder="예) &#92;frac{a}{b}"></textarea></div><div class="mix-actions"><label><input type="checkbox" id="eqDisplay"> 큰 연산 기호</label><label> 크기 <input type="number" id="eqSize" min="6" max="80" style="width:60px"> pt</label></div><div id="eqp" aria-live="polite" style="min-height:90px;margin-top:12px;border:1px solid #d5dceb;background:#f8faff;border-radius:10px;padding:15px;text-align:center;overflow:auto"></div><div id="eqt" class="mix-actions"></div><div id="eqsym" class="mix-actions"></div><p class="help-small">수식을 클릭하면 원문을 수정할 수 있습니다. HWPX·DOCX에서는 원문을 담은 그림으로 저장합니다.</p>');
+    const ta=$('#eqs',body),preview=$('#eqp',body),mode=$('#eqDisplay',body),size=$('#eqSize',body);
+    const node=saved&&saved.startContainer;
+    const pt=node?parseFloat(getComputedStyle(node.nodeType===3?node.parentElement:node).fontSize)*.75:0;
+    size.value=Math.min(80,Math.max(6,+(el&&el.dataset.size)||Math.round(pt)||this.base.size||11));
+    mode.checked=!el||el.dataset.mode!=='inline';
+    ta.value=el&&el.dataset.latex!=='1'?HwpEq.toLatex(raw):raw;
+    const source=()=>ta.value.trim().replace(/^\$\$([\s\S]+)\$\$$/,'$1').replace(/^\$([\s\S]+)\$$/,'$1').replace(/^\\\(([\s\S]+)\\\)$/,'$1').replace(/^\\\[([\s\S]+)\\\]$/,'$1').trim();
+    const render=()=>{
+      const s=source();preview.textContent='';preview.style.color='#17233b';preview.style.fontSize=Math.min(48,Math.max(14,+size.value*1.25))+'pt';
+      if(!s){preview.style.fontSize='14px';preview.style.color='#68738b';preview.textContent='원문을 입력하거나 아래 예시를 선택하세요.';return false}
+      try{kt.render((mode.checked?'\\displaystyle ':'')+s,preview,{throwOnError:true,strict:'ignore',trust:false,maxSize:30,maxExpand:1000});return true}
+      catch(e){preview.style.fontSize='13px';preview.style.color='#ac3030';preview.textContent='수식을 확인하세요. '+e.message.slice(0,210);return false}
+    };
+    ta.oninput=mode.onchange=size.oninput=render;
+    const insert=(label,s,container)=>$(container,body).append(h('button',{type:'button',title:s,onclick:()=>{
+      const start=ta.selectionStart;ta.setRangeText(s,start,ta.selectionEnd,'end');ta.focus();render()
+    }},U.escHTML(label)));
+    for(const [name,tex] of [['분수','\\frac{a}{b}'],['근호','\\sqrt{x}'],['지수','x^{n}'],['아래첨자','a_{n}'],['합','\\sum_{k=1}^{n} k'],['극한','\\lim_{x\\to 0}\\frac{\\sin x}{x}'],['미분','\\frac{d}{dx}f(x)'],['적분','\\int_a^b f(x)\\,dx'],['행렬','\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}'],['경우 나누기','\\begin{cases}x & x\\ge0 \\\\ -x & x<0\\end{cases}'],['근의 공식','x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}'],['벡터','\\overrightarrow{AB}'],['이항계수','\\binom{n}{r}']])insert(name,tex,'#eqt');
+    for(const [char,cmd] of Object.entries({'π':'pi','θ':'theta','α':'alpha','β':'beta','∞':'infty','≤':'le','≥':'ge','≠':'ne','±':'pm','×':'times','÷':'div','∈':'in','→':'to','∴':'therefore','⊥':'perp','∠':'angle','△':'triangle'}))insert(char,'\\'+cmd+' ','#eqsym');
+    render();
+    const buttons=[{label:'취소',value:null}];
+    if(el)buttons.push({label:'삭제',danger:true,value:'delete'});
+    buttons.push({label:el?'수정':'넣기',primary:true,action:()=>{if(!render()||!size.reportValidity()||!size.value){ta.focus();return false}return 'ok'}});
+    const res=await UI.dialog({title:el?'LaTeX 수식 수정':'LaTeX 수식 넣기',body,width:620,buttons});
+    if(!res)return;
+    this.savedRange=saved;
+    if(el){const r=document.createRange();r.selectNode(el);this.savedRange=r}
+    if(res==='delete'){this.exec('delete');return}
+    const span=TeXImage.span(source(),mode.checked,+size.value);
+    span.removeAttribute('contenteditable');span.style.display='inline';this.insertHTML(span.outerHTML+(el?'':'\u200B'));for(const n of this.page.querySelectorAll('.eq[data-latex]')){n.setAttribute('contenteditable','false');n.style.removeProperty('display')}await this.renderEquations();
   }
+  async paragraphDialog(){
+    const r=this.savedRange&&this.savedRange.cloneRange(),blocks=this.selectedBlocks();
+    if(!blocks.length)return UI.toast('본문에 커서를 놓거나 문단을 선택하세요.');
+    const style=getComputedStyle(blocks[0]),fs=parseFloat(style.fontSize);
+    const fields=[['textIndent','첫 줄 들여쓰기 (pt)',-90,180],['lineHeight','줄 간격 (%)',80,400],['marginLeft','왼쪽 여백 (pt)',0,240],['marginRight','오른쪽 여백 (pt)',0,240],['marginTop','문단 위 (pt)',0,200],['marginBottom','문단 아래 (pt)',0,200]];
+    const body=h('div',{},'<div class="dual-fields"></div><p class="help-small">첫 줄에 음수를 입력하면 내어쓰기가 됩니다. 선택한 '+blocks.length+'개 문단에 적용합니다.</p><div class="mix-actions"></div>');
+    const inputs=fields.map(([prop,label,min,max])=>{
+      const wrap=h('label',{},label),i=h('input',{type:'number',min,max,step:'any'});
+      i.value=prop==='lineHeight'?Math.round(parseFloat(style[prop])*100/fs)||160:Math.round((parseFloat(style[prop])||0)*.75*10)/10;
+      wrap.append(i);$('.dual-fields',body).append(wrap);return i
+    });
+    for(const [name,values] of [['기본',[0,160,0,0,0,0]],['첫 줄 들여쓰기',[10,160,0,0,0,4]],['목록 내어쓰기',[-15,150,15,0,0,4]],['인용문',[0,150,20,20,6,6]]]){
+      $('.mix-actions',body).append(h('button',{onclick:()=>inputs.forEach((x,i)=>x.value=values[i])},name))
+    }
+    const ok=await UI.dialog({title:'문단 모양',width:466,body,buttons:[{label:'취소',value:null},{label:'적용',primary:true,action:()=>inputs.every(x=>x.value!==''&&x.reportValidity())}]});
+    if(!ok)return;
+    for(const b of blocks)fields.forEach(([prop],i)=>{b.style[prop]=prop==='lineHeight'?+inputs[i].value/100:((prop==='marginLeft'?Math.max(-inputs[0].value,+inputs[i].value):+inputs[i].value)+'pt')});
+    this.savedRange=r;this.focus();this.afterEdit()
+  }
+  symbols(){
+    const body=h('div'),saved=this.savedRange&&this.savedRange.cloneRange();
+    UI.dialog({title:'특수 문자',body,width:480,buttons:[{label:'닫기'}],onOpen:(mb,close)=>{
+      for(const [label,chars] of [['번호','①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'],['기호','○●□■△▲◇◆☆★※✔☐☑→←↔⇒℃°'],['수학','±×÷≠≈≤≥∞√∑∫∂∈∉∩∪⊂⊆∅∀∃∴∵⊥∥∠'],['그리스 문자','αβγδεζηθλμπρσφωΔΣΩ']]){
+        const line=h('div',{class:'mix-actions'});body.append(h('p',{class:'help-small'},label),line);
+        for(const char of chars)line.append(h('button',{onclick:()=>{close();this.savedRange=saved;this.exec('insertText',char)}},char))
+      }
+    }})
+  }
+  statistics(){
+    const sel=this.selectionText(),text=sel||Neis.textOf(this.page);
+    const rows=[['공백 포함',Array.from(text).length+'자'],['공백 제외',Array.from(text.replace(/\s/g,'')).length+'자'],['어절',(text.match(/\S+/g)||[]).length+'개'],['UTF-8',new TextEncoder().encode(text).length+'바이트']];
+    if(!sel)for(const [label,q] of [['문단','p,li,h1,h2,h3,h4,h5,h6'],['표','table'],['그림','img'],['수식','.eq']])rows.push([label,this.page.querySelectorAll(q).length+'개']);
+    UI.dialog({title:sel?'선택한 글 통계':'문서 통계',width:340,body:'<table class="captbl">'+rows.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>'})
+  }
+  outline(btn){
+    const nodes=Array.from(this.page.querySelectorAll('h1,h2,h3,h4,h5,h6')).filter(n=>n.textContent.trim());
+    if(!nodes.length)return UI.toast('문단 스타일에서 제목을 지정하면 목록에 표시됩니다.');
+    UI.menu(btn,nodes.map(n=>({label:n.textContent.trim().slice(0,55),hint:'제목 '+n.tagName[1],action:()=>{n.scrollIntoView({block:'center'});const r=document.createRange();r.selectNodeContents(n);r.collapse(true);this.savedRange=r;this.focus()}})))
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   /* ---------- 찾기·바꾸기 ---------- */
   openFind() {
     this.fb.classList.add('on');
@@ -4633,6 +4826,7 @@ class DocEditor {
     if (id === 'md') return { blob: DocModel.toMarkdown(model), ext: 'md', mime: 'text/markdown;charset=utf-8' };
     const JS = await Lib.load('jszip');
     const flat = Object.assign({}, model, { blocks: DocModel.flattenLists(model.blocks) });
+    await TeXImage.prepare(flat.blocks);
     if (id === 'hwpx') {
       const u8 = await HWPX.write(flat, JS, { page: this.hwpPage || this.hwpFromPageSet(), title: name, appVersion: APP_VER });
       return { blob: u8, ext: 'hwpx', mime: 'application/octet-stream', note: this.srcFmt === 'hwp' || this.srcFmt === 'hwpx' ? 'HWPX로 저장했습니다. 머리말·글상자 등 일부 요소는 단순화될 수 있습니다.' : null };
@@ -4676,8 +4870,8 @@ Editors.doc = DocEditor;
 /* 그림 파일 → dataURL (큰 사진은 줄임) */
 async function prepImage(file, maxDim = 2000) {
   const url = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(file); });
-  const img = new Image(); img.src = url;
-  try { await img.decode(); } catch (e) { return url; }
+  const img = new Image();
+  try { await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url}); } catch(e) { return url; }
   const big = Math.max(img.naturalWidth, img.naturalHeight);
   if (big <= maxDim && file.size < 1.6e6 && /^data:image\/(png|jpeg|gif)/.test(url)) return url;
   const s = Math.min(1, maxDim / big);
@@ -5082,6 +5276,141 @@ const SH_ROW = 24, SH_HDR = 46, SH_COLW = 90;
 const XL_NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const XL_IDX = ['#000000', '#FFFFFF', '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF', '#000000', '#FFFFFF', '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF', '#800000', '#008000', '#000080', '#808000', '#800080', '#008080', '#C0C0C0', '#808080', '#9999FF', '#993366', '#FFFFCC', '#CCFFFF', '#660066', '#FF8080', '#0066CC', '#CCCCFF', '#000080', '#FF00FF', '#FFFF00', '#00FFFF', '#800080', '#800000', '#008080', '#0000FF', '#00CCFF', '#CCFFFF', '#CCFFCC', '#FFFF99', '#99CCFF', '#FF99CC', '#CC99FF', '#FFCC99', '#3366FF', '#33CCCC', '#99CC00', '#FFCC00', '#FF9900', '#FF6600', '#666699', '#969696', '#003366', '#339966', '#003300', '#333300', '#993300', '#993366', '#333399', '#333333'];
 
+// XLSX 원본을 갱신할 때는 기존 XF를 복제해 바뀐 항목만 수정한다.
+const GridBook={
+  base:'<styleSheet xmlns="'+XL_NS+'"><numFmts count="0"/><fonts count="1"><font><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+  async styles(zip){
+    const file=zip.file('xl/styles.xml'),d=X.parse(file?await file.async('string'):this.base),root=d.documentElement;
+    if(!file&&zip.file('xl/_rels/workbook.xml.rels')){
+      const rels=X.parse(await zip.file('xl/_rels/workbook.xml.rels').async('string'));
+      const ct=X.parse(await zip.file('[Content_Types].xml').async('string'));
+      const relsEl=X.desc(rels,'Relationship');
+      if(!relsEl.some(x=>/\/styles$/.test(X.a(x,'Type')))){
+        const link=rels.createElementNS(rels.documentElement.namespaceURI,'Relationship');
+        let id='rIdStyles';while(relsEl.some(x=>X.a(x,'Id')===id))id+='1';
+        link.setAttribute('Id',id);link.setAttribute('Target','styles.xml');
+        link.setAttribute('Type','http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles');
+        rels.documentElement.appendChild(link);zip.file('xl/_rels/workbook.xml.rels',X.ser(rels))
+      }
+      if(!X.desc(ct,'Override').some(x=>X.a(x,'PartName')==='/xl/styles.xml')){
+        const el=ct.createElementNS(ct.documentElement.namespaceURI,'Override');
+        el.setAttribute('PartName','/xl/styles.xml');el.setAttribute('ContentType','application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml');
+        ct.documentElement.appendChild(el);zip.file('[Content_Types].xml',X.ser(ct))
+      }
+    }
+    const tag=(name,attrs={})=>{const el=d.createElementNS(XL_NS,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
+    const group=name=>X.kid(root,name),memo=new Map(),rgb=c=>'FF'+(/^#[\da-f]{6}$/i.test(c)?c.slice(1):'000000').toUpperCase();
+    const append=(g,el)=>{const idx=g.children.length;g.appendChild(el);g.setAttribute('count',idx+1);return idx};
+    const num=code=>{
+      if(!code||code==='General')return 0;
+      let g=group('numFmts');if(!g){g=tag('numFmts');root.insertBefore(g,root.firstChild)}
+      let n=164;for(const e of X.kids(g,'numFmt')){if(X.a(e,'formatCode')===code)return X.an(e,'numFmtId');n=Math.max(n,X.an(e,'numFmtId')+1)}
+      append(g,tag('numFmt',{numFmtId:n,formatCode:code}));return n
+    };
+    const id=(base,fmt)=>{
+      if(!fmt||Object.keys(fmt).length===0)return base;
+      const k=JSON.stringify([base,fmt]);if(memo.has(k))return memo.get(k);
+      const g=group('cellXfs'),xf=(g.children[base]||g.children[0]).cloneNode(true);
+      const set=(name,value)=>{xf.setAttribute(name+'Id',value);xf.setAttribute('apply'+(name==='numFmt'?'NumberFormat':name[0].toUpperCase()+name.slice(1)),'1')};
+      if(fmt.num)set('numFmt',num(fmt.num));
+      if(fmt.font){
+        const fonts=group('fonts'),font=(fonts.children[X.an(xf,'fontId')]||fonts.children[0]).cloneNode(true);
+        for(const key of ['b','i','u','color','sz']){
+          if(!(key in fmt.font))continue;
+          const old=X.kid(font,key);if(old)old.remove();
+          const v=fmt.font[key];if(v)font.appendChild(tag(key,key==='color'?{rgb:rgb(v)}:key==='sz'?{val:v}:{}))
+        }
+        set('font',append(fonts,font))
+      }
+      if('fill' in fmt){
+        if(fmt.fill){
+          const fill=tag('fill'),p=tag('patternFill',{patternType:'solid'});
+          p.appendChild(tag('fgColor',{rgb:rgb(fmt.fill)}));p.appendChild(tag('bgColor',{indexed:64}));fill.appendChild(p);set('fill',append(group('fills'),fill))
+        }else set('fill',0)
+      }
+      if('border'in fmt){
+        const border=tag('border');['left','right','top','bottom','diagonal'].forEach((name,i)=>{
+          const col=fmt.border&&fmt.border[i],e=tag(name);
+          if(col){e.setAttribute('style','thin');e.appendChild(tag('color',{rgb:rgb(col)}))}
+          border.appendChild(e)
+        });set('border',append(group('borders'),border))
+      }
+      if(fmt.h){
+        let al=X.kid(xf,'alignment');if(!al){al=tag('alignment');xf.insertBefore(al,xf.firstChild)}
+        al.setAttribute('horizontal',fmt.h);xf.setAttribute('applyAlignment','1')
+      }
+      const idx=append(g,xf);memo.set(k,idx);return idx
+    };
+    return {id,finish:()=>{if(memo.size||!file)zip.file('xl/styles.xml',X.ser(d))}}
+  },
+  widths(doc,sd,s){
+    let cols=X.kid(doc.documentElement,'cols');if(!cols){cols=doc.createElementNS(XL_NS,'cols');sd.parentNode.insertBefore(cols,sd)}
+    for(let c=0;c<s.colW.length;c++){
+      if(!s.colW[c])continue;
+      const pos=c+1,items=X.kids(cols,'col');
+      let col=items.find(x=>X.an(x,'min')<=pos&&X.an(x,'max')>=pos);
+      if(col){
+        if(X.an(col,'min')<pos){const left=col.cloneNode(true);left.setAttribute('max',pos-1);cols.insertBefore(left,col)}
+        if(X.an(col,'max')>pos){const right=col.cloneNode(true);right.setAttribute('min',pos+1);cols.insertBefore(right,col.nextSibling)}
+      }else{col=doc.createElementNS(XL_NS,'col');cols.insertBefore(col,items.find(x=>X.an(x,'min')>pos)||null)}
+      col.setAttribute('min',pos);col.setAttribute('max',pos);col.setAttribute('width',(Math.min(255,s.colW[c]/7)).toFixed(3));col.setAttribute('customWidth','1')
+    }
+  },
+  async fresh(ed){
+    const JS=await Lib.load('jszip'),zip=new JS(),styles=await this.styles(zip);
+    const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    const rels=children=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+children+'</Relationships>';
+    const relationship=(id,kind,target)=>'<Relationship Id="rId'+id+'" Type="'+rel+'/'+kind+'" Target="'+target+'"/>';
+    const type=(part,suffix)=>'<Override PartName="/xl/'+part+'" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+suffix+'+xml"/>';
+    let parts=type('workbook.xml','sheet.main')+type('styles.xml','styles'),wr=relationship('Style','styles','styles.xml'),sheets='';
+    zip.file('_rels/.rels',rels(relationship(1,'officeDocument','xl/workbook.xml')));
+    for(const [si,s] of ed.sheets.entries()){
+      const n=si+1,path='worksheets/sheet'+n+'.xml';
+      parts+=type(path,'worksheet');wr+=relationship(n,'worksheet',path);
+      const name=String(s.name).replace(/[:?*\/\\[\]]/g,'_').slice(0,31)||'Sheet'+n;
+      sheets+='<sheet name="'+X.esc(name)+'" sheetId="'+n+'" r:id="rId'+n+'"/>';
+      const list=[],extent=ed.usedRange(si);
+      for(const [k,cell] of s.cells){
+        const [r,c]=k.split(',').map(Number);
+        if(r<0||c<0||r>=1048576||c>=16384)throw Error('엑셀에서 지원하는 행 또는 열 수를 초과했습니다.');
+        list.push([r,c,cell]);extent.r2=Math.max(extent.r2,r);extent.c2=Math.max(extent.c2,c)
+      }
+      list.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let row=-1,body='';
+      for(const [r,c,cell] of list){
+        if(row!==r){if(row>=0)body+='</row>';row=r;body+='<row r="'+(r+1)+'">'}
+        const value=cell.f?ed.valueAt(si,r,c):cell.v;
+        const xs=ed.resolvedStyle(cell),fmt={};
+        if(xs){
+          if(xs.font)fmt.font=xs.font;if(xs.fill)fmt.fill=xs.fill;
+          if(xs.h)fmt.h=xs.h;if(xs.border&&xs.border.some(Boolean))fmt.border=xs.border
+        }
+        if(cell.z&&cell.z!=='General')fmt.num=cell.z;
+        const id=styles.id(0,fmt);
+        let tt='',data=cell.f?'<f>'+X.esc(cell.f)+'</f>':'';
+        if(Formula.isErr(value)){tt='e';data+='<v>'+X.esc(['#REF!','#N/A','#DIV/0!','#NUM!','#NULL!','#NAME?','#VALUE!'].includes(value.e)?value.e:'#VALUE!')+'</v>'}
+        else if(typeof value==='number'&&Number.isFinite(value))data+='<v>'+value+'</v>';
+        else if(typeof value==='boolean'){tt='b';data+='<v>'+(value?1:0)+'</v>'}
+        else if(value!=null){
+          if(String(value).length>32767)throw Error(Formula.addr(r,c)+' 셀의 내용이 엑셀의 글자 수 한도를 넘습니다.');
+          if(cell.f){tt='str';data+='<v>'+X.esc(value)+'</v>'}
+          else{tt='inlineStr';data+='<is><t xml:space="preserve">'+X.esc(String(value).replace(/_x([\da-f]{4})_/gi,'_x005F_x$1_'))+'</t></is>'}
+        }
+        body+='<c r="'+Formula.addr(r,c)+'"'+(id?' s="'+id+'"':'')+(tt?' t="'+tt+'"':'')+'>'+data+'</c>'
+      }
+      if(row>=0)body+='</row>';
+      let cols='',merges='';
+      s.colW.forEach((w,i)=>{if(w)cols+='<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(255,w/7).toFixed(3)+'" customWidth="1"/>'});
+      if(s.merges.length)merges='<mergeCells count="'+s.merges.length+'">'+s.merges.map(m=>'<mergeCell ref="'+Formula.addr(m.r1,m.c1)+':'+Formula.addr(m.r2,m.c2)+'"/>').join('')+'</mergeCells>';
+      zip.file('xl/'+path,'<worksheet xmlns="'+XL_NS+'"><dimension ref="A1:'+Formula.addr(extent.r2,extent.c2)+'"/><sheetFormatPr defaultRowHeight="18"/>'+(cols?'<cols>'+cols+'</cols>':'')+'<sheetData>'+body+'</sheetData>'+merges+'</worksheet>')
+    }
+    styles.finish();
+    zip.file('xl/workbook.xml','<workbook xmlns="'+XL_NS+'" xmlns:r="'+rel+'"><sheets>'+sheets+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
+    zip.file('xl/_rels/workbook.xml.rels',rels(wr));
+    zip.file('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+parts+'</Types>');
+    return zip.generateAsync({type:'uint8array',compression:'DEFLATE'})
+  }
+};
+
 class SheetEditor {
   constructor(doc) {
     this.doc = doc; this.sheets = []; this.si = 0; this.sel = { r: 0, c: 0, r2: 0, c2: 0 }; this.calc = new Map();
@@ -5140,6 +5469,7 @@ class SheetEditor {
       }
       sh.rows = Math.max(100, ref.e.r + 30); sh.cols = Math.max(26, ref.e.c + 5);
       if (ws['!cols']) ws['!cols'].forEach((col, i) => { if (col) sh.colW[i] = Math.round(col.wpx || (col.wch ? col.wch * 7 + 5 : SH_COLW)); });
+      // SheetJS가 제공하지 않는 열 너비는 아래에서 XML을 읽어 보완한다.
       if (ws['!merges']) sh.merges = ws['!merges'].map(m => ({ r1: m.s.r, c1: m.s.c, r2: m.e.r, c2: m.e.c }));
       return sh;
     });
@@ -5189,7 +5519,7 @@ class SheetEditor {
       }
     }
     this.xfs = xfs;
-    this.src = { zip, sheetPaths: [] };
+    this.src = { zip, bytes:u8, sheetPaths: [] };
     sheetEls.forEach((se, i) => {
       const rid = se.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || X.a(se, 'r:id');
       let t = relMap[rid] || '';
@@ -5203,6 +5533,13 @@ class SheetEditor {
       const xml = await f.async('string');
       // 셀 서식 번호만 빠르게 추출
       const sh = this.sheets[i];
+      if(!sh.colW.some(Boolean)){
+        const part=xml.match(/<cols\b[\s\S]*?<\/cols>/);
+        if(part)for(const item of part[0].matchAll(/<col\b([^>]+)>/g)){
+          const a=item[1],min=+(a.match(/\bmin="(\d+)"/)||[])[1],max=+(a.match(/\bmax="(\d+)"/)||[])[1],width=+(a.match(/\bwidth="([\d.]+)"/)||[])[1];
+          if(min&&max&&width)for(let j=min-1;j<Math.min(max,sh.cols);j++)sh.colW[j]=Math.max(24,Math.round(width*7))
+        }
+      }
       const re = /<c\s([^>]*?)(\/?)>/g; let m;
       while ((m = re.exec(xml))) {
         const ra = /\br="([A-Z]+)(\d+)"/.exec(m[1]), sa = /\bs="(\d+)"/.exec(m[1]);
@@ -5257,8 +5594,11 @@ class SheetEditor {
     if (Formula.isErr(v)) return { t: v.e, err: true };
     if (typeof v === 'number') {
       let t;
+      if(cell.fmt && cell.fmt.num && cell.fmt.num!=='General')t=this.quickNumber(v,cell.fmt.num);
+      else
       if (!cell.edited && cell.w != null && !cell.f) t = cell.w;
       else if (cell.z && window.XLSX && XLSX.SSF) { try { t = XLSX.SSF.format(cell.z, v); } catch (e) { t = Formula.fmtNum(v); } }
+      else if(cell.z && this.numFormats().some(([z])=>z===cell.z))t=this.quickNumber(v,cell.z);
       else t = Formula.fmtNum(v);
       return { t, num: true };
     }
@@ -5299,26 +5639,27 @@ class SheetEditor {
     // 셀
     let html = '';
     const merged = new Set();
-    for (const m of S.merges) for (let r = m.r1; r <= m.r2; r++) for (let c = m.c1; c <= m.c2; c++) if (r !== m.r1 || c !== m.c1) merged.add(r + ',' + c);
+    for (const m of S.merges) for (let r = Math.max(r0,m.r1); r <= Math.min(r1,m.r2); r++) for (let c = Math.max(c0,m.c1); c <= Math.min(c1,m.c2); c++) if (r !== m.r1 || c !== m.c1) merged.add(r + ',' + c);
+    const mergeOrigins = new Map(S.merges.map(m=>[m.r1+','+m.c1,m]));
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
         const k = r + ',' + c;
         const cell = S.cells.get(k);
         const insel = r >= sr1 && r <= sr2 && c >= sc1 && c <= sc2 && (sr1 !== sr2 || sc1 !== sc2);
-        if (!cell && !insel) continue;
+        // 화면 안에 있는 빈 셀에도 연한 회색 눈금선을 표시한다.
         if (merged.has(k)) continue;
         const d = cell ? this.display(this.si, r, c) : { t: '' };
-        const xs = cell && cell.s != null && this.xfs ? this.xfs[cell.s] : null;
+        const xs = this.resolvedStyle(cell);
         let style = `left:${this.prefix[c]}px;top:${r * SH_ROW}px;width:${this.colW(c)}px;height:${SH_ROW}px;position:absolute`;
         let w = this.colW(c);
-        const m = S.merges.find(mm => mm.r1 === r && mm.c1 === c);
+        const m = mergeOrigins.get(k);
         if (m) { w = this.prefix[m.c2 + 1] - this.prefix[m.c1]; style = `left:${this.prefix[c]}px;top:${r * SH_ROW}px;width:${w}px;height:${(m.r2 - m.r1 + 1) * SH_ROW}px;position:absolute;display:flex;align-items:center;justify-content:center;z-index:1`; }
         let cls = 'sh-c' + (d.num ? ' num' : '') + (d.err ? ' err' : '') + (insel ? ' insel' : '');
         if (xs) {
           if (xs.font) { if (xs.font.b) style += ';font-weight:700'; if (xs.font.i) style += ';font-style:italic'; if (xs.font.color && xs.font.color !== '#000000') style += ';color:' + xs.font.color; if (xs.font.u) style += ';text-decoration:underline'; }
           if (xs.fill && !insel) style += ';background:' + xs.fill;
           if (xs.h === 'center' || xs.h === 'centerContinuous') style += ';text-align:center'; else if (xs.h === 'right') style += ';text-align:right'; else if (xs.h === 'left') style += ';text-align:left';
-          if (xs.border) { const [L, R, T, B] = xs.border; if (R) style += ';border-right-color:' + R + ';border-right-color:#555'; if (B) style += ';border-bottom-color:#555'; if (L && c > 0) style += ';box-shadow:inset 1px 0 0 #555'; if (T) style += ';border-top:1px solid #555'; }
+          if(xs.border)xs.border.forEach((color,i)=>{if(color)style+=';border-'+['left','right','top','bottom'][i]+':1px solid '+color});
         }
         if (m && !(xs && xs.h)) style += ';text-align:center';
         html += `<div class="${cls}" style="${style}"${cell && cell.cached ? ' title="지원하지 않는 함수라 파일에 저장된 값을 표시합니다"' : ''}>${U.escHTML(d.t)}</div>`;
@@ -5406,6 +5747,7 @@ class SheetEditor {
   }
   cancelEdit() { if (!this.editing) return; this.editing = false; this.editor.remove(); this.select(this.sel.r, this.sel.c); }
   commitEdit(val) {
+    if(!this.editing&&val===undefined)this.commitFx();
     if (!this.editing && val === undefined) return;
     if (this.editing) { if (val === undefined) val = this.editor.value; this.editing = false; this.editor.remove(); }
     this.setCell(this.sel.r, this.sel.c, val);
@@ -5414,14 +5756,15 @@ class SheetEditor {
     const S = this.S, k = r + ',' + c;
     const old = S.cells.get(k);
     const oldRaw = old ? (old.f ? '=' + old.f : old.v == null ? '' : Formula.isErr(old.v) ? old.v.e : String(old.v)) : '';
-    if (raw === oldRaw && !(old && old.w && raw !== old.w)) { this.draw(true); return; }
+    if (raw === oldRaw && !(old && old.w && raw !== old.w)) { if(!noUndo)this.draw(true); return; }
     if (!noUndo) { this.undoStack.push([{ si: this.si, k, before: old ? Object.assign({}, old) : null }]); this.redoStack = []; }
-    const cell = { s: old ? old.s : undefined, edited: true, z: old ? old.z : undefined };
+    const cell = { fmt:old&&old.fmt, s: old ? old.s : undefined, edited: true, z: old ? old.z : undefined };
     raw = String(raw ?? '');
     if (raw.startsWith('=') && raw.length > 1) cell.f = raw.slice(1);
-    else if (raw === '') { if (cell.s == null) { S.cells.delete(k); this.markDirty(r, c); return; } cell.v = null; }
+    else if (raw === '') { if (cell.s == null && !cell.fmt) { S.cells.delete(k); if(noUndo)this.dirtyCells.add(this.key(r,c));else this.markDirty(r, c); return; } cell.v = null; }
     else cell.v = inferValue(raw);
     S.cells.set(k, cell);
+    if(noUndo){this.dirtyCells.add(this.key(r,c));return}
     if (r >= S.rows - 5) { S.rows += 50; this.layout(); }
     if (c >= S.cols - 2) { S.cols += 5; this.layout(); }
     this.markDirty(r, c);
@@ -5438,6 +5781,13 @@ class SheetEditor {
     const from = redo ? this.redoStack : this.undoStack, to = redo ? this.undoStack : this.redoStack;
     const batch = from.pop();
     if (!batch) return;
+    if(batch.merge){
+      const s=this.sheets[batch.si];if(!s)return;
+      to.push({merge:true,si:batch.si,previous:s.merges});
+      s.merges=batch.previous;s.mergeChanged=true;
+      if(this.si!==batch.si){this.si=batch.si;this.renderTabs();this.layout()}
+      this.select(this.sel.r,this.sel.c);App.setDirty(this.doc);return
+    }
     const inv = [];
     for (const it of batch) {
       const sh = this.sheets[it.si];
@@ -5456,6 +5806,7 @@ class SheetEditor {
     const batch = [];
     for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const k = r + ',' + c; const old = this.S.cells.get(k); if (old && (old.f || old.v != null)) { batch.push({ si: this.si, k, before: Object.assign({}, old) }); this.setCell(r, c, '', true); } }
     if (batch.length) { this.undoStack.push(batch); this.redoStack = []; }
+    if(batch.length){this.recalc();this.refreshBar();this.draw(true);App.setDirty(this.doc);App.updateStatus()}
   }
   copyText() {
     const { r1, r2, c1, c2 } = this.selRange();
@@ -5470,7 +5821,9 @@ class SheetEditor {
     rows.forEach((row, i) => row.forEach((v, j) => { const r = this.sel.r + i, c = this.sel.c + j; const k = r + ',' + c; const old = this.S.cells.get(k); batch.push({ si: this.si, k, before: old ? Object.assign({}, old) : null }); this.setCell(r, c, v, true); }));
     if (batch.length) { this.undoStack.push(batch); this.redoStack = []; }
     this.sel.r2 = this.sel.r + rows.length - 1; this.sel.c2 = this.sel.c + Math.max(...rows.map(r => r.length)) - 1;
-    this.draw(true);
+    this.S.rows=Math.max(this.S.rows,this.sel.r2+8);this.S.cols=Math.max(this.S.cols,this.sel.c2+3);
+    this.recalc();this.layout();this.refreshBar();this.addrIn.value=Formula.addr(this.sel.r,this.sel.c)+':'+Formula.addr(this.sel.r2,this.sel.c2);
+    App.setDirty(this.doc);App.updateStatus();
   }
   /* ---------- 이벤트 ---------- */
   bind() {
@@ -5485,6 +5838,7 @@ class SheetEditor {
     this.body.addEventListener('pointerdown', e => {
       if (e.target === this.editor) return;
       if (this.editing) this.commitEdit();
+      this.commitFx();
       const p = cellAt(e);
       if (e.shiftKey) this.select(p.r, p.c, true); else this.select(p.r, p.c);
       if (e.pointerType !== 'touch') { dragging = true; this.body.setPointerCapture(e.pointerId); }
@@ -5499,8 +5853,11 @@ class SheetEditor {
     this.body.addEventListener('copy', e => { if (this.editing) return; e.preventDefault(); e.clipboardData.setData('text/plain', this.copyText()); });
     this.body.addEventListener('cut', e => { if (this.editing) return; e.preventDefault(); e.clipboardData.setData('text/plain', this.copyText()); this.clearRange(); });
     this.body.addEventListener('paste', e => { if (this.editing) return; e.preventDefault(); const t = e.clipboardData.getData('text/plain'); if (t) this.pasteText(t); });
+    this.fxIn.addEventListener('input',()=>{this._fxPending=true});
+    this.fxIn.addEventListener('blur',()=>this.commitFx());
     this.fxIn.addEventListener('keydown', e => {
       if (e.isComposing || e.keyCode === 229) return;
+      if(e.key==='Enter'||e.key==='Escape')this._fxPending=false;
       if (e.key === 'Enter') { e.preventDefault(); this.setCell(this.sel.r, this.sel.c, this.fxIn.value); this.select(this.sel.r + 1, this.sel.c); this.body.focus(); }
       else if (e.key === 'Escape') { this.select(this.sel.r, this.sel.c); this.body.focus(); }
     });
@@ -5522,6 +5879,7 @@ class SheetEditor {
         const c = +rz.dataset.rz, x0 = e.clientX, w0 = this.colW(c);
         const mv = ev => { this.S.colW[c] = Math.max(24, Math.round(w0 + ev.clientX - x0)); this.layout(); };
         const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); App.setDirty(this.doc); };
+        this.S.widthChanged=true;
         window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
       } else if (chd) { const c = +chd.dataset.c; this.select(0, c); this.select(this.S.rows - 1, c, true); this.sel.r = 0; }
     });
@@ -5531,6 +5889,8 @@ class SheetEditor {
   gridKey(e) {
     if (this.editing || e.isComposing) return;
     const mod = e.ctrlKey || e.metaKey;
+    if(e.altKey&&e.code==='Equal'){e.preventDefault();return this.autoSum()}
+    if(mod&&['d','r'].includes(e.key.toLowerCase())&&(this.sel.r!==this.sel.r2||this.sel.c!==this.sel.c2)){e.preventDefault();return this.fillSeries(e.key.toLowerCase()==='d')}
     const { r, c } = this.sel;
     const mv = (dr, dc) => { e.preventDefault(); if (e.shiftKey) this.select(this.sel.r2 + dr, this.sel.c2 + dc, true); else this.select(r + dr, c + dc); };
     switch (e.key) {
@@ -5601,18 +5961,207 @@ class SheetEditor {
     rows.sort((x, y) => desc ? -cmpv(x.v, y.v) || 0 : cmpv(x.v, y.v));
     const batch = [];
     rows.forEach((x, i) => x.row.forEach((cell, j) => { const k = (r1 + i) + ',' + (c1 + j); batch.push({ si: this.si, k, before: S.cells.get(k) ? Object.assign({}, S.cells.get(k)) : null }); if (cell) S.cells.set(k, Object.assign({}, cell, { edited: true, ast: null })); else S.cells.delete(k); this.dirtyCells.add(this.si + '|' + k); }));
-    this.undoStack.push(batch);
+    this.undoStack.push(batch);this.redoStack=[];
     UI.toast(`${rows.length}줄을 ${desc ? '내림차순' : '오름차순'}으로 정렬했습니다. (수식의 상대 참조는 바뀌지 않습니다)`, '', 4000);
     this.recalc(); this.draw(true); App.setDirty(this.doc);
   }
-  autoSum() {
-    const { r, c } = this.sel;
-    let r0 = r - 1; while (r0 >= 0 && typeof this.valueAt(this.si, r0, c) === 'number') r0--;
-    if (r0 < r - 1) return this.setCell(r, c, `=SUM(${Formula.addr(r0 + 1, c)}:${Formula.addr(r - 1, c)})`);
-    let c0 = c - 1; while (c0 >= 0 && typeof this.valueAt(this.si, r, c0) === 'number') c0--;
-    if (c0 < c - 1) return this.setCell(r, c, `=SUM(${Formula.addr(r, c0 + 1)}:${Formula.addr(r, c - 1)})`);
-    this.startEdit('=SUM(');
+  commitFx(){
+    if(!this._fxPending||this.viewOnly)return;
+    this._fxPending=false;
+    this.setCell(this.sel.r,this.sel.c,this.fxIn.value)
   }
+  occupied(r,c){
+    const x=this.S.cells.get(r+','+c);return !!(x&&(x.f||x.v!=null&&x.v!==''))
+  }
+  batchEdit(changes){
+    if(this.viewOnly||!changes.length)return;
+    const batch=[],S=this.S;
+    for(const [r,c,v] of changes){
+      const k=r+','+c,before=S.cells.get(k)||null;
+      batch.push({si:this.si,k,before});
+      if(v)S.cells.set(k,v);else S.cells.delete(k);
+      this.dirtyCells.add(this.key(r,c));
+      if(r>=S.rows-2)S.rows=r+21;if(c>=S.cols-1)S.cols=c+6
+    }
+    this.undoStack.push(batch);this.redoStack=[];
+    this.recalc();this.layout();App.setDirty(this.doc);App.updateStatus()
+  }
+  autoSum(fn='SUM',direction='auto'){
+    if(this.viewOnly)return;
+    this.commitEdit();
+    let {r1,r2,c1,c2}=this.selRange();
+    const valid=(r,c)=>typeof this.valueAt(this.si,r,c)==='number';
+    const empty=(r,c)=>!this.occupied(r,c);
+    const changes=[];
+    let blocked=false;
+    const add=(ar,ac,br,bc,r,c)=>{
+      if(ar>br||ac>bc)return;
+      let found=false;
+      for(let i=ar;i<=br&&!found;i++)for(let j=ac;j<=bc;j++)if(valid(i,j)){found=true;break}
+      if(!found)return;
+      if(!empty(r,c)||this.S.merges.some(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2)||r>=1048576||c>=16384){blocked=true;return}
+      const target=this.S.cells.get(r+','+c);
+      changes.push([r,c,{s:target&&target.s,fmt:target&&target.fmt,z:target&&target.z,edited:true,f:fn+'('+Formula.addr(ar,ac)+':'+Formula.addr(br,bc)+')'}])
+    };
+    if(r1===r2&&c1===c2){
+      const isEmpty=empty(r1,c1);
+      const vertical=direction==='down'||(direction==='auto'&&(valid(r1-1,c1)||!valid(r1,c1-1)));
+      if(isEmpty){
+        if(vertical){let t=r1;while(t>0&&valid(t-1,c1))t--;add(t,c1,r1-1,c1,r1,c1)}
+        else {let l=c1;while(l>0&&valid(r1,l-1))l--;add(r1,l,r1,c1-1,r1,c1)}
+      }else if(valid(r1,c1)){
+        if(vertical){while(r1>0&&valid(r1-1,c1))r1--;while(valid(r2+1,c1))r2++;add(r1,c1,r2,c1,r2+1,c1)}
+        else{while(c1>0&&valid(r1,c1-1))c1--;while(valid(r1,c2+1))c2++;add(r1,c1,r1,c2,r1,c2+1)}
+      }
+    }else{
+      if((r2-r1+1)*(c2-c1+1)>1000000)return UI.toast('계산할 범위를 줄여 주세요.');
+      // 머리글로 열 또는 행 전체를 선택해도 데이터 바로 옆에 배치한다.
+      const allRows=r1===0&&r2===this.S.rows-1,allCols=c1===0&&c2===this.S.cols-1;
+      if(allRows||allCols){
+        let lr=r1,lc=c1;
+        for(const key of this.S.cells.keys()){
+          const [r,c]=key.split(',').map(Number);
+          if(r>=r1&&r<=r2&&c>=c1&&c<=c2&&this.occupied(r,c)){lr=Math.max(lr,r);lc=Math.max(lc,c)}
+        }
+        if(allRows)r2=lr;if(allCols)c2=lc
+      }
+      let endRowBlank=r1!==r2,endColBlank=c1!==c2;
+      for(let c=c1;c<=c2;c++)if(!empty(r2,c))endRowBlank=false;
+      for(let r=r1;r<=r2;r++)if(!empty(r,c2))endColBlank=false;
+      const way=direction==='auto'?(allRows?'down':allCols||r1===r2?'right':endRowBlank&&endColBlank?'both':endColBlank?'right':'down'):direction;
+      const lastR=r2-(endRowBlank?1:0),lastC=c2-(endColBlank?1:0);
+      if(way==='down'||way==='both')for(let c=c1;c<=lastC;c++)add(r1,c,lastR,c,lastR+1,c);
+      if(way==='right'||way==='both')for(let r=r1;r<=lastR;r++)add(r,c1,r,lastC,r,lastC+1);
+      if(way==='both')add(r1,c1,lastR,lastC,lastR+1,lastC+1)
+    }
+    if(blocked)return UI.toast('결과를 넣을 칸에 값이나 병합 셀이 있습니다. 빈칸을 확보해 주세요.','err');
+    if(!changes.length)return UI.toast('숫자 범위를 선택하거나 숫자 바로 아래 또는 오른쪽 빈칸을 클릭하세요.');
+    this.batchEdit(changes);const [r,c,x]=changes[0];
+    this.select(r,c);const last=changes[changes.length-1];
+    if(changes.length>1&&changes.every(([i,j])=>i===r||j===c))this.select(last[0],last[1],true);
+    this.body.focus({preventScroll:true});
+    UI.toast(changes.length===1?Formula.addr(r,c)+' = '+this.display(this.si,r,c).t:fn+' 수식 '+changes.length+'개를 넣었습니다.','ok')
+  }
+  calcMenu(b){
+    UI.menu(b,[{header:'선택한 범위 계산'},...[['SUM','합계'],['AVERAGE','평균'],['COUNT','숫자 개수'],['MAX','최댓값'],['MIN','최솟값']].map(([fn,label])=>({label,hint:fn,action:()=>this.autoSum(fn)})),'-',{header:'합계를 넣을 위치'},...['열마다 아래에','행마다 오른쪽에','아래와 오른쪽에 모두'].map((label,i)=>({label,action:()=>this.autoSum('SUM',['down','right','both'][i])}))])
+  }
+  numFormats(){return [['General','일반'],['#,##0','천 단위 구분'],['#,##0.00','소수 둘째 자리'],['0.0%','백분율'],['"₩"#,##0','원화'],['yyyy-mm-dd','날짜']]}
+  quickNumber(v,z){
+    if(z==='yyyy-mm-dd'){const d=new Date(Date.UTC(1899,11,30)+Math.floor(v)*86400000);return Number.isNaN(d.getTime())?'####':d.toISOString().slice(0,10)}
+    if(z==='0.0%')return (100*v).toFixed(1)+'%';
+    if(z==='General')return Formula.fmtNum(v);
+    const d=z==='#,##0.00'?2:0;
+    return (z.includes('₩')?'₩':'')+v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d})
+  }
+  resolvedStyle(cell){
+    if(!cell)return null;
+    const base=this.xfs&&cell.s!=null?this.xfs[cell.s]:null;
+    if(!cell.fmt)return base;
+    const f=cell.fmt,style={...base,font:{...(base&&base.font),...f.font}};
+    if('fill'in f)style.fill=f.fill;
+    if('h'in f)style.h=f.h;
+    if('border'in f)style.border=f.border;
+    return style
+  }
+  formatCells(patch){
+    if(this.viewOnly)return;
+    this.commitEdit();
+    const {r1,r2,c1,c2}=this.selRange(),changes=[];
+    if((r2-r1+1)*(c2-c1+1)>50000)return UI.toast('서식 적용 범위를 5만 칸 이내로 선택하세요.');
+    for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){
+      const x={...this.S.cells.get(r+','+c)},prev=x.fmt||{};
+      if(!patch){delete x.s;delete x.z;delete x.w;x.fmt={num:'General'}}
+      else{
+        x.fmt={...prev,...patch};
+        if(patch.font)x.fmt.font={...prev.font,...patch.font};
+        if(patch.num){x.z=patch.num;delete x.w}
+      }
+      changes.push([r,c,x])
+    }
+    this.batchEdit(changes)
+  }
+  toggleFont(key){
+    const xs=this.resolvedStyle(this.S.cells.get(this.sel.r+','+this.sel.c));
+    this.formatCells({font:{[key]:!(xs&&xs.font&&xs.font[key])}})
+  }
+  relativeFormula(src,dr,dc){
+    const tokens=/"(?:[^"]|"")*"|'(?:[^']|'')*'!|[\w가-힣.]+!|\$?[A-Za-z]{1,3}\$?[1-9]\d*/g;
+    return src.replace(tokens,(chunk,idx)=>{
+      if(chunk.startsWith('"')||chunk.endsWith('!')||/[\w.가-힣]/.test(src[idx-1]||'')||/[\w.가-힣(!]/.test(src[idx+chunk.length]||''))return chunk;
+      return chunk.replace(/^(\$?)([a-zA-Z]{1,3})(\$?)(\d+)$/,(_,ca,col,ra,row)=>{
+        const c=Formula.colToNum(col.toUpperCase())+(ca?0:dc),r=+row+(ra?0:dr);
+        return c<0||c>=16384||r<1||r>1048576?'#REF!':ca+Formula.numToCol(c)+ra+r
+      })
+    })
+  }
+  fillSeries(down){
+    this.commitEdit();const {r1,r2,c1,c2}=this.selRange(),changes=[];
+    if(down?r1===r2:c1===c2)return UI.toast('원본과 채울 칸을 함께 선택하세요.');
+    if((r2-r1+1)*(c2-c1+1)>50000)return UI.toast('채우기 범위를 줄이세요.');
+    if(this.S.merges.some(m=>m.r1<=r2&&m.r2>=r1&&m.c1<=c2&&m.c2>=c1))return UI.toast('병합한 셀은 채울 수 없습니다.');
+    for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){
+      const rr=down?r1:r,cc=down?c:c1;if(rr===r&&cc===c)continue;
+      const prev=this.S.cells.get(rr+','+cc);if(!prev)continue;
+      const dest={...prev};if(dest.f){dest.f=this.relativeFormula(dest.f,r-rr,c-cc);delete dest.ast;delete dest.v;delete dest.w;dest.edited=true}
+      changes.push([r,c,dest])
+    }
+    this.batchEdit(changes)
+  }
+  fitColumns(){
+    this.commitEdit();
+    const {c1,c2}=this.selRange(),ctx=document.createElement('canvas').getContext('2d');ctx.font='14px "Malgun Gothic", sans-serif';
+    const widths=new Map();
+    for(const [k,x] of this.S.cells){
+      const [r,c]=k.split(',').map(Number);if(c<c1||c>c2)continue;
+      const w=ctx.measureText(this.display(this.si,r,c).t).width;
+      widths.set(c,Math.min(520,Math.max(widths.get(c)||54,Math.ceil(w)+20)))
+    }
+    if(!widths.size)return UI.toast('내용이 있는 열을 선택하세요.');
+    for(const [c,w] of widths)this.S.colW[c]=w;
+    this.S.widthChanged=true;this.layout();App.setDirty(this.doc)
+  }
+  mergeCells(split){
+    if(this.viewOnly)return;
+    this.commitEdit();
+    const s=this.S,rg=this.selRange(),{r1,r2,c1,c2}=rg;
+    const overlaps=m=>m.r1<=r2&&m.r2>=r1&&m.c1<=c2&&m.c2>=c1;
+    const previous=s.merges;
+    if(split){
+      if(!previous.some(overlaps))return UI.toast('병합된 셀을 선택하세요.');
+      s.merges=previous.filter(m=>!overlaps(m))
+    }else{
+      if(r1===r2&&c1===c2)return UI.toast('병합할 칸을 드래그해 선택하세요.');
+      if(previous.some(overlaps))return UI.toast('겹치는 병합을 먼저 해제하세요.');
+      for(const k of s.cells.keys()){
+        const [r,c]=k.split(',').map(Number);
+        if((r!==r1||c!==c1)&&r>=r1&&r<=r2&&c>=c1&&c<=c2&&this.occupied(r,c))return UI.toast('왼쪽 위 이외의 칸에 값이 있어 병합하지 않았습니다.','err')
+      }
+      s.merges=previous.concat([rg])
+    }
+    s.mergeChanged=true;this.undoStack.push({merge:true,si:this.si,previous});this.redoStack=[];
+    this.select(r1,c1);App.setDirty(this.doc)
+  }
+  replaceMerges(doc,s){
+    const parent=doc.documentElement;
+    const old=X.kid(parent,'mergeCells');if(old)old.remove();
+    if(!s.merges.length)return;
+    const g=doc.createElementNS(XL_NS,'mergeCells');g.setAttribute('count',s.merges.length);
+    for(const m of s.merges){const el=doc.createElementNS(XL_NS,'mergeCell');el.setAttribute('ref',Formula.addr(m.r1,m.c1)+':'+Formula.addr(m.r2,m.c2));g.append(el)}
+    const prior=['sheetPr','dimension','sheetViews','sheetFormatPr','cols','sheetData','sheetCalcPr','sheetProtection','protectedRanges','scenarios','autoFilter','sortState','dataConsolidate','customSheetViews'];
+    parent.insertBefore(g,X.kids(parent).find(el=>!prior.includes(el.localName))||null)
+  }
+  refreshBar(){
+    const {r,c}=this.sel,x=this.S.cells.get(r+','+c);
+    this.fxIn.value=!x?'':x.f?'='+x.f:x.v==null?'':Formula.isErr(x.v)?x.v.e:String(x.v)
+  }
+
+
+
+
+
+
+
+
   insertFn(name) { this.startEdit('=' + name + '('); }
   /* ---------- 도구 막대 ---------- */
   renderToolbar(tb) {
@@ -5622,7 +6171,20 @@ class SheetEditor {
     TB.btn(q, { icon: 'undo', title: '실행 취소', on: () => this.undo() });
     TB.btn(q, { icon: 'redo', title: '다시 실행', on: () => this.undo(true) });
     const g1 = TB.group(r1, '계산');
-    TB.btn(g1, { glyph: 'Σ', label: '자동 합계', wide: true, title: '위쪽(또는 왼쪽) 숫자 합계', on: () => this.autoSum() });
+    TB.btn(g1, { glyph: 'Σ', label: '자동 합계', wide: true, title: '자동 합계 (Alt+=) · 선택한 열 아래 또는 행 오른쪽에 합계 표시', on: () => this.autoSum() });
+    TB.btn(g1,{label:'계산 ▾',title:'평균 · 개수 · 최댓값 · 최솟값 · 행과 열 합계',on:(e,b)=>this.calcMenu(b)});
+    const fmt=TB.group(r1,'셀 서식');
+    for(const [key,label,title] of [['b','<b>가</b>','굵게'],['i','<i>가</i>','기울임'],['u','<u>가</u>','밑줄']])TB.btn(fmt,{glyph:label,title,on:()=>this.toggleFont(key)});
+    TB.btn(fmt,{label:'글자색',on:(e,b)=>UI.palette(b,UI.COLORS,v=>this.formatCells({font:{color:v||'#000000'}}))});
+    TB.btn(fmt,{label:'채우기 색',on:(e,b)=>UI.palette(b,UI.COLORS,v=>this.formatCells({fill:v||null}))});
+    for(const [align,icon,label] of [['left','alignL','왼쪽'],['center','alignC','가운데'],['right','alignR','오른쪽']])TB.btn(fmt,{icon,title:label+' 정렬',on:()=>this.formatCells({h:align})});
+    TB.btn(fmt,{label:'테두리 ▾',on:(e,b)=>UI.menu(b,[{label:'모든 테두리',action:()=>this.formatCells({border:Array(4).fill('#646f80')})},{label:'아래쪽 테두리',action:()=>this.formatCells({border:[null,null,null,'#41516a']})},{label:'테두리 없음',action:()=>this.formatCells({border:[]})}])});
+    TB.btn(fmt,{label:'표시 형식 ▾',on:(e,b)=>UI.menu(b,[...this.numFormats().map(([num,label])=>({label,hint:num,action:()=>this.formatCells({num})})),'-',{label:'셀 서식 초기화',action:()=>this.formatCells(null)}])});
+    const more=TB.group(r1,'채우기');
+    TB.btn(more,{label:'자동 너비',title:'선택한 열의 내용에 맞춤',on:()=>this.fitColumns()});
+    TB.btn(more,{label:'채우기 ▾',on:(e,b)=>UI.menu(b,[{label:'아래로 채우기',hint:'Ctrl+D',action:()=>this.fillSeries(true)},{label:'오른쪽으로 채우기',hint:'Ctrl+R',action:()=>this.fillSeries(false)}])});
+    TB.btn(fmt,{label:'병합 ▾',on:(e,b)=>UI.menu(b,[{label:'셀 병합',action:()=>this.mergeCells(false)},{label:'병합 해제',action:()=>this.mergeCells(true)}])});
+
     TB.btn(g1, { label: 'fx 함수', title: '함수 넣기', on: (e, b) => UI.menu(b, [['SUM', '합계'], ['AVERAGE', '평균'], ['COUNT', '숫자 개수'], ['COUNTA', '값 개수'], ['MAX', '최댓값'], ['MIN', '최솟값'], ['ROUND', '반올림'], ['IF', '조건'], ['COUNTIF', '조건 개수'], ['SUMIF', '조건 합계'], ['AVERAGEIF', '조건 평균'], ['RANK', '순위'], ['VLOOKUP', '찾기'], ['INDEX', '위치 값'], ['MATCH', '위치 찾기'], ['STDEV', '표준편차'], ['IFERROR', '오류 처리'], ['TODAY', '오늘 날짜']].map(([f, d]) => ({ label: f, hint: d, action: () => this.insertFn(f) }))) });
     const g2 = TB.group(r1, '행·열');
     TB.btn(g2, { label: '행 삽입', title: '선택한 행 위에 삽입', on: () => this.structOp('insRow') });
@@ -5729,7 +6291,7 @@ class SheetEditor {
         const own = !m || (r === m.r1 && c === Math.max(m.c1, c1));
         const cell = sh.cells.get(ar + ',' + ac);
         const d = own && cell ? this.display(si, ar, ac) : { t: '' };
-        const xs = cell && cell.s != null && this.xfs ? this.xfs[cell.s] : null;
+        const xs = this.resolvedStyle(cell);
         let st = 'padding:1px 4px;vertical-align:bottom;';
         if (grid) st += 'border:1px solid #cfcfcf;';
         if (xs && xs.border) { const [L, R, T, B] = xs.border; if (L) st += `border-left:1px solid ${L};`; if (R) st += `border-right:1px solid ${R};`; if (T) st += `border-top:1px solid ${T};`; if (B) st += `border-bottom:1px solid ${B};`; }
@@ -5786,8 +6348,8 @@ class SheetEditor {
     const keep = this.srcFmt === 'xlsx' && this.src && !this.structural;
     const f = [];
     if (keep) f.push({ id: 'xlsx-keep', label: '엑셀 (.xlsx) · 원본 서식 유지', icon: 'sheet', hint: '권장', keep: true });
-    f.push({ id: 'xlsx', label: keep ? '엑셀 (.xlsx) · 새로 저장(값·수식만)' : '엑셀 (.xlsx)', icon: 'sheet', keep: true });
-    f.push({ id: 'csv', label: 'CSV (현재 시트)', hint: '엑셀 한글 호환' });
+    f.push({ id: 'xlsx', label: keep ? '엑셀 (.xlsx) · 새 통합 문서로 저장' : '엑셀 (.xlsx)', icon: 'sheet', keep: true });
+    f.push({ id: 'csv', label: 'CSV (현재 시트)', hint: '표시값만 · 수식과 서식은 XLSX로 보존' });
     f.push('-', { id: 'pdf', label: 'PDF 파일 (.pdf)', icon: 'pdf', hint: '바로 저장', ask: () => this.askPrint(true) });
     f.push({ id: 'print', label: '인쇄', icon: 'print', hint: '프린터 · PDF로 저장', print: true, run: () => this.print() });
     return f;
@@ -5802,38 +6364,40 @@ class SheetEditor {
       return { blob: '\uFEFF' + lines.join('\r\n'), ext: 'csv', mime: 'text/csv;charset=utf-8', note: this.sheets.length > 1 ? `CSV에는 현재 시트(${this.S.name})만 저장됩니다.` : null };
     }
     if (id === 'xlsx-keep') return { blob: await this.saveKeep(), ext: 'xlsx', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
-    const XLSX = await Lib.load('xlsx');
-    const wb = XLSX.utils.book_new();
-    for (let si = 0; si < this.sheets.length; si++) {
-      const sh = this.sheets[si];
-      const ws = {};
-      let mr = 0, mc = 0;
-      for (const [k, cell] of sh.cells) {
-        const [r, c] = k.split(',').map(Number);
-        if (cell.v == null && !cell.f) continue;
-        const a = Formula.addr(r, c);
-        const v = cell.f ? this.valueAt(si, r, c) : cell.v;
-        const o = {};
-        if (cell.f) o.f = cell.f;
-        if (Formula.isErr(v)) { o.t = 'e'; o.v = 0x0F; o.w = v.e; }
-        else if (typeof v === 'number') { o.t = 'n'; o.v = v; if (cell.z) o.z = cell.z; }
-        else if (typeof v === 'boolean') { o.t = 'b'; o.v = v; }
-        else { o.t = 's'; o.v = v == null ? '' : String(v); }
-        ws[a] = o; mr = Math.max(mr, r); mc = Math.max(mc, c);
-      }
-      ws['!ref'] = 'A1:' + Formula.addr(mr, mc);
-      if (sh.merges.length) ws['!merges'] = sh.merges.map(m => ({ s: { r: m.r1, c: m.c1 }, e: { r: m.r2, c: m.c2 } }));
-      if (sh.colW.some(Boolean)) ws['!cols'] = Array.from({ length: mc + 1 }, (_, i) => ({ wpx: this.sheets[si].colW[i] || SH_COLW }));
-      XLSX.utils.book_append_sheet(wb, ws, sh.name.slice(0, 31));
-    }
-    const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array', compression: true });
-    return { blob: new Uint8Array(out), ext: 'xlsx', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', note: this.src && this.srcFmt === 'xlsx' ? '값과 수식만 저장했습니다(셀 서식 제외).' : null };
+    return {blob:await GridBook.fresh(this),ext:'xlsx',mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',note:this.src?'새 통합 문서에는 기존 차트와 고급 서식이 포함되지 않습니다.':null};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   }
   async saveKeep() {
-    const zip = this.src.zip;
+    const zip = await (await Lib.load('jszip')).loadAsync(this.src.bytes);
+    const style=await GridBook.styles(zip);
     const touched = new Set([...this.dirtyCells].map(k => +k.split('|')[0]));
     // 수식이 있는 시트는 계산 결과(캐시 값)도 갱신
     this.sheets.forEach((sh, si) => { for (const cell of sh.cells.values()) if (cell.f) { touched.add(si); break; } });
+    this.sheets.forEach((s,i)=>{if(s.widthChanged||s.mergeChanged)touched.add(i)});
     for (const si of touched) {
       const p = this.src.sheetPaths[si];
       const f = p && zip.file(p);
@@ -5857,7 +6421,7 @@ class SheetEditor {
         const rn = r + 1, ref = Formula.addr(r, c);
         let row = rows.get(rn);
         if (!row) {
-          if (!cell || (cell.v == null && !cell.f)) continue;
+          if (!cell || (cell.v == null && !cell.f && !cell.fmt && cell.s==null)) continue;
           row = doc.createElementNS(XL_NS, 'row'); row.setAttribute('r', rn);
           const after = [...rows.keys()].filter(x => x > rn).sort((a, b) => a - b)[0];
           sd.insertBefore(row, after ? rows.get(after) : null);
@@ -5866,11 +6430,13 @@ class SheetEditor {
         row.removeAttribute('spans');
         let ce = X.kids(row, 'c').find(x => X.a(x, 'r') === ref);
         if (!ce) {
-          if (!cell || (cell.v == null && !cell.f)) continue;
+          if (!cell || (cell.v == null && !cell.f && !cell.fmt && cell.s==null)) continue;
           ce = doc.createElementNS(XL_NS, 'c'); ce.setAttribute('r', ref);
           const next = X.kids(row, 'c').find(x => Formula.colToNum(X.a(x, 'r').replace(/\d+/g, '')) > c);
           row.insertBefore(ce, next || null);
         }
+        const styleID=cell&&cell.fmt?style.id(cell.s||0,cell.fmt):cell&&cell.s;
+        if(styleID!=null)ce.setAttribute('s',styleID);else ce.removeAttribute('s');
         for (const ch of X.kids(ce)) if (['f', 'v', 'is'].includes(ch.localName)) ce.removeChild(ch);
         ce.removeAttribute('t');
         if (!cell || (cell.v == null && !cell.f)) { if (!X.a(ce, 's')) row.removeChild(ce); continue; }
@@ -5910,6 +6476,8 @@ class SheetEditor {
       // 사용 범위 갱신
       const dim = X.first(doc, 'dimension');
       if (dim) { const { r2, c2 } = this.usedRange(si); dim.setAttribute('ref', 'A1:' + Formula.addr(Math.max(r2, 0), Math.max(c2, 0))); }
+      if(this.sheets[si].mergeChanged)this.replaceMerges(doc,this.sheets[si]);
+      if(this.sheets[si].widthChanged)GridBook.widths(doc,sd,this.sheets[si]);
       zip.file(p, X.ser(doc));
     }
     // 계산 체인 제거 + 열 때 다시 계산
@@ -5932,7 +6500,7 @@ class SheetEditor {
     }
     cp.setAttribute('fullCalcOnLoad', '1');
     zip.file('xl/workbook.xml', X.ser(wb));
-    this.dirtyCells = new Set();
+    style.finish();
     return await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
   async serialize() {
@@ -6023,6 +6591,7 @@ class SlideEditor {
   }
   async load(u8, fmt) {
     this.srcFmt = fmt;
+    this.history=[];this.future=[];
     const JS = await Lib.load('jszip');
     const zip = this.zip = await JS.loadAsync(u8);
     this.parts = new Map();   // path → {doc, dirty}
@@ -6041,7 +6610,7 @@ class SlideEditor {
     }
     if (!this.slides.length) throw new Error('슬라이드가 없습니다.');
     this.defTxt = X.first(pres, 'defaultTextStyle');
-    this.renderAll();
+    await this.renderAll();
   }
   async addSlideInfo(path, sidEl, at) {
     const doc = await this.part(path);
@@ -6049,6 +6618,7 @@ class SlideEditor {
     const layRel = Object.values(rels.byId).find(r => r.type === RT.layout);
     const layout = layRel ? await this.layoutInfo(layRel.path) : null;
     const info = { path, doc, sidEl, layout };
+    info.snapshot=X.ser(doc);
     if (at == null) this.slides.push(info); else this.slides.splice(at, 0, info);
     return info;
   }
@@ -6275,7 +6845,7 @@ class SlideEditor {
         } else { const f = this.fill(bgs.pr, ctx); if (f) div.style.background = f; }
       }
     }
-    const showMaster = d => !d || X.a(d.documentElement, 'showMasterSp') !== '0';
+    const showMaster = d => !d || !['0','false'].includes(X.a(d.documentElement, 'showMasterSp'));
     if (ctx.master && showMaster(slide.doc) && showMaster(ctx.layout && ctx.layout.doc)) await this.renderTree(X.first(ctx.master.doc, 'spTree'), div, Object.assign({}, ctx, { part: ctx.master.path, deco: true }), false);
     if (ctx.layout && showMaster(slide.doc)) await this.renderTree(X.first(ctx.layout.doc, 'spTree'), div, Object.assign({}, ctx, { part: ctx.layout.path, deco: true }), false);
     await this.renderTree(X.first(slide.doc, 'spTree'), div, ctx, editable);
@@ -6571,7 +7141,8 @@ class SlideEditor {
   bind() {
     window.addEventListener('resize', () => { if (App.active && App.active.editor === this) this.fit(); });
     this.stage.addEventListener('pointerdown', e => this.onDown(e));
-    this.stage.addEventListener('dblclick', e => { const el = this.hitEl(e.target); if (el) this.editText(el, e); });
+    this.stage.addEventListener('contextmenu',e=>{if(!this.hitEl(e.target)&&!Viewer.on){e.preventDefault();this.backgroundDialog()}});
+    this.stage.addEventListener('dblclick', e => { const el = this.hitEl(e.target); if (el) this.editText(el, e); else if(!Viewer.on&&!$('.modal-bg'))this.backgroundDialog(); });
     this.main.addEventListener('pointerdown', e => { if (e.target === this.main) { this.commitText(); this.deselect(); } });
   }
   hitEl(t) {
@@ -6585,7 +7156,7 @@ class SlideEditor {
     if (hd && this.sel) return this.startDrag(e, hd.dataset.h || 'move');
     const el = this.hitEl(e.target);
     if (this.editingEl) this.commitText();
-    if (!el) { this.deselect(); return; }
+    if (!el) { this.deselect(); this.stage.classList.add('bg-selected'); if(e.pointerType==='touch'&&Date.now()-(this._bgTap||0)<380)this.backgroundDialog();this._bgTap=Date.now(); return; }
     const now = Date.now();
     if (this.sel === el && now - (this._lastTap || 0) < 380) { this.editText(el, e); return; }
     this._lastTap = now;
@@ -6593,8 +7164,8 @@ class SlideEditor {
     if (e.pointerType !== 'touch') this.startDrag(e, 'move');
     else this.startDrag(e, 'move', true);
   }
-  select(el) { this.sel = el; this.drawSel(); this.renderCtx(); App.updateStatus(); }
-  deselect() { this.sel = null; this.drawSel(); this.renderCtx(); }
+  select(el) { this.stage.classList.remove('bg-selected');this.sel = el; this.drawSel(); this.renderCtx(); App.updateStatus(); }
+  deselect() { this.stage.classList.remove('bg-selected');this.sel = null; this.drawSel(); this.renderCtx(); }
   drawSel() {
     let box = this.stage.querySelector('.sl-sel');
     if (!this.sel || !this.sel.isConnected) { if (box) box.remove(); return; }
@@ -6658,6 +7229,7 @@ class SlideEditor {
     if (nm === 'grpSp' && !X.kid(xf, 'chOff')) { const co = doc.createElementNS(NS_A, 'a:chOff'); co.setAttribute('x', off.getAttribute('x')); co.setAttribute('y', off.getAttribute('y')); const ce = doc.createElementNS(NS_A, 'a:chExt'); ce.setAttribute('cx', ext.getAttribute('cx')); ce.setAttribute('cy', ext.getAttribute('cy')); xf.appendChild(co); xf.appendChild(ce); }
   }
   async changed(rerender) {
+    this.checkpoint([this.slides[this.cur]]);
     this.touch(this.slides[this.cur].path);
     if (rerender) { const node = this.sel && this.sel.__node; await this.showSlide(this.cur); if (node) { const el = Array.from(this.slideEl.querySelectorAll('[data-eid]')).find(e => e.__node === node); if (el) this.select(el); } }
     clearTimeout(this._thT); this._thT = setTimeout(() => this.refreshThumb(this.cur), 400);
@@ -6778,11 +7350,193 @@ class SlideEditor {
     return true;
   }
   /* ---------- 상황 도구 ---------- */
+  checkpoint(slides){
+    const batch=[];
+    for(const s of slides){
+      const now=X.ser(s.doc);if(now===s.snapshot)continue;
+      batch.push({s,prev:s.snapshot,next:now});s.snapshot=now
+    }
+    if(batch.length){this.history.push(batch);if(this.history.length>36)this.history.shift();this.future=[]}
+  }
+  async stepSlide(redo){
+    if(this.editingEl)this.commitText();
+    const batch=(redo?this.future:this.history).pop();
+    if(!batch)return UI.toast(redo?'다시 실행할 편집이 없습니다.':'취소할 개체·배경 편집이 없습니다.');
+    (redo?this.history:this.future).push(batch);
+    for(const {s,prev,next} of batch){
+      s.snapshot=redo?next:prev;s.doc=X.parse(s.snapshot);
+      this.parts.set(s.path,{doc:s.doc,dirty:true})
+    }
+    if(batch.length===1)this.cur=this.slides.indexOf(batch[0].s);
+    App.setDirty(this.doc);await this.renderAll()
+  }
+  async backgroundDialog(){
+    if(this._inBg||Viewer.on)return;
+    this._inBg=true;
+    try{
+      this.commitText();this.deselect();
+      const sl=this.slides[this.cur],ctx=this.ctxOf(sl);
+      const body=h('div',{class:'bg-box'},'<div class="bg-preview"></div><div class="dual-fields"><label>채우기<select id="bgKind"><option value="solid">단색</option><option value="gradient">그라데이션</option><option value="image">그림</option><option value="reset">테마 배경 복원</option><option value="keep">현재 배경 유지</option></select></label><label id="bgAngleWrap">방향<select id="bgAngle"><option value="0">왼쪽에서 오른쪽</option><option value="90">위에서 아래</option><option value="45">대각선 ↘</option><option value="135">대각선 ↙</option></select></label><label id="bgColorWrap">기본색<input type="color" id="bgColor" value="#ffffff"></label><label id="bgColor2Wrap">끝 색<input type="color" id="bgColor2" value="#d9e8ff"></label></div><div class="mix-actions bg-swatches"></div><div class="drop-img"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="배경 그림 선택"><select id="bgFit" aria-label="그림 맞춤"><option value="cover">꽉 채우기</option><option value="contain">전체 보이기</option><option value="stretch">늘이기</option></select></div><label><input type="checkbox" id="bgHide"> 마스터 배경 그래픽 숨기기</label><p class="help-small">슬라이드 위에 올려진 그림은 ‘개체 목록’에서 선택할 수 있습니다.</p>');
+      const q=s=>$(s,body),kind=q('#bgKind'),a=q('#bgColor'),b=q('#bgColor2'),angle=q('#bgAngle'),hide=q('#bgHide'),fit=q('#bgFit'),input=q('input[type=file]'),view=q('.bg-preview');
+      const current=X.kid(X.first(sl.doc,'cSld'),'bg'),fill=X.first(current,'solidFill'),color=fill&&this.color(fill,ctx);
+      if(color&&/^#[\da-f]{6}$/i.test(color))a.value=color;
+      else if(current)kind.value='keep';
+      hide.checked=['0','false'].includes(X.a(sl.doc.documentElement,'showMasterSp'));
+      const swatches=[['흰색','#ffffff'],['아이보리','#fff9ed'],['연분홍','#fce7ef'],['연파랑','#e2efff'],['민트','#d9f3e7'],['남색','#132b48'],['하늘','#eff7ff','#c5d8ff'],['살구','#fff3dc','#ffc6bc'],['새벽','#182740','#345b7a']];
+      for(const [label,c1,c2] of swatches)q('.bg-swatches').append(h('button',{type:'button',class:'swatch',title:label,'aria-label':label,style:{background:c2?'linear-gradient(135deg,'+c1+','+c2+')':c1},onclick:()=>{a.value=c1;if(c2)b.value=c2;kind.value=c2?'gradient':'solid';angle.value='45';update()}}));
+      const vw=Math.max(165,Math.min(420,innerWidth-88,218*this.W/this.H));
+      Object.assign(view.style,{width:vw+'px',height:vw*this.H/this.W+'px'});
+      const renderCopy=async(reset,suppress)=>{
+        const doc=sl.doc.cloneNode(true);
+        if(reset){const bg=X.kid(X.first(doc,'cSld'),'bg');if(bg)bg.remove()}
+        doc.documentElement.setAttribute('showMasterSp',suppress?'0':'1');
+        const root=await this.renderSlide({...sl,doc},false);
+        root.style.transform='scale('+vw/this.W+')';return root
+      };
+      let image=null,loading=false,ticket=0,previewSeq=0;
+      const update=async()=>{
+        const id=++previewSeq,what=kind.value;
+        q('#bgColorWrap').hidden=!['solid','gradient','image'].includes(what);q('#bgColor2Wrap').hidden=q('#bgAngleWrap').hidden=what!=='gradient';q('.drop-img').hidden=what!=='image';
+        const root=await renderCopy(what==='reset',hide.checked);if(id!==previewSeq)return;
+        if(what==='solid')root.style.background=a.value;
+        if(what==='gradient')root.style.background='linear-gradient('+(90+(+angle.value))+'deg,'+a.value+','+b.value+')';
+        if(what==='image'){
+          root.style.background=a.value;
+          if(image){root.style.backgroundImage='url("'+image.src+'")';root.style.backgroundPosition='center';root.style.backgroundRepeat='no-repeat';root.style.backgroundSize=fit.value==='stretch'?'100% 100%':fit.value}
+        }
+        view.textContent='';view.append(root)
+      };
+      for(const control of [kind,a,b,angle,hide,fit])control.oninput=control.onchange=update;
+      input.onchange=async()=>{
+        const f=input.files[0];if(!f)return;
+        const seq=++ticket;loading=true;image=null;
+        try{
+          if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type))throw Error('PNG, JPEG, WebP, GIF 파일을 선택하세요.');
+          const img=new Image(),src=await prepImage(f,2800);await new Promise((ok,fail)=>{img.onload=ok;img.onerror=()=>fail(Error('그림을 확인하세요.'));img.src=src});if(seq===ticket)image=img
+        }catch(e){UI.toast('배경 그림을 읽지 못했습니다. '+e.message,'err')}
+        finally{if(seq===ticket){loading=false;update()}}
+      };
+      await update();
+      const choose=scope=>{
+        if(kind.value==='image'&&(!image||loading)){UI.toast(loading?'그림을 읽고 있습니다.':'배경 그림 파일을 선택하세요.');return false}
+        return scope
+      };
+      const result=await UI.dialog({title:'배경 서식',body,width:514,buttons:[{label:'취소',value:null},{label:'모두 적용',action:()=>choose('all')},{label:'현재 슬라이드에 적용',primary:true,action:()=>choose('current')}]});
+      if(!result)return;
+      const options={kind:kind.value,a:a.value,b:b.value,angle:+angle.value,hide:hide.checked};
+      if(kind.value==='image')options.picture=this.backgroundPicture(image,fit.value,a.value);
+      await this.applyBackground(options,result==='all')
+    }catch(e){UI.toast('배경을 처리하지 못했습니다. '+e.message,'err')}
+    finally{this._inBg=false}
+  }
+  backgroundPicture(img,how,base){
+    const c=document.createElement('canvas'),ratio=this.W/this.H;
+    c.width=Math.min(2400,Math.round(2400*ratio));c.height=Math.max(1,Math.round(c.width/ratio));
+    const g=c.getContext('2d'),w=img.naturalWidth,h=img.naturalHeight;
+    g.fillStyle=base;g.fillRect(0,0,c.width,c.height);
+    const sc=(how==='contain'?Math.min:Math.max)(c.width/w,c.height/h);
+    if(how==='stretch')g.drawImage(img,0,0,c.width,c.height);
+    else g.drawImage(img,(c.width-w*sc)/2,(c.height-h*sc)/2,w*sc,h*sc);
+    return U.parseDataURL(c.toDataURL('image/jpeg',.94))
+  }
+  async applyBackground(opt,all=false){
+    const targets=all?this.slides:[this.slides[this.cur]];
+    const clr=c=>{if(!/^#[\da-f]{6}$/i.test(c))throw Error('색을 지정하세요.');return '<a:srgbClr val="'+c.slice(1).toUpperCase()+'"/>'};
+    let media,xml;
+    if(opt.kind==='image'){
+      if(!opt.picture)throw Error('그림을 선택하세요.');
+      let i=1;while(this.zip.file('ppt/media/docBackground'+i+'.jpg'))i++;
+      media='docBackground'+i+'.jpg';await this.ensureDefault('jpg','image/jpeg');this.zip.file('ppt/media/'+media,opt.picture.data)
+    }else if(opt.kind==='solid')xml='<a:solidFill>'+clr(opt.a)+'</a:solidFill>';
+    else if(opt.kind==='gradient')xml='<a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0">'+clr(opt.a)+'</a:gs><a:gs pos="100000">'+clr(opt.b)+'</a:gs></a:gsLst><a:lin ang="'+Math.round(opt.angle*60000)+'" scaled="1"/></a:gradFill>';
+    for(const sl of targets){
+      const cs=X.first(sl.doc,'cSld'),old=X.kid(cs,'bg');
+      if(old&&opt.kind!=='keep')cs.removeChild(old);
+      if(opt.kind==='image'){
+        const id=this.addRel(sl.path,RT.image,'../media/'+media);
+        xml='<a:blipFill dpi="0" rotWithShape="1"><a:blip r:embed="'+id+'"/><a:stretch><a:fillRect/></a:stretch></a:blipFill>'
+      }
+      if(xml){
+        const bg=X.parse('<p:bg xmlns:p="'+NS_P+'" xmlns:a="'+NS_A+'" xmlns:r="'+NS_R+'"><p:bgPr>'+xml+'<a:effectLst/></p:bgPr></p:bg>').documentElement;
+        cs.insertBefore(sl.doc.importNode(bg,true),X.kid(cs,'spTree'))
+      }
+      sl.doc.documentElement.setAttribute('showMasterSp',opt.hide?'0':'1');this.parts.get(sl.path).dirty=true
+    }
+    this.checkpoint(targets);App.setDirty(this.doc);
+    if(all)await this.renderAll();else {await this.showSlide(this.cur);await this.refreshThumb(this.cur)}
+    UI.toast(all?'모든 슬라이드에 배경을 적용했습니다.':'현재 슬라이드에 배경을 적용했습니다.','ok')
+  }
+  layoutMenu(btn){
+    UI.menu(btn,[{header:'새 슬라이드 추가'},...[['cover','표지'],['body','제목과 본문'],['columns','두 단 비교'],['question','문제와 풀이'],['blank','빈 화면']].map(([type,label])=>({label,action:()=>this.addSlide(type)}))])
+  }
+  layoutObjects(type){
+    let id=2;
+    const text=(name,x,y,w,h,pt,bold=false,center=false)=>{
+      const content='<p:txBody><a:bodyPr wrap="square" anchor="'+(center?'ctr':'t')+'"/><a:lstStyle/><a:p><a:pPr algn="'+(center?'ctr':'l')+'"/><a:r><a:rPr lang="ko-KR" sz="'+pt*100+'" b="'+(bold?'1':'0')+'"><a:solidFill><a:srgbClr val="'+(bold?'183555':'394968')+'"/></a:solidFill><a:ea typeface="맑은 고딕"/></a:rPr><a:t>'+X.esc(name)+'</a:t></a:r></a:p></p:txBody>';
+      return this.spXML(id++,'TextBox',x*this.W,y*this.H,w*this.W,h*this.H,content)
+    };
+    if(type==='blank')return '';
+    if(type==='cover')return text('제목을 입력하세요',.07,.31,.86,.19,40,true,true)+text('부제목을 입력하세요',.1,.51,.8,.13,21,false,true);
+    if(type==='question')return text('문제',.07,.07,.86,.11,30,true)+text('문제를 입력하세요',.07,.19,.86,.24,22)+text('풀이',.07,.49,.86,.1,26,true)+text('풀이 과정을 입력하세요',.07,.61,.86,.31,21);
+    return text('제목을 입력하세요',.06,.07,.88,.15,32,true)+(type==='columns'?text('첫 번째 내용',.06,.26,.42,.65,21)+text('두 번째 내용',.52,.26,.42,.65,21):text('본문을 입력하세요',.06,.26,.88,.65,22))
+  }
+  layerMenu(btn){
+    const list=Array.from(this.slideEl.querySelectorAll('[data-eid]')).reverse();
+    UI.menu(btn,[{label:'슬라이드 배경',action:()=>this.backgroundDialog()},'-',{header:'앞에서 뒤 순서'},...list.map((el,i)=>{
+      const node=el.__node,label=(X.desc(node,'t').map(x=>x.textContent).join(' ').trim()||X.a(X.first(node,'cNvPr'),'name')||'개체').slice(0,34);
+      return {label:(i+1)+'  '+label,hint:node.localName==='pic'?'그림':node.localName==='grpSp'?'그룹':'',action:()=>this.select(el)}
+    })])
+  }
+  selectedRect(){
+    const s=this.sel.style;
+    return {x:parseFloat(s.left),y:parseFloat(s.top),w:parseFloat(s.width),h:parseFloat(s.height)}
+  }
+  async objectBox(){
+    if(!this.sel)return;
+    const box=this.selectedRect(),fields=[['x','가로 위치'],['y','세로 위치'],['w','너비'],['h','높이']];
+    const body=h('div',{},'<div class="dual-fields"></div><p class="help-small">슬라이드 왼쪽 위를 기준으로 한 cm 단위입니다.</p>');
+    for(const [k,label] of fields){
+      const item=h('label',{},label),input=h('input',{type:'number',step:0.01,min:['w','h'].includes(k)?0.01:-200,max:200,required:'',value:(box[k]*2.54/96).toFixed(2)});
+      item.append(input);$('.dual-fields',body).append(item)
+    }
+    const inputs=Array.from(body.querySelectorAll('input'));
+    const res=await UI.dialog({title:'크기·위치',body,width:410,buttons:[{label:'취소',value:null},{label:'적용',primary:true,action:()=>inputs.every(i=>i.reportValidity())}]});
+    if(res&&this.sel){fields.forEach(([k],i)=>box[k]=+inputs[i].value*96/2.54);this.setXfrm(this.sel.__node,box);await this.changed(true)}
+  }
+  async positionObject(k){
+    if(!this.sel)return;
+    const box=this.selectedRect(),node=this.sel.__node;
+    if(k==='l')box.x=0;if(k==='c')box.x=(this.W-box.w)/2;if(k==='r')box.x=this.W-box.w;
+    if(k==='t')box.y=0;if(k==='m')box.y=(this.H-box.h)/2;if(k==='b')box.y=this.H-box.h;
+    if(k==='full'){box.x=0;box.y=0;box.w=this.W;box.h=this.H}
+    this.setXfrm(node,box);
+    if(k==='cw'||k==='ccw'||k==='reset'){
+      const xf=X.first(node,'xfrm');if(xf)xf.setAttribute('rot',k==='reset'?0:((X.an(xf,'rot')+(k==='cw'?90:-90)*60000+21600000)%21600000))
+    }
+    await this.changed(true)
+  }
+  positionMenu(btn){
+    UI.menu(btn,[{header:'슬라이드 기준 정렬'},...[['l','왼쪽'],['c','가로 가운데'],['r','오른쪽'],['t','위쪽'],['m','세로 가운데'],['b','아래쪽'],['full','슬라이드 크기에 맞춤'],['cw','오른쪽으로 90°'],['ccw','왼쪽으로 90°'],['reset','회전 초기화']].map(([k,label])=>({label,action:()=>this.positionObject(k)}))])
+  }
+  fontMenu(b){
+    UI.menu(b,['맑은 고딕','함초롬바탕','나눔고딕','Pretendard','Arial','Times New Roman'].map(label=>({label,action:()=>this.allRuns(r=>{
+      for(const name of ['latin','ea']){
+        let el=X.kid(r,name);if(!el){el=r.ownerDocument.createElementNS(NS_A,'a:'+name);r.insertBefore(el,X.kids(r).find(k=>(name==='latin'&&k.localName==='ea')||['cs','sym','hlinkClick','hlinkMouseOver','extLst'].includes(k.localName))||null)}
+        el.setAttribute('typeface',label)
+      }
+    })})))
+  }
+
   renderToolbar(tb) {
     const r1 = TB.row(tb);
     const c = App.compact;
+    const q=TB.group(r1,'실행',{quick:true});
+    TB.btn(q,{icon:'undo',title:'개체·배경 실행 취소',on:()=>this.stepSlide(false)});
+    TB.btn(q,{icon:'redo',title:'개체·배경 다시 실행',on:()=>this.stepSlide(true)});
     const g1 = TB.group(r1, '슬라이드');
     TB.btn(g1, { icon: 'plus', label: '새 슬라이드', wide: true, on: () => this.addSlide() });
+    TB.btn(g1,{label:'레이아웃 ▾',title:'레이아웃으로 새 슬라이드 추가',on:(e,b)=>this.layoutMenu(b)});
+    TB.btn(g1,{icon:'palette',label:'배경',wide:true,title:'배경 서식 · 색, 그라데이션, 그림',on:()=>this.backgroundDialog()});
     TB.btn(g1, { icon: 'copy', label: '복제', wide: true, title: '현재 슬라이드 복제', on: () => this.dupSlide() });
     TB.btn(g1, { icon: 'trash', label: c ? '삭제' : null, wide: c, title: '현재 슬라이드 삭제', on: () => this.delSlide() });
     TB.btn(g1, { icon: 'up', label: c ? '앞으로' : null, wide: c, title: '슬라이드 앞으로', on: () => this.moveSlide(-1) });
@@ -6793,8 +7547,10 @@ class SlideEditor {
     TB.btn(g2, { icon: 'circle', title: '타원', on: () => this.addShape('ellipse') });
     TB.btn(g2, { label: '▢', title: '둥근 사각형', on: () => this.addShape('roundRect') });
     TB.btn(g2, { icon: 'arrow', title: '화살표', on: () => this.addShape('rightArrow') });
+    TB.btn(g2,{label:'도형 ▾',on:(e,b)=>UI.menu(b,[['triangle','삼각형'],['rtTriangle','직각삼각형'],['diamond','마름모'],['parallelogram','평행사변형'],['trapezoid','사다리꼴'],['hexagon','육각형'],['star5','별']].map(([geom,label])=>({label,action:()=>this.addShape(geom)})))});
     TB.btn(g2, { icon: 'image', label: '그림', wide: true, on: () => this.addImage() });
     const g3 = TB.group(r1, '보기');
+    TB.btn(g3,{label:'개체 목록',title:'다른 개체 뒤에 있는 그림이나 도형 선택',on:(e,b)=>this.layerMenu(b)});
     TB.btn(g3, { icon: 'play', label: '슬라이드쇼', wide: true, on: () => this.slideshow(this.cur) });
     TB.btn(g3, { icon: 'pdf', label: 'PDF', wide: true, title: 'PDF 파일로 저장', on: () => App.exportById(this.doc, 'pdf') });
     if (c) TB.btn(g3, { icon: 'print', label: '인쇄', wide: true, title: '인쇄 (A4 가로 · PDF로 저장)', on: () => this.print() });
@@ -6881,6 +7637,8 @@ class SlideEditor {
       TB.btn(row, { label: '완료', on: () => this.commitText() });
       return;
     }
+    TB.btn(row,{label:'정렬·회전 ▾',on:(e,b)=>this.positionMenu(b)});
+    TB.btn(row,{label:'크기·위치',on:()=>this.objectBox()});
     TB.btn(row, { label: '글자 편집', on: () => this.editText(this.sel) });
     TB.btn(row, { glyph: '<b>가</b>', title: '전체 진하게', on: () => this.allRuns(r => r.setAttribute('b', r.getAttribute('b') === '1' ? '0' : '1')) });
     TB.btn(row, { label: '가+', title: '글자 크게', on: () => this.allRuns((r, sz) => r.setAttribute('sz', Math.round(sz * 1.15 / 100) * 100)) });
@@ -6889,6 +7647,7 @@ class SlideEditor {
     TB.btn(row, { icon: 'alignL', title: '왼쪽', on: () => this.allParas('l') });
     TB.btn(row, { icon: 'alignC', title: '가운데', on: () => this.allParas('ctr') });
     TB.btn(row, { icon: 'alignR', title: '오른쪽', on: () => this.allParas('r') });
+    TB.btn(row,{label:'글꼴 ▾',on:(e,b)=>this.fontMenu(b)});
     TB.sep(row);
     TB.btn(row, { icon: 'palette', label: '채우기', wide: true, on: (e, b) => UI.palette(b, UI.COLORS, c => this.setFill(c), true) });
     TB.btn(row, { icon: 'front', title: '맨 앞으로', on: () => this.zorder(1) });
@@ -7050,7 +7809,7 @@ class SlideEditor {
     void prel;
     return sid;
   }
-  async addSlide() {
+  async addSlide(layoutName) {
     this.commitText();
     const cur = this.slides[this.cur];
     const path = await this.newSlidePath();
@@ -7067,6 +7826,7 @@ class SlideEditor {
       id++;
     }
     if (!sps) sps = `<p:sp><p:nvSpPr><p:cNvPr id="2" name="제목 2"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${Math.round(this.cx * 0.06)}" y="${Math.round(this.cy * 0.06)}"/><a:ext cx="${Math.round(this.cx * 0.88)}" cy="${Math.round(this.cy * 0.16)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" anchor="ctr"/><a:lstStyle/><a:p><a:r><a:rPr lang="ko-KR" altLang="en-US" sz="3200" b="1"><a:ea typeface="맑은 고딕"/></a:rPr><a:t>제목</a:t></a:r></a:p></p:txBody></p:sp>`;
+    if(layoutName)sps=this.layoutObjects(layoutName);
     const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="${NS_A}" xmlns:r="${NS_R}" xmlns:p="${NS_P}"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${sps}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
     this.zip.file(path, xml);
     const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS_REL}">${layoutPath ? `<Relationship Id="rId1" Type="${RT.layout}" Target="../slideLayouts/${layoutPath.split('/').pop()}"/>` : ''}</Relationships>`;
@@ -7114,6 +7874,7 @@ class SlideEditor {
     drop(s.path); this.zip.remove(relsPathOf(s.path)); this.parts.delete(relsPathOf(s.path)); this.relsCache.delete(s.path);
     this.touch('ppt/presentation.xml'); this.touch('[Content_Types].xml');
     void pres;
+    this.history=[];this.future=[];
     this.slides.splice(this.cur, 1);
     this.cur = Math.min(this.cur, this.slides.length - 1);
     await this.renderAll();
@@ -7181,9 +7942,12 @@ class SlideEditor {
     } finally { b.close(); }
   }
   onKey(e) {
+    if($('.modal-bg'))return;
     if (this.editingEl) { if (e.key === 'Escape') { e.preventDefault(); this.commitText(); } return; }
     const ae = document.activeElement;
     if (ae && (ae.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) return;
+    if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();return this.stepSlide(e.shiftKey||e.key.toLowerCase()==='y')}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){e.preventDefault();return this.sel?this.dupEl():this.dupSlide()}
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       if (!this.sel) { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') this.showSlide(Math.min(this.slides.length - 1, this.cur + 1)); else this.showSlide(Math.max(0, this.cur - 1)); e.preventDefault(); return; }
       e.preventDefault();
@@ -8102,6 +8866,140 @@ const Viewer = {
   }
 };
 window.addEventListener('popstate', () => { if (Viewer.on) Viewer.exit(true); });
+
+/* 텍스트 전용 편집기. 열어 본 파일의 내용을 HTML로 해석하지 않는다. */
+class PlainEditor {
+  constructor(doc) {
+    this.doc=doc; this.eol='CRLF'; this.encoding='UTF-8'; this.zoom=1;
+    this.el=h('div',{class:'ed ed-text'});
+    const bar=this.bar=h('div',{class:'source-search',hidden:''},'<input placeholder="찾을 내용" aria-label="찾을 내용"><input placeholder="바꿀 내용" aria-label="바꿀 내용"><label><input type="checkbox"> 대소문자 구분</label>');
+    [this.find,this.rep,this.exact]=bar.querySelectorAll('input');
+    const btn=(t,fn)=>bar.appendChild(h('button',{type:'button',onclick:fn},t));
+    btn('이전',()=>this.search(-1));btn('다음',()=>this.search(1));btn('바꾸기',()=>this.replace(false));btn('모두 바꾸기',()=>this.replace(true));btn('닫기',()=>this.closeFind());
+    bar.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();this.search(e.shiftKey?-1:1)}};
+    const t=this.t=h('textarea',{class:'src',wrap:'off',spellcheck:'false',autocapitalize:'off',autocorrect:'off',autocomplete:'off','aria-label':'텍스트 원문'});
+    this.el.append(bar,t);
+    t.oninput=()=>{this.original=null;App.setDirty(this.doc);this.refresh()};
+    this.refresh=()=>{if(App.active===doc)App.updateStatus()};
+    for(const k of ['keyup','click','select','touchend'])t.addEventListener(k,this.refresh);
+  }
+  async create(){}
+  async load(u8) {
+    const src=DocModel.decodeText(u8);
+    if(u8[0]===255&&u8[1]===254)this.encoding='UTF-16 LE';
+    else if(u8[0]===254&&u8[1]===255)this.encoding='UTF-16 BE';
+    else if(u8[0]===239&&u8[1]===187&&u8[2]===191)this.encoding='UTF-8 BOM';
+    else try{new TextDecoder('utf-8',{fatal:true}).decode(u8)}catch(e){this.encoding='EUC-KR'}
+    this.eol=src.includes('\r\n')?'CRLF':src.includes('\r')?'CR':'LF';
+    this.original=u8;this.t.value=src;this.t.setSelectionRange(0,0);
+  }
+  async serialize(){return {value:this.t.value,eol:this.eol,encoding:this.encoding,wrap:this.t.classList.contains('soft'),zoom:this.zoom}}
+  async restore(p){this.t.value=p.value;this.eol=p.eol;this.encoding=p.encoding;this.wrap(p.wrap);this.setZoom(p.zoom||1)}
+  show(){if(!isIOS&&!App.compact)this.t.focus({preventScroll:true})}
+  status(){
+    const t=this.t,n=t.selectionStart,b=t.value.substring(0,n),len=t.selectionEnd-n;
+    return {left:'줄 '+b.split('\n').length+', 열 '+(n-b.lastIndexOf('\n'))+'　'+(len?len.toLocaleString()+'자 선택 / ':'')+t.value.length.toLocaleString()+'자',right:this.eol+'　'+this.encoding,zoom:this.zoom};
+  }
+  setZoom(z){this.zoom=z==='fit'?1:Math.min(4,Math.max(.5,z));this.t.style.fontSize=Math.round(16*this.zoom)+'px';this.refresh()}
+  wrap(on){this.t.wrap=on?'soft':'off';this.t.classList.toggle('soft',on)}
+  openFind(){this.bar.hidden=false;const v=this.t.value.slice(this.t.selectionStart,this.t.selectionEnd);if(v&&!v.includes('\n'))this.find.value=v;this.find.focus();this.find.select()}
+  closeFind(){this.bar.hidden=true;this.t.focus()}
+  pattern(){return this.find.value?new RegExp(this.find.value.replace(/[.*+?^{}$()|[\]\\]/g,'\\$&'),this.exact.checked?'g':'gi'):null}
+  locate(a,b=a){
+    const t=this.t;t.focus();t.setSelectionRange(a,b);
+    const ln=t.value.slice(0,a).split('\n').length;
+    if(!t.classList.contains('soft')){t.scrollTop=(ln-1)*parseFloat(getComputedStyle(t).lineHeight)-t.clientHeight/3;const start=t.value.lastIndexOf('\n',a-1)+1;t.scrollLeft=Math.max(0,(a-start)*9.5*this.zoom-t.clientWidth/2)}
+    else t.scrollTop=t.scrollHeight*a/Math.max(1,t.value.length)-t.clientHeight/3;
+    this.refresh()
+  }
+  search(dir){
+    const t=this.t,re=this.pattern();if(!re)return this.find.focus();
+    let first,last,hit,m;
+    while((m=re.exec(t.value))){first=first||m;last=m;if(dir>0&&m.index>=t.selectionEnd){hit=m;break}if(dir<0&&m.index<t.selectionStart)hit=m}
+    hit=hit||(dir>0?first:last);if(!hit)return UI.toast('찾는 내용이 없습니다.');
+    this.locate(hit.index,hit.index+hit[0].length)
+  }
+  insert(s){
+    const t=this.t;if(t.readOnly)return;
+    t.focus();
+    if(!document.execCommand(s?'insertText':'delete',false,s)){t.setRangeText(s,t.selectionStart,t.selectionEnd,'end');t.oninput()}
+  }
+  replace(all){
+    const t=this.t,re=this.pattern();if(!re||t.readOnly)return;
+    if(!all){const s=t.value.slice(t.selectionStart,t.selectionEnd);if(s.length===this.find.value.length&&re.test(s))this.insert(this.rep.value);return this.search(1)}
+    let n=0;const v=t.value.replace(re,()=>{n++;return this.rep.value});
+    if(n){t.select();this.insert(v)}
+    UI.toast(n+'곳을 바꿨습니다.')
+  }
+  async go(){
+    const lines=this.t.value.split('\n');const ans=await UI.prompt('줄 이동','줄 번호 (1~'+lines.length+')','1');if(ans===null)return;
+    const n=Number(ans);if(!Number.isInteger(n)||n<1||n>lines.length)return UI.toast('줄 번호를 확인하세요.');
+    this.locate(n===1?0:lines.slice(0,n-1).join('\n').length+1)
+  }
+  onKey(e){
+    if(this.t.readOnly||e.isComposing||!this.el.contains(e.target))return;
+    const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+    if(k==='escape'&&!this.bar.hidden)this.closeFind();
+    else if(mod&&['f','h','g'].includes(k)){e.preventDefault();k==='g'?this.go():this.openFind()}
+    else if(e.target===this.t&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();this.insert('\t')}
+    else if(k==='f3'){e.preventDefault();this.search(e.shiftKey?-1:1)}
+    else if(k==='f5'){e.preventDefault();this.insert(new Date().toLocaleString('ko-KR'))}
+  }
+  renderToolbar(tb){
+    const row=TB.row(tb),q=TB.group(row,'실행',{quick:true}),ed=TB.group(row,'편집'),opt=TB.group(row,'보기'),save=TB.group(row,'저장 옵션');
+    for(const [icon,title] of [['undo','실행 취소'],['redo','다시 실행']])TB.btn(q,{icon,title,on:()=>{this.t.focus();document.execCommand(icon)}});
+    TB.btn(ed,{icon:'search',label:'찾기·바꾸기',wide:true,on:()=>this.openFind()});
+    TB.btn(ed,{label:'줄 이동',on:()=>this.go()});
+    TB.btn(ed,{label:'시간·날짜',title:'시간·날짜 (F5)',on:()=>this.insert(new Date().toLocaleString('ko-KR'))});
+    const wrap=TB.btn(opt,{label:'자동 줄 바꿈',on:()=>{this.wrap(!this.t.classList.contains('soft'));sync()}});
+    const sync=()=>{const on=this.t.classList.contains('soft');wrap.classList.toggle('on',on);wrap.setAttribute('aria-pressed',String(on))};sync();
+    TB.select(opt,{title:'글자 크기',options:[12,14,16,18,20,24,28,32].map(x=>({value:x,label:x+' px'})),value:Math.round(this.zoom*16),on:v=>this.setZoom(+v/16)});
+    TB.select(save,{title:'줄 끝 문자',options:['CRLF','LF','CR'],value:this.eol,on:v=>{this.eol=v;this.t.oninput()}});
+    TB.select(save,{title:'저장 인코딩',options:['UTF-8','UTF-8 BOM','UTF-16 LE','UTF-16 BE','EUC-KR'],value:this.encoding,on:v=>{this.encoding=v;this.t.oninput()}});
+    TB.btn(save,{icon:'pdf',label:'PDF',wide:true,on:()=>App.exportById(this.doc,'pdf')});
+  }
+  formats(){
+    const names={txt:'텍스트',md:'마크다운',html:'HTML 원문',htm:'HTML 원문',xhtml:'XHTML 원문',markdown:'마크다운',mht:'MHT 원문'};
+    return [...new Set([this.doc.fmt,'txt','md','html'])].map(id=>({id,label:names[id]+' (.'+id+')',keep:true})).concat([{id:'pdf',label:'PDF 파일',icon:'pdf',ask:()=>PdfOut.askDoc()}])
+  }
+  encode(){
+    const s=this.t.value.replace(/\n/g,({CRLF:'\r\n',LF:'\n',CR:'\r'})[this.eol]);
+    if(this.original&&DocModel.decodeText(this.original).replace(/\r\n?/g,'\n')===this.t.value)return this.original;
+    if(this.encoding.startsWith('UTF-16')){
+      const b=new Uint8Array(2*(s.length+1)),view=new DataView(b.buffer),le=this.encoding.endsWith('LE');
+      view.setUint16(0,65279,le);for(let i=0;i<s.length;i++)view.setUint16(2*i+2,s.charCodeAt(i),le);
+      return b
+    }
+    if(this.encoding==='EUC-KR'){
+      if(!PlainEditor.kr){
+        const map=PlainEditor.kr=new Map(),d=new TextDecoder('euc-kr');
+        for(let i=0;i<128;i++)map.set(String.fromCharCode(i),i);
+        for(let x=129;x<=254;x++)for(let y=65;y<=254;y++){
+          const c=d.decode(Uint8Array.of(x,y));if(c.length===1&&c!=='\ufffd'&&!map.has(c))map.set(c,256*x+y)
+        }
+      }
+      const b=[];for(const ch of s){const code=PlainEditor.kr.get(ch);if(code===undefined)throw Error('EUC-KR로 저장할 수 없는 문자가 있습니다. UTF-8을 선택하세요.');if(code>255)b.push(code>>8);b.push(code&255)}
+      return new Uint8Array(b)
+    }
+    return new TextEncoder().encode((this.encoding==='UTF-8 BOM'?'\uFEFF':'')+s)
+  }
+  async exportAs(id,ctx){
+    if(id==='pdf'){
+      const page=h('div',{style:{fontFamily:'Consolas, monospace'}});
+      for(const line of this.t.value.split('\n')){const p=h('p',{style:{whiteSpace:'pre-wrap',overflowWrap:'anywhere',tabSize:4,margin:'0'}});p.textContent=line||'\u00a0';page.append(p)}
+      const res=await PdfOut.fromDoc({page,doc:this.doc,base:{size:10,lineHeight:1.5},pageSet:{w:210,h:297,mL:15,mR:15,mT:18,mB:18}},ctx);
+      return {blob:res.bytes,ext:'pdf',mime:'application/pdf'}
+    }
+    return {blob:this.encode(),ext:id,mime:'text/plain'}
+  }
+  print(){return printHTML('<pre style="white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font:10pt/1.55 monospace">'+U.escHTML(this.t.value)+'</pre>',this.doc.name)}
+  viewEnter(){this.bar.hidden=true;this.t.readOnly=true}
+  viewExit(){this.t.readOnly=false}
+  viewScroller(){return this.t}
+  viewCaps(){return {zoom:false}}
+  viewInfo(){return {pos:'텍스트 원문'}}
+}
+Editors.text=PlainEditor;
 
 /* ===== 시작 ===== */
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => App.init()); else App.init();
