@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://www.googleapis.com https://accounts.google.com; object-src 'none'; base-uri 'none'; img-src data: blob:"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light"><title>포토 스튜디오 v1.10</title><style>:root{--ink:#24352f;--muted:#56695f;--line:#dce2da;--soft:#f2f5ef;--teal:#196750;--mint:#e2f0e7;--paper:#fdfdf9;--red:#ca4035;--left:246px;--right:254px;font-family:"Inter","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:14px}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://www.googleapis.com https://accounts.google.com; object-src 'none'; base-uri 'none'; img-src data: blob:"><meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light"><title>포토 스튜디오 v1.11</title><style>:root{--ink:#24352f;--muted:#56695f;--line:#dce2da;--soft:#f2f5ef;--teal:#196750;--mint:#e2f0e7;--paper:#fdfdf9;--red:#ca4035;--left:246px;--right:254px;font-family:"Inter","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:14px}
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--paper)}button,input,select,textarea{font:inherit;color:inherit}button{appearance:none;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;white-space:nowrap;line-height:1.4}button:hover:enabled{background:#edf4eb;border-color:#b5c9bb}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #258060;outline-offset:2px}button:disabled{opacity:.39;cursor:default}button.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:700}button.primary:enabled:hover{background:#10573f;color:#fff}button.quiet,button.icon{background:transparent;border-color:transparent}.icon{padding:5px;width:30px;height:30px;flex-shrink:0}.compact{font-size:12px;padding:5px 8px}.active,button.active{background:var(--mint);color:#125d43;border-color:#a9cbb3}button.danger{color:#ad342b}i[data-icon],[data-icon].brand-mark,[data-icon].file-symbol{display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal}svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;display:block}h1,h2,h3,p{margin:0}input[type=checkbox]{accent-color:var(--teal);width:15px;height:15px;vertical-align:middle;flex-shrink:0}input:not([type=checkbox]):not([type=range]):not([type=color]),select,textarea{background:#fff;border:1px solid #cdd6cd;border-radius:6px;min-height:34px;padding:6px 8px;min-width:0}input[type=range]{accent-color:var(--teal);min-width:0;width:100%;height:25px}input[type=color]{width:42px;height:30px;padding:2px;border:1px solid #ccd5cc;background:white;border-radius:6px;cursor:pointer}input:disabled,select:disabled{opacity:.55}textarea{resize:vertical;width:100%;min-height:64px}[hidden]{display:none!important}
 .app-head{height:68px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cdd8ce;background:#fbfcf7}.brand,.brand>div,.head-actions,.panel-head,.panel-head h2,.doc-title,.mini-group,.zoom,.tabs,.presets,.list-options label,.statusbar>span{display:flex;align-items:center}.brand{gap:12px;min-width:0}.brand>div{gap:9px}.brand-mark{background:var(--teal);color:#fff;width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff32}.brand-mark svg{width:26px;height:26px}.brand h1{font-size:20px;letter-spacing:-1.1px;white-space:nowrap}.version{font-size:10px;letter-spacing:.3px;color:var(--muted);font-variant-numeric:tabular-nums}.head-actions{gap:8px}.head-actions button{height:36px}.head-actions .primary{padding:7px 17px}
 #layout{height:calc(100% - 68px);display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);position:relative;isolation:isolate;overflow:hidden}#layout.hide-left{--left:0px}#layout.hide-right{--right:0px}.panel{display:flex;flex-direction:column;min-width:0;background:var(--paper);overflow:hidden}.left-panel{border-right:1px solid var(--line)}.right-panel{border-left:1px solid var(--line)}.panel-head{height:52px;flex-shrink:0;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line)}.panel-head h2{gap:8px;font-size:14px}.count{font-size:11px;background:#e8eee6;border-radius:20px;color:#476850;min-width:21px;text-align:center;padding:2px 5px}.hide-left #leftPanel,.hide-right #rightPanel{visibility:hidden}.list-options{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px 14px;color:var(--muted);font-size:11px}.list-options label{gap:4px}#photoList{flex:1;overflow:auto;padding:0 8px 12px}.list-empty{color:#6c7b70;font-size:12px;line-height:1.65;padding:29px 5px;display:grid;justify-items:center;gap:11px}.list-empty svg{width:31px;height:31px;color:#92a498}.photo-row{display:grid;grid-template-columns:14px 46px minmax(0,1fr);gap:6px;align-items:center;border:1px solid #dce4dc;background:#fff;border-radius:8px;padding:8px 6px;margin-bottom:5px;cursor:pointer}.photo-row.current{border-color:#75a38a;background:#edf5eb;box-shadow:inset 2px 0 var(--teal)}.row-grip{padding:0;width:14px;height:25px;touch-action:none;cursor:grab;border:0;background:transparent;color:#668074}.row-grip svg{width:13px}.row-grip:active{cursor:grabbing}.row-side{display:grid;justify-items:center;gap:2px}.row-side input{width:13px;height:13px;margin:0}.thumb{width:46px;height:46px;object-fit:contain;border:1px solid #dbe1d9;border-radius:4px;background:#f2f2ec}.row-info{min-width:0;display:grid;gap:3px}.orig-name,.row-meta{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.row-info input.name-input{width:100%;font-size:12px;font-weight:650;min-height:25px;padding:2px 4px;background:#ffffffb8}.row-meta .edit-dot{color:var(--teal);font-weight:bold}.row-target{outline:2px dashed var(--teal)}
@@ -168,7 +168,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .previewControl button:disabled{opacity:.42}
 #previewNumber{text-align:center;font-size:13px;min-width:52px}
 #comparePair{grid-template-columns:repeat(2,minmax(0,1fr))}
-.preview-img.fit{touch-action:pan-y pinch-zoom}
+.preview-img.fit{touch-action:pan-y}
 @media(max-width:650px){.previewControl button{min-height:42px;padding:6px 10px}.previewNav{gap:6px}.previewControl{gap:3px}#previewNumber{min-width:44px}}
 @media(max-width:460px){.previewNav{flex-wrap:wrap}#previewFile{width:100%}.previewControl{justify-content:space-between;width:100%}.previewControl button{min-width:80px}.originalPack>div{min-width:0}.zipNames select{width:0}}
 #leftPanel .list-options{padding-bottom:8px;flex:none}
@@ -185,10 +185,227 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #photoList{min-height:0}
 .deleteSelectionList{max-height:24dvh;overflow:auto;margin:12px 0;padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:13px;line-height:1.85;overflow-wrap:anywhere}
 #confirmCheckedDelete{background:#ae362f;border-color:#ae362f;color:white}
+
+/* v1.11 · Keep the page at device width. Only the editing surface owns pinch gestures. */
+html,body{width:100%;max-width:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body,dialog,button,input,textarea,select,label,[tabindex],.preview-img,#toolBar,#photoList,#properties,.presets,#modalBody{touch-action:pan-x pan-y}
+#stage,#screen,.row-grip{touch-action:none}
+#screen,#toolBar,.presets,.zoom,button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#stage,#screen{overscroll-behavior:none}
+button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+#middle{container-type:inline-size;container-name:editor}
+#properties,.panel,#modalBody,.tool-intro,.mini-group,.statusbar,.presets{min-width:0}
+#properties{min-height:0;overscroll-behavior:contain}
+#properties .range{grid-template-columns:minmax(0,1fr) 61px;gap:9px}
+#properties .range input{margin:0}
+#properties .range input[type=number]{text-align:center;min-height:33px;padding:3px;font-size:13px;font-variant-numeric:tabular-nums}
+#properties .range input[type=range]{height:34px;cursor:pointer}
+#properties input[type=range]{touch-action:pan-y}
+#properties .range-field>span{margin-bottom:4px;font-weight:550}
+#properties .tool-intro .hint:empty{display:none}
+#properties .fxStrength{border-bottom:1px solid #deeadf;padding:15px 0}
+.fxStrength h3,.markGroup h3{font-size:14px;color:var(--ink);font-weight:750}
+.fxStrength h3{display:flex;align-items:center;gap:6px}
+.fxStrength h3 svg{color:var(--teal)}
+.fxStrength .range-field{margin:7px 0 5px}
+.fxStrength .range-field>span{font-size:12px;color:var(--muted)}
+.fxSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:4px 0 8px}
+.fxSteps button{min-width:0;min-height:33px;padding:4px 2px;font-size:12px}
+.fxSteps button[aria-pressed=true]{background:var(--mint);color:var(--teal);font-weight:750;border-color:#b1cdb9}
+.fxStrength .hint{font-size:11.5px}
+#openRight{width:auto;padding:5px 9px;gap:4px;font-size:12px;font-weight:650;border:1px solid #b9d3c1;background:#ebf4ed;color:var(--teal)}
+#openRight .ico{width:15px}
+#layout.fxPanel #openRight{background:var(--teal);color:#fff;border-color:var(--teal)}
+#toolBar{justify-content:flex-start;gap:2px;scrollbar-width:thin}
+#toolBar button{width:clamp(31px,4.84cqw,42px);height:36px;flex-shrink:0}
+#toolBar .divider{margin:0 2px}
+#toolBar svg{height:19px;width:19px}
+.presets{gap:6px;align-items:center}
+.presets button{min-width:0;flex:none;min-height:32px}
+.presets .shortText{display:none}
+#stampQuick{color:#175b47;font-weight:700;border-color:#bbd3c5;background:#eef7ef}
+#stampQuick.active{background:#daecde;border-color:#84b196}
+#stampQuick .ico{width:16px;height:16px}
+.statusbar{height:44px;gap:7px;padding:0 10px}
+#localStatus,#syncNow{flex:0 1 auto;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+#photoStatus,#photoStatus>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zoom{flex:none;gap:3px}
+.zoom .icon{width:32px;height:32px}
+.zoom .icon svg{width:16px;height:16px}
+#zoomReading{display:inline-block;text-align:center;min-width:52px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650;white-space:nowrap}
+#zoomFit{height:32px;border:1px solid #bbd4c5;color:#155e48;font-size:12px;font-weight:700;background:#edf6f0;padding:4px 10px;gap:5px}
+#zoomFit:hover:enabled,#stampQuick:hover:enabled{border-color:#97bda5;background:#dfeee2}
+#zoomFit svg{width:16px;height:16px}
+#zoomFit:active:enabled{background:var(--teal);color:white}
+.stampIcon{display:block;fill:none;width:24px;height:24px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.labelIcon{font-size:12px;font-weight:750;padding:3px 7px;border-radius:5px;color:white;background-color:var(--teal);white-space:nowrap}
+.markGroup{margin:16px 0 0}
+.markGroup h3{font-size:13px;margin-bottom:7px}
+.markGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.markGrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 1px 6px;line-height:1.3;min-width:0;min-height:58px;color:#254e41;border-radius:9px}
+.markGrid button small{font-size:11px;color:#475e50}
+.markGrid button[aria-pressed=true],.markGrid button:enabled:hover{color:var(--teal);border-color:#7db59c;background:#e3f1e7}
+.markGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 .5px #7db59c}
+.tagGrid button{min-height:42px;padding:5px}
+#stampPick{width:100%;justify-content:flex-start;min-height:48px;padding:7px 9px;text-align:left;font-size:13px}
+#stampPick span:last-child{margin-left:auto;font-size:12px;color:var(--teal);font-weight:700}
+#stampPick .stampIcon{color:var(--teal)}
+@media(any-pointer:coarse),(max-width:1000px){
+ html body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),html body textarea,html body select,html body #properties .range input[type=number]{font-size:16px!important;line-height:1.35}
+ body #properties .range input[type=number]{min-height:38px}
+ #properties .range{grid-template-columns:minmax(0,1fr) 68px}
+ #properties .range input[type=range]{height:39px}
+ #properties .fxSteps button,#properties .btn-grid button,.tabs button{min-height:37px}
+ #toolBar button{height:41px}
+ .zoom .icon{height:38px;width:38px}
+ #zoomFit{height:36px}
+ .statusbar{height:48px}
+ .presets button{min-height:38px}
+ #localStatus,#syncNow{min-height:32px}
+}
+@media(max-width:1000px){
+ #layout.mobile-right.fxPanel #rightPanel{width:min(318px,43%);box-shadow:none}
+ #layout.mobile-right.fxPanel #middle{width:calc(100% - min(318px,43%))}
+ #layout.mobile-right.fxPanel #scrim{display:none}
+ #layout.fxPanel #rightPanel .panel-head{height:44px}
+ #layout.fxPanel .tabs{margin-top:6px}
+ #layout.fxPanel #properties .fxStrength{padding-top:9px}
+ #layout.fxPanel #properties .fxStrength .range-field{margin-top:4px}
+}
+@media(max-width:700px) and (min-height:521px){
+ #layout.mobile-right.fxPanel{--fx-height:clamp(190px,33dvh,263px);flex-direction:column}
+ #layout.mobile-right.fxPanel #middle{height:calc(100% - var(--fx-height));width:100%}
+ #layout.mobile-right.fxPanel #rightPanel{width:100%;height:var(--fx-height);top:auto;bottom:0;border-top:1px solid #bbcfc1;border-left:none;box-shadow:none}
+ #layout.mobile-right.fxPanel #rightPanel .panel-head{height:47px;padding:0 9px 0 14px}
+ #layout.mobile-right.fxPanel #rightPanel .tabs{position:absolute;top:4px;left:82px;right:53px;margin:0;padding:2px;border-radius:9px}
+ #layout.mobile-right.fxPanel #rightPanel .tabs button{min-height:31px}
+ #layout.mobile-right.fxPanel #rightPanel .panel-head h2{font-size:13px}
+ #layout.mobile-right.fxPanel #properties .fxStrength h3{font-size:13px}
+ #layout.mobile-right.fxPanel #properties .fxStrength{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;padding:9px 0}
+ #layout.mobile-right.fxPanel #properties .fxStrength .range-field{grid-column:1/-1;grid-row:2;margin:0}
+ #layout.mobile-right.fxPanel #properties .fxStrength .fxSteps{grid-row:1;grid-column:2;margin:0;gap:4px}
+ #layout.mobile-right.fxPanel #properties .fxStrength .fxSteps button{min-height:34px;padding:2px 9px}
+ #layout.mobile-right.fxPanel #properties .fxStrength .hint{grid-column:1/-1}
+ #layout.mobile-right.fxPanel #properties .fxStrength .range-field>span{margin-bottom:0}
+ #layout.mobile-right.fxPanel .presets{display:none}
+ #layout.mobile-right.fxPanel #openRight{display:none}
+}
+@media(max-width:700px) and (min-height:521px) and (max-height:699px){
+ #layout.mobile-right.fxPanel #toolBar{display:none}
+}
+@media(max-width:515px){
+ .markGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .markGrid button{min-height:57px;gap:4px}
+ .markGrid button small{font-size:10px}
+ .tagGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tagGrid button{min-height:42px}
+}
+@media(max-width:360px){
+ .doc-head .mini-group{gap:1px}
+ .doc-head .vsep,#compare svg,#openRight svg{display:none}
+ .doc-head #compare,.doc-head #openRight{padding:4px 6px}
+ #layout.mobile-right.fxPanel #properties .fxStrength .fxSteps button{padding:2px 5px}
+}
+@container editor (max-width:675px){
+ #toolBar{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px 2px;padding:3px 6px}
+ #toolBar button{width:100%;height:36px}
+ #toolBar .divider,.presets .strip-label,.statusbar #photoStatus,.zoom .vsep{display:none}
+ .presets{padding:5px 7px;gap:5px}
+ .presets button{flex:1 0 auto;gap:5px;padding:5px;font-size:11px}
+ .statusbar{padding:0 7px;gap:3px}
+ .zoom{gap:1px}
+}
+@container editor (max-width:488px){
+ .presets .longText{display:none}
+ .presets .shortText{display:inline}
+ .presets button{font-size:12px;padding:4px 2px;gap:3px}
+ #localStatus,#syncNow{max-width:none;padding:4px 7px;font-size:11px}
+ #zoomReading{min-width:46px}
+ .zoom .icon{width:34px}
+ #zoomFit{padding:4px 8px;font-size:12px}
+}
+@container editor (max-width:370px){
+ #toolBar{padding:2px 3px;gap:1px}
+ #toolBar button{height:34px}
+ .presets{gap:3px;padding:5px 4px}
+ .presets button{font-size:11px}
+ .statusbar{padding:0 4px}
+ .zoom .icon{width:29px}
+ #zoomFit{padding:3px 6px;gap:3px}
+ #zoomFit svg{width:14px}
+ #zoomReading{min-width:43px;font-size:11px}
+ .doc-head .vsep,#compare svg,#openRight svg{display:none}
+ .doc-head .mini-group{gap:1px}
+}
+@media(max-height:520px){
+ #toolBar{display:flex;flex-wrap:nowrap;gap:2px;padding:2px 5px;min-height:39px}
+ #toolBar button{height:34px;width:clamp(30px,5cqw,40px)}
+ #toolBar .divider{display:none}
+ .statusbar{height:37px}
+ .zoom .icon,#zoomFit,#localStatus,#syncNow{height:31px;min-height:28px}
+ #layout.mobile-right.fxPanel #rightPanel{width:clamp(232px,39%,305px)}
+ #layout.mobile-right.fxPanel #middle{width:calc(100% - clamp(232px,39%,305px))}
+ #layout.fxPanel #rightPanel .panel-head{height:38px}
+ #layout.fxPanel #rightPanel .tabs button{min-height:29px}
+ #layout.fxPanel .fxStrength .hint{display:none}
+}
+
+#stampQuick .stampIcon{width:16px;height:16px;flex-shrink:0}
+#stampQuick i{display:inline-flex;align-items:center}
+@media (max-width:1000px){
+ #layout.mobile-right.fxPanel #openRight{display:none}
+}
+@container editor (max-width:365px){
+ .doc-head{padding-left:4px;padding-right:4px}
+ .doc-head .icon{width:32px}
+ #openRight{width:auto}
+}
+@media(max-height:520px) and (max-width:700px){
+ #layout.mobile-right.fxPanel #rightPanel{width:min(48%,263px)}
+}
+.pairExport{padding:14px 16px;margin:10px 0 15px;background:#edf6ef;border:1px solid #c5dfce;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px 14px;align-items:center}
+.pairCaption,.pairNames,.pairAction,.pairFile>span{display:flex;align-items:center;gap:8px}
+.pairCaption{flex-wrap:wrap;font-size:14px}
+#pairCount{color:#146046;font-size:12px;white-space:nowrap;font-weight:650}
+.pairNames{justify-content:space-between;color:#486353;font-size:12px}
+.pairNames select{font-size:13px;color:#234436;min-width:0;max-width:100%;flex:1}
+#pairExample{grid-column:1/-1;background:#ffffffd9;border:1px solid #d6e7db;border-radius:7px;padding:9px 12px;line-height:1.65;font-weight:600;overflow-wrap:anywhere;font-size:13px}
+#pairRaw{color:#54625d}
+#pairEdit{color:#146446}
+.pairAction{grid-column:1/-1;justify-content:space-between;font-size:12px;color:#55695e;line-height:1.5;word-break:keep-all}
+.pairAction button{min-height:42px;flex:none}
+.individualExport{border-top:1px solid #e0e7de;padding-top:13px;margin-top:12px}
+.individualExport .photoPrefixToggle{margin:5px 0 0;padding:3px 0 9px;font-size:12px}
+.individualExport .originalPack{background:#f7f8f4;border-color:#dfe7dc;margin-bottom:10px;padding:10px 12px}
+.individualExport .originalPack strong{font-size:13px}
+.individualExport .originalPack small{line-height:1.4}
+.individualExport .originalPack .zipNames{margin-top:5px}
+.individualExport .originalPack button{font-size:13px}
+.individualExport .btn-grid{gap:7px;align-items:center}
+.individualExport .btn-grid button{min-height:35px;font-size:12px}
+.individualExport+.modal-actions{margin-top:10px}
+.pairDownloads{display:grid;gap:10px;margin:16px 0}
+.pairFile{display:block;color:var(--teal);text-decoration:none;border:1px solid #bbd6c7;padding:14px;border-radius:10px;background:#f2f9f4;touch-action:pan-x pan-y}
+.pairFile:hover{background:#e1f1e5}
+.pairFile em{font-size:12px;margin-left:auto;font-style:normal}
+.pairFile small{display:block;color:#51665a;overflow-wrap:anywhere;margin:6px 0 0 25px}
+.pairFile.requested{background:white}
+@media(max-width:735px){
+ .pairExport{grid-template-columns:minmax(0,1fr);padding:11px;gap:8px}
+ .pairCaption{justify-content:space-between}
+ .pairNames{flex-wrap:wrap}
+ .pairNames select{min-width:170px}
+ .pairAction{flex-direction:column;align-items:stretch}
+ .pairAction button{width:100%}
+ #pairExample{font-size:12px;padding:7px 9px}
+ .individualExport .btn-grid button{font-size:11px}
+ .individualExport .originalPack .zipNames{flex-wrap:wrap}
+ .individualExport .originalPack .zipNames select{min-width:170px}
+}
 </style><script src="/google-config.js"></script><script src="/google-drive.js"></script><script src="/photo-studio/session.js"></script></head>
 <body>
 <header class="app-head">
-  <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><h1>포토 스튜디오</h1><span class="version">v1.10</span></div><span class="project-tag" id="saveState">프로젝트 여는 중</span></div>
+  <div class="brand"><span class="brand-mark" data-icon="studio"></span><div><h1>포토 스튜디오</h1><span class="version">v1.11</span></div><span class="project-tag" id="saveState">프로젝트 여는 중</span></div>
   <div class="head-actions"><button id="helpBtn" aria-label="사용 안내" class="quiet"><i data-icon="help"></i><span>사용 안내</span></button><button id="projectBtn"><i data-icon="folder"></i><span id="projectLabel">프로젝트</span><b class="menu-caret" aria-hidden="true">▾</b></button><button id="addBtn"><i data-icon="plus"></i><span>사진 추가</span></button><button id="cloudShelf" disabled><span id="cloudText">확인 중</span></button><button id="allSave" class="primary" title="현재 프로젝트를 Google Drive에 저장 · 사진이 없어도 저장 가능"><i data-icon="save"></i><span>전체 저장</span></button><button id="exportBtn" class="primary" disabled><i data-icon="download"></i><span>내보내기</span></button></div>
 </header>
 <main id="layout">
@@ -202,7 +419,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
   <div id="photoList"><div class="list-empty"><i data-icon="photos"></i><span>추가한 사진이 여기에 표시됩니다.</span></div></div>
 </aside>
 <section id="middle">
-  <div class="doc-head"><div class="doc-title"><button class="icon reveal-left" id="openLeft" aria-label="사진 목록 열기" title="사진 목록"><i data-icon="panelLeft"></i></button><span class="file-symbol" data-icon="image"></span><span id="docName">편집 화면</span></div><div class="mini-group"><button id="undo" class="icon" title="실행 취소 (Ctrl/⌘ Z)" aria-label="실행 취소" disabled><i data-icon="undo"></i></button><button id="redo" class="icon" title="다시 실행" aria-label="다시 실행" disabled><i data-icon="redo"></i></button><span class="vsep"></span><button id="compare" class="compact" disabled><i data-icon="compare"></i>원본 비교</button><button class="icon reveal-right" id="openRight" aria-label="속성 열기" title="속성"><i data-icon="sliders"></i></button></div></div>
+  <div class="doc-head"><div class="doc-title"><button class="icon reveal-left" id="openLeft" aria-label="사진 목록 열기" title="사진 목록"><i data-icon="panelLeft"></i></button><span class="file-symbol" data-icon="image"></span><span id="docName">편집 화면</span></div><div class="mini-group"><button id="undo" class="icon" title="실행 취소 (Ctrl/⌘ Z)" aria-label="실행 취소" disabled><i data-icon="undo"></i></button><button id="redo" class="icon" title="다시 실행" aria-label="다시 실행" disabled><i data-icon="redo"></i></button><span class="vsep"></span><button id="compare" class="compact" disabled><i data-icon="compare"></i>원본 비교</button><button class="icon reveal-right" id="openRight" aria-label="속성 열기" title="속성"><i data-icon="sliders"></i>속성</button></div></div>
   <div id="toolBar" class="tool-bar" role="toolbar" aria-label="편집 도구"></div>
   <div id="stage" tabindex="0" aria-label="사진 편집 캔버스"><canvas id="screen"></canvas>
     <div id="emptyStage"><div class="welcome">
@@ -213,8 +430,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
     </div></div>
     <span id="stageHint" hidden></span>
   </div>
-  <div class="presets"><span class="strip-label">빠른 스타일</span><button data-preset="outline"><i class="preset-sample outline"></i>빨간 테두리</button><button data-preset="highlight"><i class="preset-sample highlight"></i>노란 강조</button><button data-preset="arrow"><i class="preset-sample red-arrow">↗</i>빨간 화살표</button><button data-preset="number"><i class="preset-sample mark">1</i>원형 번호</button></div>
-  <div class="statusbar"><button id="syncNow" aria-live="polite">Drive 확인 중</button><span id="photoStatus"><i data-icon="lock"></i>기기 내 편집</span><div class="zoom"><button id="zoomOut" class="icon" aria-label="축소"><i data-icon="minus"></i></button><button id="zoom100" title="원본 픽셀 100%">100%</button><button id="zoomIn" class="icon" aria-label="확대"><i data-icon="plus"></i></button><span class="vsep"></span><button id="zoomFit" class="compact" title="화면에 맞춤"><i data-icon="fit"></i>맞춤</button></div></div>
+  <div class="presets"><span class="strip-label">빠른 스타일</span><button data-preset="outline"><i class="preset-sample outline"></i><span class="longText">빨간 테두리</span><span class="shortText">테두리</span></button><button data-preset="highlight"><i class="preset-sample highlight"></i><span class="longText">노란 강조</span><span class="shortText">강조</span></button><button data-preset="arrow"><i class="preset-sample red-arrow">↗</i><span class="longText">빨간 화살표</span><span class="shortText">화살표</span></button><button data-preset="number"><i class="preset-sample mark">1</i><span class="longText">원형 번호</span><span class="shortText">번호</span></button><button id="stampQuick" data-preset="stamp" title="기호 넣기"><i data-icon="stamp"></i>기호</button></div>
+  <div class="statusbar"><button id="syncNow" aria-live="polite">Drive 확인 중</button><span id="photoStatus"><i data-icon="lock"></i>기기 내 편집</span><div class="zoom"><button id="zoomOut" class="icon" aria-label="축소"><i data-icon="minus"></i></button><output id="zoomReading" aria-label="화면 맞춤 기준 배율">100%</output><button id="zoomIn" class="icon" aria-label="확대"><i data-icon="plus"></i></button><span class="vsep"></span><button id="zoomFit" class="compact" title="원래 크기로 복귀 · 사진 전체를 가운데에 맞춥니다" aria-label="100% 맞춤 · 원래 크기로 돌아가 화면 중앙에 맞춤"><i data-icon="fit"></i>100% 맞춤</button></div></div>
 </section>
 <aside id="rightPanel" class="panel right-panel" aria-label="속성 패널"><div class="panel-head"><h2><i data-icon="sliders"></i>속성</h2><button id="closeRight" class="icon" title="속성 접기" aria-label="속성 접기"><i data-icon="panelRight"></i></button></div>
 <div id="tabs" class="tabs"><button data-tab="tool" class="active">도구</button><button data-tab="photo">사진</button><button data-tab="layers">개체</button></div><div id="properties"></div></aside>
@@ -4007,18 +4224,121 @@ const stemOf = name => name.replace(/\.[^.]+$/,'');
 const safeName = name => (String(name).normalize('NFC').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/g,'').trim()||'사진').replace(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i,'_$1$2');
 const outputStem = name => safeName(String(name).replace(/\.(?:jpe?g|png|apng|webp|gif|bmp|avif|heic|heif|tiff?|dng|nef|cr2|cr3|arw|raf|rw2|orf|pef|srw)$/i,''));
 const iconPaths = {
+ stamp:'M10 3l2.6 5.5 6 .8-4.3 4.3 1 6L10 16.8l-5.4 2.8 1.1-6-4.3-4.3 6-.8Z M19 2v5M16.5 4.5h5',
  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
  studio:'M3 8h13v12H3z M7 4h14v12 M5.5 16l3-3 2 2 2-2 1.5 1.5',image:'M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M15 8h.01',photos:'M6 8h15v13H6z M3 16V4h14 M7 17l4-4 3 3 2-2 4 4',stack:'M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4',folder:'M3 7V5h6l2 2h10v12H3z',plus:'M12 5v14 M5 12h14',minus:'M5 12h14',download:'M12 3v12 M7 10l5 5 5-5 M4 16v4h16v-4',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2 M12 17h.01',sliders:'M4 6h7m4 0h5 M4 12h2m4 0h10 M4 18h10m4 0h2 M11 4v4 M8 10v4 M16 16v4',panelLeft:'M3 4h18v16H3z M9 4v16',panelRight:'M3 4h18v16H3z M15 4v16',undo:'M8 6L3 11l5 5 M4 11h10c4 0 6 2 6 6',redo:'M16 6l5 5-5 5 M20 11H10c-4 0-6 2-6 6',compare:'M3 4h18v16H3z M12 3v18 M5 16l4-4 2 2',rename:'M4 5h10 M4 10h6 M4 15h3 M10 20l1-4 8-8 3 3-8 8z',right:'M9 5l7 7-7 7',lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3',fit:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5',close:'M5 5l14 14 M19 5L5 19',select:'M5 3l14 11-7 1-3 6z',pan:'M7 12V7a1.5 1.5 0 0 1 3 0v4-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 4-2 6-5 6h-2c-3 0-4-2-6-5l-3-4c0-2 2-3 4 0z',rect:'M3 5h18v14H3z',round:'M7 5h10q4 0 4 4v6q0 4-4 4H7q-4 0-4-4V9q0-4 4-4z',ellipse:'M21 12a9 7 0 1 1-18 0 9 7 0 1 1 18 0z',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0z',line:'M4 19L20 5',arrow:'M3 20L20 4 M10 4h10v10',text:'M4 7V4h16v3 M12 4v16 M8 20h8',pen:'M3 20l2-6L16 3l5 5-11 11z M14 5l5 5',high:'M3 20l3-6 3 3z M6 13l9-9 5 5-9 9z M11 21h10',number:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M10 9l2-2v10 M10 17h4',loupe:'M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0z M15 15l6 6 M7 10h6 M10 7v6',crop:'M7 3v14h14 M3 7h14v14',mosaic:'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z',blur:'M12 3c3 4 7 8 7 12a7 7 0 0 1-14 0c0-4 4-8 7-12z M9 16c0 2 2 3 3 3',mask:'M4 6h16v12H4z M5 15l8-8 M10 17l9-9 M15 17l4-4',grip:'M8 6h.1m-.1 6h.1m-.1 6h.1 M15 6h.1m-.1 6h.1m-.1 6h.1',save:'M4 3h13l3 3v15H4z M8 3v6h8V3 M8 21v-7h8v7',copy:'M8 8h12v13H8z M4 16H3V3h12v2',settings:'M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6',check:'M3 12l6 6L21 5'
 };
 const icon = k => '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(iconPaths[k]||iconPaths.image)+'"/></svg>';
 function fillIcons(root=document){root.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)})}
-const toolsList = {select:'선택',pan:'화면 이동',rect:'사각형',round:'둥근 사각형',ellipse:'타원',circle:'원',line:'직선',arrow:'화살표',text:'텍스트',pen:'자유 펜',high:'형광펜',number:'원형 번호',loupe:'부분 확대 삽입',crop:'크롭',mosaic:'모자이크',blur:'가우시안 흐림',mask:'불투명 가리개'};
-const hints = {select:'개체를 눌러 선택하고 손잡이를 끌어 크기를 조절하세요.',pan:'사진을 끌어 이동하세요. 두 손가락으로 확대할 수 있습니다.',text:'글자를 놓을 위치를 누르세요.',number:'번호를 붙일 위치를 차례로 누르세요.',loupe:'확대할 원본 영역을 드래그한 뒤 확대 상자를 놓을 위치를 누르세요.',crop:'새 영역을 드래그하거나 손잡이를 조절한 후 크롭을 적용하세요.',mask:'가릴 영역을 드래그하세요. 내보내면 픽셀에 합성됩니다.'};
+const toolsList = {select:'선택',pan:'화면 이동',rect:'사각형',round:'둥근 사각형',ellipse:'타원',circle:'원',line:'직선',arrow:'화살표',text:'텍스트',pen:'자유 펜',high:'형광펜',number:'원형 번호',stamp:'기호',loupe:'부분 확대 삽입',crop:'크롭',mosaic:'모자이크',blur:'가우시안 흐림',mask:'불투명 가리개'};
+const hints = {select:'개체를 눌러 선택하고 손잡이를 끌어 크기를 조절하세요.',pan:'사진을 끌어 이동하세요. 두 손가락으로 확대할 수 있습니다.',text:'글자를 놓을 위치를 누르세요.',number:'번호를 붙일 위치를 차례로 누르세요.',stamp:'사진을 눌러 기호를 넣으세요. 선택 도구로 위치와 크기를 조절할 수 있습니다.',loupe:'확대할 원본 영역을 드래그한 뒤 확대 상자를 놓을 위치를 누르세요.',crop:'새 영역을 드래그하거나 손잡이를 조절한 후 크롭을 적용하세요.',mask:'가릴 영역을 드래그하세요. 내보내면 픽셀에 합성됩니다.'};
 const styles={};
-for(const type of Object.keys(toolsList))styles[type]={stroke:'#e23830',strokeAlpha:100,strokeOn:true,strokeW:4,fill:'#ffe34b',fillAlpha:20,fillOn:false,radius:16,head:'end',headSize:21,font:'sans-serif',size:38,bold:true,align:'left',text:'텍스트',textColor:'#c8312a',textAlpha:100,bg:'#ffffff',bgAlpha:80,bgOn:false,diam:48,num:1,numberText:'#ffffff',numberFill:'#cf3830',numberStroke:'#b53028',shape:'rect',block:16,sigma:9,maskColor:'#242b28',factor:2,connector:true};
-Object.assign(styles.high,{stroke:'#ffdb30',strokeAlpha:42,strokeW:23});Object.assign(styles.pen,{stroke:'#d93831',strokeW:5});
+for(const type of Object.keys(toolsList))styles[type]={stroke:'#e23830',strokeAlpha:100,strokeOn:true,strokeW:10,fill:'#ffe34b',fillAlpha:20,fillOn:false,radius:16,head:'end',headSize:34,font:'sans-serif',size:38,bold:true,align:'left',text:'텍스트',textColor:'#c8312a',textAlpha:100,bg:'#ffffff',bgAlpha:80,bgOn:false,diam:48,num:1,numberText:'#ffffff',numberFill:'#cf3830',numberStroke:'#b53028',shape:'rect',block:16,sigma:9,maskColor:'#242b28',factor:2,connector:true};
+Object.assign(styles.high,{stroke:'#ffdb30',strokeAlpha:42,strokeW:23});Object.assign(styles.pen,{stroke:'#d93831',strokeW:10});
+styles.stamp={stampId:'yes',stampSize:80,stampColor:'#da382e',stampAlpha:100,stampPlate:'plain'};
+// The same 24-unit paths are used in the picker, on the photo and in exported images.
+const stampGroups=[
+ ['확인과 강조',[
+  ['yes','체크','M3 12l6 6L21 5',3.2],
+  ['no','엑스','M5 5l14 14M19 5 5 19',3.2],
+  ['box','체크 상자','M20 13v7H4V4h11M8 11l4 4L21 5'],
+  ['ok','정답','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM7.5 12l3 3 6-6'],
+  ['wrong','오답','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6M15 9l-6 6'],
+  ['star','별','M12 2l3.1 6.6 7 .9-5.1 5 1.3 7L12 18l-6.3 3.5 1.3-7-5.1-5 7-.9Z'],
+  ['warning','주의','M10.5 4a1.7 1.7 0 0 1 3 0L22 19a1.5 1.5 0 0 1-1.4 2H3.4A1.5 1.5 0 0 1 2 19ZM12 9v5M12 17.5h.02'],
+  ['info','안내','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 11h2v6M10 17h4M12 7h.02'],
+  ['ask','질문','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 2.8q-1 .3-1 2.2M12 17.5h.02'],
+  ['idea','아이디어','M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM9 19h6M10.5 22h3M10 9l2 2 2-2M12 11v5',1.8],
+  ['ref','참고표','M3 3l18 18M21 3 3 21M5 12h.2M18.8 12h.2M12 5v.2M12 18.8v.2',2.4],
+  ['flag','깃발','M5 22V4q3-3 8-1t7 0v11q-3 2-8 0t-7 .5']
+ ]],
+ ['마우스와 터치',[
+  ['cursor','포인터','M4 2l16 11-8 1-4 7Z',2.2],
+  ['click','클릭','M9 9l13 5-5 1.5 4 4-2 2-4-4-1.5 5ZM2 9h3M4 4l2 2M9 2v3M15 4l-2 2M4 15l2-2',1.85],
+  ['hand','손가락','M8.5 14V4a1.75 1.75 0 1 1 3.5 0v6a1.65 1.65 0 0 1 3.3 0v1a1.65 1.65 0 0 1 3.3 0v1.5a1.65 1.65 0 0 1 3.3 0v3q0 4-3 6.5H10l-7-8a1.8 1.8 0 0 1 2.6-2.5L8.5 14Z',1.75],
+  ['tap','탭','M6.5 10a6 6 0 1 1 11 0M10 16V7a2 2 0 0 1 4 0v5l5 2q2 1 1 4l-1 4H9l-5-6q-1-2 1.5-3Z',1.75],
+  ['twice','두 번 탭','M5 12a8 8 0 1 1 14 0M8.5 11a4 4 0 1 1 7 0M10.5 16v-5a1.5 1.5 0 0 1 3 0v3l4 2q1.5 1 .5 3l-1 3H10l-4-5q-.3-2 1.5-2Z',1.6],
+  ['drag','드래그','M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3'],
+  ['pinch','오므리기','M2 22l7-7M3 15h6v6M22 2l-7 7M21 9h-6V3M3 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0',1.9],
+  ['spread','벌리기','M3 21l7-7M9 21H3v-6M21 3l-7 7M15 3h6v6M3 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0',1.9],
+  ['plusZoom','확대','M17 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM15 15l7 7M6 10h7M9.5 6.5v7'],
+  ['minusZoom','축소','M17 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM15 15l7 7M6 10h7'],
+  ['target','대상','M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v6M12 17v6M1 12h6M17 12h6M12 12h.01'],
+  ['pin','위치','M12 22Q4 14 4 9a8 8 0 1 1 16 0q0 5-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z']
+ ]],
+ ['방향과 이동',[
+  ['east','오른쪽','M2 12h19M13 4l8 8-8 8',2.6],
+  ['west','왼쪽','M22 12H3M11 4l-8 8 8 8',2.6],
+  ['north','위','M12 22V3M4 11l8-8 8 8',2.6],
+  ['south','아래','M12 2v19M4 13l8 8 8-8',2.6],
+  ['ne','오른쪽 위','M4 20 20 4M7 4h13v13',2.6],
+  ['se','오른쪽 아래','M4 4l16 16M7 20h13V7',2.6],
+  ['nw','왼쪽 위','M20 20 4 4M17 4H4v13',2.6],
+  ['sw','왼쪽 아래','M20 4 4 20M17 20H4V7',2.6],
+  ['horizontal','좌우','M2 12h20M8 6l-6 6 6 6M16 6l6 6-6 6'],
+  ['vertical','상하','M12 2v20M6 8l6-6 6 6M6 16l6 6 6-6'],
+  ['bend','꺾은선','M4 3v12h17M15 9l6 6-6 6',2.4],
+  ['step','다음 단계','M4 5l7 7-7 7M13 5l7 7-7 7',2.8]
+ ]],
+ ['설명 라벨',['중요','주의','참고','예시','팁','확인','변경 전','변경 후','클릭','두 번 클릭','입력','선택'].map((t,i)=>['label'+i,t])]
+];
+const stampBook=new Map(stampGroups.flatMap(([,entries])=>entries.map(([id,label,path,weight=2.1])=>
+ [id,{id,label,path,weight,ratio:path?1:Math.max(1.6,0.74+Array.from(label).reduce((n,c)=>n+(c===' '?.21:.6),0))}])));
+const stampInfo=o=>stampBook.get(o?.stampId)||stampBook.get('yes');
+function stampIcon(info){
+ return info.path?'<svg viewBox="0 0 24 24" class="stampIcon" aria-hidden="true"><path d="'+info.path+'" stroke-width="'+info.weight+'"/></svg>':'<span class="labelIcon">'+esc(info.label)+'</span>'
+}
+function sizeStamp(o,height,x=o.x+o.w/2,y=o.y+o.h/2){
+ o.stampSize=o.h=clamp(height,8,1500);o.w=o.h*stampInfo(o).ratio;o.x=x-o.w/2;o.y=y-o.h/2
+}
+function drawStamp(g,o){
+ const spec=stampInfo(o),w=o.w,h=o.h,ink=o.stampColor,style=o.stampPlate;
+ g.translate(o.x,o.y);g.globalAlpha=clamp(o.stampAlpha,0,100)/100;
+ const plate=style==='solid'||style==='white'||!spec.path,solid=style==='solid'||(style!=='white'&&!spec.path);
+ if(plate){
+  const a=h*.026;
+  outlinePath(g,a,a,w-2*a,h-2*a,'round',h*(spec.path?.23:.18));
+  g.fillStyle=solid?ink:'#fff';g.fill();
+  if(!solid){g.strokeStyle=ink;g.lineWidth=a*2;g.stroke()}
+ }
+ const fore=solid?'#fff':ink;
+ if(spec.path){
+  const f=plate?.73:.96;
+  g.translate(w/2,h/2);g.scale(w*f/24,h*f/24);g.translate(-12,-12);
+  g.strokeStyle=fore;g.lineWidth=spec.weight;g.stroke(new Path2D(spec.path))
+ }else{
+  g.fillStyle=fore;g.font='700 '+h*.57+'px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+  g.textAlign='center';g.textBaseline='alphabetic';
+  const m=g.measureText(spec.label),offset=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+  g.fillText(spec.label,w/2,h/2+(Number.isFinite(offset)?offset:h*.2),w-h*.39)
+ }
+}
+function chooseStamp(replace=false){
+ const p=current(),selected=replace?obj():null;
+ if(!p||state.op||switching)return;
+ if(replace&&(!selected||selected.type!=='stamp'||selected.locked))return;
+ const active=stampInfo(selected||styles.stamp);
+ const body=stampGroups.map(([name,entries],groupIndex)=>
+  '<section class="markGroup"><h3>'+name+'</h3><div class="markGrid '+(groupIndex===3?'tagGrid':'')+'">'+
+  entries.map(([id])=>{const info=stampBook.get(id);return '<button type="button" data-stamp="'+id+'" title="'+info.label+'" aria-label="'+name+' '+info.label+'" aria-pressed="'+(id===active.id)+'">'+stampIcon(info)+(info.path?'<small>'+info.label+'</small>':'')+'</button>'}).join('')+'</div></section>').join('');
+ openDialog(replace?'선택한 기호 변경':'기호 넣기','<div class="markPicker"><p class="hint">'+(replace?'현재 기호의 위치와 높이를 유지합니다.':'기호를 고른 뒤 사진 위에서 넣을 곳을 누르세요. 여러 번 찍을 수 있습니다.')+'</p>'+body+'</div>');
+ $('modal').scrollTop=0;
+ $('modalBody').querySelector('.markPicker').onclick=e=>{
+  const id=e.target.closest('[data-stamp]')?.dataset.stamp;
+  if(!stampBook.has(id)||current()!==p)return;
+  closeDialog();
+  if(replace){
+   if(obj()!==selected||selected.locked)return;
+   change(()=>{selected.stampId=id;sizeStamp(selected,selected.h);styles.stamp.stampId=id})
+  }else{
+   if(styles.stamp.stampId!==id){styles.stamp.stampId=id;markDirty()}
+   setTool('stamp');hidePanels()
+  }
+ }
+}
+
 const defaultEdit = (w,h)=>({crop:{x:0,y:0,w,h},rotation:0,flipX:false,flipY:false,brightness:100,contrast:100,saturation:100,sharp:0,margin:0,marginColor:'#ffffff',border:0,borderColor:'#69746e',outWidth:0,printMM:140,objects:[],next:1});
-const state={items:[],id:null,activeSource:null,project:null,projects:[],tool:'select',tab:'tool',selected:null,compare:false,zoom:null,panX:0,panY:0,docScale:1,docX:0,docY:0,frame:null,draft:null,cropDraft:null,ratio:'free',loupeSource:null,op:null,clipboard:null};
+const state={items:[],id:null,activeSource:null,project:null,projects:[],tool:'select',tab:'tool',selected:null,compare:false,zoom:null,fitScale:1,panX:0,panY:0,docScale:1,docX:0,docY:0,frame:null,draft:null,cropDraft:null,ratio:'free',loupeSource:null,op:null,clipboard:null};
 const current=()=>state.items.find(p=>p.id===state.id);
 const obj=()=>current()?.edit.objects.find(o=>o.id===state.selected);
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
@@ -4098,7 +4418,7 @@ const sourceCache=new Map(),sourceLoads=new Map();
 function cacheSource(id,im){sourceCache.delete(id);sourceCache.set(id,im);for(const [key,old] of sourceCache){if(sourceCache.size<=2)break;if(key===state.id||key===id)continue;sourceCache.delete(key);if(old!==state.activeSource)old.close?.()}}
 async function sourceFor(p){if(sourceCache.has(p.id))return sourceCache.get(p.id);if(!sourceLoads.has(p.id))sourceLoads.set(p.id,(async()=>{const decoded=await decodeFile(p.file,p.original);cacheSource(p.id,decoded.im);return decoded.im})().finally(()=>sourceLoads.delete(p.id)));return sourceLoads.get(p.id)}
 function thumbFor(im){const {w,h}=bitmapSize(im),k=Math.min(1,130/Math.max(w,h)),c=canvas(w*k,h*k);ctx2(c).drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}
-function releaseCache(){for(const im of sourceCache.values())im.close?.();sourceCache.clear();sourceLoads.clear();state.activeSource=null;backCache=null}
+function releaseCache(){for(const im of sourceCache.values())im.close?.();sourceCache.clear();sourceLoads.clear();state.activeSource=null;freeEffectCache()}
 // Read dimensions without decoding a full bitmap when creating a batch thumbnail.
 async function quickThumbnail(file,name){
  if(!window.createImageBitmap)return null;
@@ -4122,8 +4442,9 @@ function bounds(o){if(lineTypes.includes(o.type))return normalizeRect(o.x1,o.y1,
 function outlinePath(g,x,y,w,h,type,r=0){g.beginPath();if(['ellipse','circle'].includes(type)){g.ellipse(x+w/2,y+h/2,Math.max(.01,w/2),Math.max(.01,h/2),0,0,Math.PI*2)}else if(type==='round'){r=Math.min(w/2,h/2,Math.max(0,r));g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}else g.rect(x,y,w,h)}
 function sourceLayer(p,im,s){
   const e=p.edit,fx=e.objects.filter(o=>effectTypes.includes(o.type)||o.type==='mask');
-  if(e.brightness===100&&e.contrast===100&&e.saturation===100&&e.sharp===0&&!fx.length)return {im,sx:1,sy:1};
+  if(e.brightness===100&&e.contrast===100&&e.saturation===100&&e.sharp===0&&!fx.length){freeEffectCache();return {im,sx:1,sy:1}}
   const key=p.id+'|'+s+'|'+[e.brightness,e.contrast,e.saturation,e.sharp].join(',')+'|'+JSON.stringify(fx);if(backCache?.key===key)return backCache.layer;
+  freeEffectCache();
   const c=canvas(p.w*s,p.h*s),g=ctx2(c),sx=c.width/p.w,sy=c.height/p.h;g.drawImage(im,0,0,c.width,c.height);
   if(e.brightness!==100||e.contrast!==100||e.saturation!==100||e.sharp){const pixels=g.getImageData(0,0,c.width,c.height),d=pixels.data,br=e.brightness/100,co=e.contrast/100,sa=e.saturation/100;
     for(let i=0;i<d.length;i+=4){const lum=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];for(let ch=0;ch<3;ch++)d[i+ch]=((lum+(d[i+ch]-lum)*sa)*br-128)*co+128}
@@ -4144,7 +4465,15 @@ function gaussian(image,sigma){const {width:w,height:h,data:d}=image,r=Math.ceil
   const tmp=new Float32Array(d.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const j=(y*w+x)*4;for(let k=-r;k<=r;k++){const i=(y*w+clamp(x+k,0,w-1))*4,weight=kernel[k+r],alpha=d[i+3]/255;tmp[j]+=d[i]*alpha*weight;tmp[j+1]+=d[i+1]*alpha*weight;tmp[j+2]+=d[i+2]*alpha*weight;tmp[j+3]+=d[i+3]*weight}}
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const j=(y*w+x)*4;let rr=0,gg=0,bb=0,aa=0;for(let k=-r;k<=r;k++){const i=(clamp(y+k,0,h-1)*w+x)*4,weight=kernel[k+r];rr+=tmp[i]*weight;gg+=tmp[i+1]*weight;bb+=tmp[i+2]*weight;aa+=tmp[i+3]*weight}const un=aa?255/aa:0;d[j]=rr*un;d[j+1]=gg*un;d[j+2]=bb*un;d[j+3]=aa}
 }
-let backCache=null;
+let backCache=null,scrubEffect=false,scrubTimer=0;
+function freeEffectCache(){
+ if(!backCache)return;
+ const old=backCache.layer.im;backCache=null;old.width=1;old.height=1
+}
+function previewEffect(isMoving){
+ clearTimeout(scrubTimer);scrubEffect=isMoving;
+ if(isMoving)scrubTimer=setTimeout(()=>{scrubEffect=false;requestPaint()},210)
+}
 function fontOf(o){const fonts={'sans-serif':'"Apple SD Gothic Neo","Malgun Gothic",sans-serif',serif:'"Noto Serif CJK KR","Batang",serif',monospace:'"D2Coding",monospace'};return(o.bold?'700 ':'400 ')+o.size+'px '+(fonts[o.font]||fonts['sans-serif'])}
 const measureCtx=ctx2(canvas(1,1));
 function fitText(o){measureCtx.font=fontOf(o);const lines=(o.text||' ').split('\n');o.w=Math.max(12,...lines.map(l=>measureCtx.measureText(l||' ').width))+o.size*.36;o.h=Math.max(o.size*1.32,lines.length*o.size*1.32)+o.size*.2}
@@ -4152,10 +4481,15 @@ function drawGraphic(g,o,layer){
   g.save();g.lineWidth=o.strokeW||1;g.lineCap='round';g.lineJoin='round';g.strokeStyle=o.stroke;g.fillStyle=o.fill;
   if(shapeTypes.includes(o.type)){outlinePath(g,o.x,o.y,o.w,o.h,o.type,o.radius);if(o.fillOn){g.globalAlpha=o.fillAlpha/100;g.fill()}if(o.strokeOn){g.globalAlpha=o.strokeAlpha/100;g.stroke()}}
   else if(lineTypes.includes(o.type)){
-    g.globalAlpha=o.strokeAlpha/100;g.beginPath();g.moveTo(o.x1,o.y1);g.lineTo(o.x2,o.y2);g.stroke();
+    g.globalAlpha=o.strokeAlpha/100;
+    const dx=o.x2-o.x1,dy=o.y2-o.y1,length=Math.hypot(dx,dy);
+    const cut=o.type==='arrow'&&o.insetTip&&length>0?Math.min(.4,.56*o.headSize/length):0;
+    const atA=o.head==='end'?0:cut,atB=o.head==='start'?0:cut;
+    g.beginPath();g.moveTo(o.x1+dx*atA,o.y1+dy*atA);g.lineTo(o.x2-dx*atB,o.y2-dy*atB);g.stroke();
     if(o.type==='arrow'){g.fillStyle=o.stroke;const head=(x,y,xx,yy)=>{const a=Math.atan2(y-yy,x-xx),size=Math.min(o.headSize,Math.hypot(x-xx,y-yy)*.8);g.beginPath();g.moveTo(x,y);g.lineTo(x-size*Math.cos(a-.44),y-size*Math.sin(a-.44));g.lineTo(x-size*Math.cos(a+.44),y-size*Math.sin(a+.44));g.closePath();g.fill()};if(o.head!=='start')head(o.x2,o.y2,o.x1,o.y1);if(o.head!=='end')head(o.x1,o.y1,o.x2,o.y2)}
   }else if(penTypes.includes(o.type)){g.globalAlpha=o.strokeAlpha/100;g.beginPath();o.points.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));if(o.points.length===1){g.fillStyle=o.stroke;g.arc(o.points[0].x,o.points[0].y,o.strokeW/2,0,Math.PI*2);g.fill()}else g.stroke()}
   else if(o.type==='text'){if(o.bgOn){g.fillStyle=o.bg;g.globalAlpha=o.bgAlpha/100;g.fillRect(o.x,o.y,o.w,o.h)}g.font=fontOf(o);g.fillStyle=o.textColor;g.globalAlpha=o.textAlpha/100;g.textBaseline='top';g.textAlign=o.align;const pad=o.size*.18,x=o.align==='center'?o.x+o.w/2:o.align==='right'?o.x+o.w-pad:o.x+pad;String(o.text).split('\n').forEach((s,i)=>g.fillText(s,x,o.y+o.size*.1+i*o.size*1.32,Math.max(1,o.w-2*pad)))}
+  else if(o.type==='stamp')drawStamp(g,o);
   else if(o.type==='number'){const r=o.w/2;g.fillStyle=o.numberFill;g.strokeStyle=o.numberStroke;g.lineWidth=Math.max(1,r*.09);g.beginPath();g.arc(o.x+r,o.y+r,Math.max(.5,r-g.lineWidth/2),0,Math.PI*2);g.fill();g.stroke();g.fillStyle=o.numberText;g.font='700 '+(r*(String(o.num).length>2?.85:1.12))+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.num,o.x+r,o.y+r,r*1.65)}
   else if(o.type==='mask'){g.fillStyle=o.maskColor;outlinePath(g,o.x,o.y,o.w,o.h,o.shape);g.fill()}
   else if(o.type==='loupe'&&layer){const a=o.source;g.strokeStyle=o.stroke;g.globalAlpha=o.strokeAlpha/100;g.strokeRect(a.x,a.y,a.w,a.h);if(o.connector){g.beginPath();g.moveTo(a.x+a.w/2,a.y+a.h/2);g.lineTo(o.x+o.w/2,o.y+o.h/2);g.stroke()}g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(o.x,o.y,o.w,o.h);g.drawImage(layer.im,a.x*layer.sx,a.y*layer.sy,a.w*layer.sx,a.h*layer.sy,o.x,o.y,o.w,o.h);g.globalAlpha=o.strokeAlpha/100;g.strokeRect(o.x,o.y,o.w,o.h)}
@@ -4163,7 +4497,9 @@ function drawGraphic(g,o,layer){
 }
 function paintDocument(g,p,im,scale,original=false,interactive=false){
   const e=p.edit,c=e.crop,geo=geometry(p);
-  const layer=original?{im,sx:1,sy:1}:sourceLayer(p,im,Math.min(1,Math.max(.025,Math.round(scale*100)/100)));
+  // Limit the temporary layer only while dragging the effect slider. Exports always use the final quality.
+  const limit=interactive&&scrubEffect?Math.min(1,Math.sqrt(1500000/(p.w*p.h))):1;
+  const layer=original?{im,sx:1,sy:1}:sourceLayer(p,im,Math.min(limit,Math.max(.025,Math.round(scale*100)/100)));
   if(e.margin||e.border){g.fillStyle=e.marginColor;g.fillRect(0,0,geo.w,geo.h);if(e.border){g.fillStyle=e.borderColor;g.fillRect(e.margin,e.margin,geo.w-2*e.margin,geo.h-2*e.margin)}g.clearRect(geo.pad,geo.pad,geo.sw,geo.sh)}
   g.save();const m=geo.m;g.transform(m.a,m.b,m.c,m.d,m.e,m.f);g.beginPath();g.rect(c.x,c.y,c.w,c.h);g.clip();g.drawImage(layer.im,0,0,p.w,p.h);
   if(!original){for(const o of e.objects){if(!effectTypes.includes(o.type)&&o.type!=='mask')drawGraphic(g,o,layer)}for(const o of e.objects.filter(o=>o.type==='mask'))drawGraphic(g,o,layer);
@@ -4179,7 +4515,8 @@ function handles(o){if(lineTypes.includes(o.type))return [{id:'a',x:o.x1,y:o.y1}
 function drawSelection(g,o,isCrop=false){const hs=handles(o).map(h=>({...toScreen(h),id:h.id}));g.save();g.strokeStyle=isCrop?'#ac6417':'#167861';g.lineWidth=1.5;g.setLineDash([5,3]);g.beginPath();hs.forEach((h,i)=>i?g.lineTo(h.x,h.y):g.moveTo(h.x,h.y));if(hs.length>2)g.closePath();g.stroke();g.setLineDash([]);if(!o.locked)for(const h of hs){g.fillStyle='#fff';g.fillRect(h.x-4,h.y-4,8,8);g.strokeRect(h.x-4,h.y-4,8,8)}g.restore()}
 function paintScreen(){const stage=$('stage'),c=$('screen'),width=stage.clientWidth,height=stage.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(width<1||height<1)return;
   if(c.width!==Math.round(width*dpr)||c.height!==Math.round(height*dpr)){c.width=Math.round(width*dpr);c.height=Math.round(height*dpr)}const g=ctx2(c);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,width,height);
-  const p=current();if(!p||!state.activeSource){state.frame=null;return}const geo=geometry(p),fit=Math.min((width-32)/geo.w,(height-32)/geo.h,1);state.docScale=state.zoom||Math.max(.005,fit);const z=state.docScale,dw=geo.w*z,dh=geo.h*z;state.docX=(width-dw)/2+state.panX;state.docY=(height-dh)/2+state.panY;state.frame=geo;$('zoom100').textContent=Math.round(z*100)+'%';
+  const p=current();if(!p||!state.activeSource){state.frame=null;$('zoomReading').textContent='100%';return}
+  const geo=geometry(p),z=placePhoto(geo,width,height),dw=geo.w*z,dh=geo.h*z;
   g.save();g.translate(state.docX,state.docY);g.shadowColor='#2436253b';g.shadowBlur=8;g.fillStyle='#fff';g.fillRect(0,0,dw,dh);g.shadowBlur=0;g.beginPath();g.rect(0,0,dw,dh);g.clip();g.fillStyle=checker();g.fillRect(0,0,dw,dh);g.scale(z,z);paintDocument(g,p,state.activeSource,z*dpr,state.compare,true);g.restore();
   if(!state.compare){if(state.tool==='crop'&&state.cropDraft)drawSelection(g,state.cropDraft,true);else if(obj())drawSelection(g,obj());if(state.loupeSource)drawSelection(g,state.loupeSource)}
 }
@@ -4221,10 +4558,31 @@ async function flushSave(){clearTimeout(saveTimer);if(!state.project)return;cons
   saveQueue=saveQueue.catch(()=>{}).then(async()=>{if(seq<=completedSeq)return;try{await commitProject(record,assets);completedSeq=seq;if(state.project?.id===record.id){state.project.readTime=record.updated;if(seq===dirtySeq)projectLabel()}}catch(e){projectLabel('기기 백업 실패');toast(e.name==='QuotaExceededError'?'저장 공간이 부족합니다. 프로젝트 파일로 보관하세요.':e.message);throw e}});return saveQueue
 }
 async function allProjects(){let rows=db?await requestIDB(db.transaction('projects').objectStore('projects').getAll()):[];const by=new Map(rows.map(r=>[r.id,r]));for(const r of memoryProjects.values())by.set(r.id,r);return [...by.values()].sort((a,b)=>b.updated-a.updated)}
-function cleanStyleSet(s){
- const defaults=clone(baseStyles);for(const [type,props] of Object.entries(defaults))for(const [key,f] of Object.entries(props)){const v=s?.[type]?.[key];if(typeof v!==typeof f)continue;if(typeof f==='number'&&!Number.isFinite(v))continue;if(typeof f==='string'&&f.startsWith('#')&&!/^#[0-9a-f]{6}$/i.test(v))continue;props[key]=v}return defaults
+function normalizeStyle(obj,type){
+ if(type==='stamp'){
+  obj.stampId=stampInfo(obj).id;
+  if(!['plain','solid','white'].includes(obj.stampPlate))obj.stampPlate='plain';
+  obj.stampSize=clamp(obj.stampSize,8,1500);obj.stampAlpha=clamp(obj.stampAlpha,0,100)
+ }
+ if(effectTypes.includes(type)){
+  const a=strengthSpec[type];obj[a.key]=clamp(obj[a.key],a.min,a.max)
+ }
+ return obj
 }
-function changeStyleSet(s){for(const k of Object.keys(styles))Object.assign(styles[k],baseStyles[k],s?.[k]||{})}
+function cleanStyleSet(s){
+ const defaults=clone(baseStyles);for(const [type,props] of Object.entries(defaults))for(const [key,f] of Object.entries(props)){const v=s?.[type]?.[key];if(typeof v!==typeof f)continue;if(typeof f==='number'&&!Number.isFinite(v))continue;if(typeof f==='string'&&f.startsWith('#')&&!/^#[0-9a-f]{6}$/i.test(v))continue;props[key]=v}
+ // Change legacy defaults only for future drawings. Never rewrite placed objects.
+ if(s&&!s.stamp){
+  for(const k of [...shapeTypes,...lineTypes,'pen','loupe']){
+   const d=defaults[k];
+   if(d.strokeW===4||(['pen','arrow'].includes(k)&&d.strokeW===5))d.strokeW=10
+  }
+  if([21,23].includes(defaults.arrow.headSize))defaults.arrow.headSize=34
+ }
+ for(const k of Object.keys(defaults))normalizeStyle(defaults[k],k);
+ return defaults
+}
+function changeStyleSet(s){const next=cleanStyleSet(s);for(const k of Object.keys(styles))Object.assign(styles[k],next[k])}
 function byId(id){return state.items.find(p=>p.id===id)}
 async function restoreRecord(r,providedFiles=null){switching=true;try{
   const originals=providedFiles||await Promise.all(r.photos.map(p=>memoryFiles.has(p.id)?memoryFiles.get(p.id):db?requestIDB(db.transaction('files').objectStore('files').get(p.id)):null));
@@ -4461,7 +4819,7 @@ function refreshList(){const list=$('photoList');list.innerHTML=state.items.leng
 function updateRow(p){const row=[...$('photoList').children].find(el=>el.dataset.pid===p.id);if(!row)return;row.classList.toggle('current',state.id===p.id);const id=state.items.indexOf(p)+1;row.querySelector('.orig-name').textContent=id+'. '+p.original;row.querySelector('.orig-name').title=p.original;row.querySelector('.thumb').src=p.thumb;row.querySelector('.pick-photo').checked=p.checked;const ip=row.querySelector('.name-input');if(document.activeElement!==ip)ip.value=p.name;row.querySelector('.row-meta').innerHTML=p.w+'×'+p.h+' · '+bytes(p.file.size)+(p.edited||p.name!==stemOf(p.original)?' <span class="edit-dot">· 수정</span>':'')}
 function syncCounts(){const n=state.items.length,s=state.items.filter(p=>p.checked).length;$('count').textContent=n;$('selCount').textContent='선택 '+s+'/'+n;$('selCount').title='전체 '+n+'장 중 '+s+'장 선택';$('checkAll').checked=n>0&&s===n;$('checkAll').indeterminate=s>0&&s<n;$('checkAll').disabled=!n;$('renameBtn').disabled=$('deleteChecked').disabled=s===0}
 async function activate(id){const item=byId(id);if(!item)return;const token=++activation;state.id=id;state.activeSource=null;state.selected=null;state.draft=null;state.compare=false;state.loupeSource=null;state.cropDraft=state.tool==='crop'?{...item.edit.crop}:null;fitView();syncCurrent();try{const im=await sourceFor(item);if(token!==activation||state.id!==id)return;state.activeSource=im;requestPaint()}catch(e){if(token===activation)toast(item.original+' · '+e.message)}}
-function syncCurrent(){const p=current();$('emptyStage').hidden=!!p;$('docName').textContent=p?p.name:'편집 화면';$('photoStatus').innerHTML=p?'<span>'+p.w+' × '+p.h+' px · '+esc(p.format)+'</span>':icon('lock')+'기기 내 편집';$('exportBtn').disabled=!p;$('compare').disabled=!p;document.querySelectorAll('.photo-row').forEach(r=>r.classList.toggle('current',r.dataset.pid===state.id));document.querySelectorAll('[data-preset],[data-tool]').forEach(b=>b.disabled=!p);syncTool();refreshHistory();properties();syncCounts();requestPaint()}
+function syncCurrent(){const p=current();$('emptyStage').hidden=!!p;$('docName').textContent=p?p.name:'편집 화면';$('photoStatus').innerHTML=p?'<span>'+p.w+' × '+p.h+' px · '+esc(p.format)+'</span>':icon('lock')+'기기 내 편집';$('exportBtn').disabled=!p;$('compare').disabled=!p;document.querySelectorAll('.photo-row').forEach(r=>r.classList.toggle('current',r.dataset.pid===state.id));document.querySelectorAll('[data-preset],[data-tool],.zoom button').forEach(b=>b.disabled=!p);syncTool();refreshHistory();properties();syncCounts();requestPaint()}
 async function addFiles(files){if(!state.project||switching)return;const arr=Array.from(files);if(!arr.length)return;const job=startWork('사진 불러오는 중');if(!job)return;const failures=[];let first=state.items.length===0,added=0;try{
   for(let i=0;i<arr.length;i++){if(job.cancel)break;const file=arr[i],name=file.name||'붙여넣은 캡처.png';job.progress(i,arr.length,name);try{const decoded=(!first&&await quickThumbnail(file,name))||await decodeFile(file,name);if(job.cancel){decoded.im?.close?.();break}const {im,w,h,note,engine,format}=decoded;const p={id:uid(),file,original:name,name:stemOf(name)||'사진',w,h,note,engine,format,checked:true,edited:false,thumb:decoded.thumb||thumbFor(im),edit:defaultEdit(w,h),undo:[],redo:[]};state.items.push(p);if(im)cacheSource(p.id,im);added++;if(first){first=false;await activate(p.id)}markDirty();if(added===1||added%5===0)refreshList()}catch(e){failures.push(name+' · '+e.message)}await delay()}
   refreshList();syncCurrent();job.progress(added,arr.length,'불러오기');await flushSave().catch(()=>{});if(failures.length)showFailures('사진 불러오기 결과',added,failures);else toast((job.cancel?'중지됨 · ':'')+added+'장 추가했습니다.')
@@ -4566,34 +4924,110 @@ function selectField(key,label,s,entries){return labelField(label,'<select'+attr
 const btn=(act,label,c='')=>'<button data-action="'+act+'" class="'+c+'">'+label+'</button>';
 const group=(...buttons)=>'<div class="btn-grid">'+buttons.join('')+'</div>';
 const hint=t=>'<p class="hint">'+t+'</p>';
+// Device zoom is independent of the photo transform. Leave ordinary scroll and control taps alone.
+const cancelNativeZoom=e=>{if(e.cancelable)e.preventDefault()};
+for(const event of ['touchstart','touchmove']){
+ document.addEventListener(event,e=>{if(e.touches.length>1)cancelNativeZoom(e)},{capture:true,passive:false})
+}
+for(const event of ['gesturestart','gesturechange','gestureend']){
+ document.addEventListener(event,cancelNativeZoom,{capture:true,passive:false})
+}
+document.addEventListener('wheel',e=>{
+ if(e.ctrlKey&&navigator.maxTouchPoints>0&&(!state.frame||!stage.contains(e.target)))cancelNativeZoom(e)
+},{passive:false,capture:true});
+function zoomLimit(z){
+ const fit=state.fitScale||1;
+ return clamp(z,fit*.1,Math.min(24,fit*96))
+}
+function resetPhotoView(){
+ if(!current())return;
+ if(drag)cancelDrag();
+ gesture=null;skipPointers=false;
+ for(const id of pointers.keys())if(stage.hasPointerCapture(id))stage.releasePointerCapture(id);
+ pointers.clear();fitView()
+}
+function placePhoto(geo,width,height){
+ const fit=Math.min(Math.max(1,width-32)/geo.w,Math.max(1,height-32)/geo.h,1);
+ const old=state.fitScale;
+ if(old&&old!==fit&&state.zoom!==null){
+  state.panX*=fit/old;state.panY*=fit/old
+ }
+ state.fitScale=fit;
+ const z=state.zoom===null?fit:zoomLimit(state.zoom*fit);
+ if(state.zoom!==null)state.zoom=z/fit;
+ state.docScale=z;state.docX=(width-geo.w*z)/2+state.panX;state.docY=(height-geo.h*z)/2+state.panY;state.frame=geo;
+ $('zoomReading').textContent=Math.round(z/fit*100)+'%';
+ $('zoomReading').title='화면 맞춤 기준 · 원본 픽셀 대비 '+Math.round(z*1000)/10+'%';
+ return z
+}
+const strengthSpec={
+ mosaic:{key:'block',label:'블록 크기 (px)',min:2,max:300,steps:[8,24,64],detail:'값이 클수록 한 칸이 커집니다.'},
+ blur:{key:'sigma',label:'가우시안 반경 (px)',min:1,max:160,steps:[3,12,32],detail:'값이 클수록 더 흐려집니다.'}
+};
+function strengthFields(type,s,selected){
+ const spec=strengthSpec[type],key=spec.key;
+ const buttons=spec.steps.map((n,i)=>'<button type="button" data-strength="'+n+'" aria-pressed="'+(s[key]===n)+'" title="'+n+' px">'+['약하게','보통','강하게'][i]+'</button>').join('');
+ return '<section class="fxStrength"><h3>'+icon(type)+toolsList[type]+' 강도</h3>'+
+ rangeField(key,spec.label,s,spec.min,spec.max)+'<div class="fxSteps">'+buttons+'</div>'+
+ hint(s.locked?'잠금을 해제하면 조절할 수 있습니다.':(selected?'선택한 영역에 바로 반영됩니다. ':'사진 위에 영역을 그리세요. ')+spec.detail)+'</section>'
+}
+function stampFields(s,selected){
+ const info=stampInfo(s);
+ return section('기호','<button type="button" id="stampPick" data-action="pick-stamp"'+(s.locked?' disabled':'')+'>'+stampIcon(info)+(info.path?esc(info.label):'')+'<span>'+(selected?'변경':'선택')+' ›</span></button>'+
+  rangeField('stampSize','높이 (px)',s,8,1500)+colorField('stampColor','기호 색상',s)+
+  selectField('stampPlate','바탕',s,[['plain','기본'],['white','흰 바탕'],['solid','색 바탕']])+
+  rangeField('stampAlpha','불투명도 (%)',s,0,100))
+}
+function configurePanel(p,selected,type,box){
+ const fx=!!p&&effectTypes.includes(type)&&state.tab==='tool';
+ $('layout').classList.toggle('fxPanel',fx);
+ const key=[p?.id,state.tab,type,selected?.id].join('/');
+ if(box.dataset.view!==key){box.dataset.view=key;box.scrollTop=0}
+ $('openRight').title=fx?'속성에서 '+toolsList[type]+' 강도 조절':'속성';
+ $('stampQuick').classList.toggle('active',!!p&&state.tool==='stamp');
+ const active=stampInfo(styles.stamp),sample=$('stampQuick').querySelector('i');
+ $('stampQuick').title='기호 넣기 · '+active.label;
+ if(sample)sample.innerHTML=state.tool==='stamp'&&active.path?stampIcon(active):icon('stamp');
+}
+
 function propFields(type,s,selected){
+ if(type==='stamp')return stampFields(s,selected);
  const stroke=(toggle=false)=>section('선', (toggle?checkField('strokeOn','선 사용',s):'')+colorField('stroke','선 색상',s)+rangeField('strokeAlpha','선 불투명도 (%)',s,0,100)+rangeField('strokeW','선 두께 (px)',s,1,160));
  if(shapeTypes.includes(type))return stroke(true)+section('채우기',checkField('fillOn','채우기 사용',s)+colorField('fill','채우기 색상',s)+rangeField('fillAlpha','채우기 불투명도 (%)',s,0,100)+(type==='round'?numberField('radius','모서리 반경 (px)',s,0,1000):''));
  if(lineTypes.includes(type)||penTypes.includes(type))return stroke()+(type==='arrow'?section('화살촉',selectField('head','방향',s,[['end','끝점'],['start','시작점'],['both','양끝']])+numberField('headSize','크기 (px)',s,3,400)):'');
  if(type==='text')return section('텍스트','<label class="field full">내용<textarea data-prop="text" rows="3">'+esc(s.text)+'</textarea></label>'+selectField('font','글꼴',s,[['sans-serif','고딕'],['serif','명조'],['monospace','고정폭']])+numberField('size','크기 (px)',s,5,1200)+checkField('bold','굵게',s)+selectField('align','정렬',s,[['left','왼쪽'],['center','가운데'],['right','오른쪽']])+colorField('textColor','글자색',s)+rangeField('textAlpha','글자 불투명도 (%)',s,0,100))+section('글자 배경',checkField('bgOn','배경 사용',s)+colorField('bg','배경색',s)+rangeField('bgAlpha','배경 불투명도 (%)',s,0,100));
  if(type==='number')return section('번호표',numberField(selected?'num':'next',selected?'개별 번호':'시작 번호',selected?s:{next:current()?.edit.next||1},1,9999)+numberField('diam','지름 (px)',s,8,1500)+colorField('numberText','숫자 색상',s)+colorField('numberFill','원 채우기',s)+colorField('numberStroke','원 테두리',s));
  if(type==='loupe')return section('부분 확대',numberField('factor','확대 배율',s,1.1,12,.1)+checkField('connector','연결선 표시',s)+colorField('stroke','테두리·연결선',s)+numberField('strokeW','선 두께 (px)',s,1,64)+rangeField('strokeAlpha','선 불투명도 (%)',s,0,100));
- if([...effectTypes,'mask'].includes(type))return section('적용 영역',selectField('shape','모양',s,[['rect','사각형'],['ellipse','타원']])+(type==='mosaic'?numberField('block','블록 크기 (px)',s,2,300):type==='blur'?numberField('sigma','가우시안 반경 (px)',s,1,160):colorField('maskColor','가리개 색상',s))+group(btn('full-effect','사진 전체 적용')))+(type==='mask'?hint('가리개는 내보낼 때 모든 개체 위에 합성됩니다.'):'');
+ if([...effectTypes,'mask'].includes(type))return (type==='mask'?'':strengthFields(type,s,selected))+section('적용 영역',selectField('shape','모양',s,[['rect','사각형'],['ellipse','타원']])+(type==='mask'?colorField('maskColor','가리개 색상',s):'')+group(btn('full-effect','사진 전체 적용')))+(type==='mask'?hint('가리개는 내보낼 때 모든 개체 위에 합성됩니다.'):hint('민감한 정보는 불투명 가리개로 가리세요.'));
  if(type==='crop'){const c=state.cropDraft||current()?.edit.crop;if(!c)return '';return section('크롭 영역',selectField('ratio','비율',{ratio:state.ratio},[['free','자유 비율'],['original','원본 비율'],['1','1:1'],['1.3333333333','4:3'],['1.5','3:2'],['1.7777777778','16:9']])+numberField('cropX','왼쪽 X',{cropX:Math.round(c.x)},0,current().w-1)+numberField('cropY','위쪽 Y',{cropY:Math.round(c.y)},0,current().h-1)+numberField('cropW','가로 (px)',{cropW:Math.round(c.w)},1,current().w)+numberField('cropH','세로 (px)',{cropH:Math.round(c.h)},1,current().h)+group(btn('apply-crop','크롭 적용','primary'),btn('reset-crop','원본 전체로')))}
  return '';
 }
-function properties(){const p=current(),selected=obj(),type=selected?.type||state.tool;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));const box=$('properties');
- if(!p){box.innerHTML='<div class="tool-intro"><strong>'+icon('select')+'선택 도구</strong>'+hint('사진을 불러오면 도구와 편집 속성을 사용할 수 있습니다.')+'</div>'+section('사진 주석',hint('빨간 테두리로 버튼을 표시하고 원형 번호로 작업 순서를 붙일 수 있습니다.'));return}
+function properties(){const p=current(),selected=obj(),type=selected?.type||state.tool;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));const box=$('properties');configurePanel(p,selected,type,box);
+ if(!p){box.innerHTML='<div class="tool-intro"><strong>'+icon('select')+'선택 도구</strong>'+hint('사진을 불러오면 도구와 편집 속성을 사용할 수 있습니다.')+'</div>'+section('사진 주석',hint('빨간 테두리로 버튼을 표시하고 원형 번호나 기호를 붙일 수 있습니다.'));return}
  if(state.tab==='photo'){const e=p.edit,geo=geometry(p),out=e.outWidth||geo.w;box.innerHTML=section('사진 정보',hint(esc(p.original)+'<br>'+p.w+' × '+p.h+' px · '+bytes(p.file.size)+'<br>'+esc(p.format)+' · '+esc(p.engine)+(p.note?'<br>'+esc(p.note):'')))+section('방향과 크기',group(btn('left-turn','↶ 90°'),btn('right-turn','↷ 90°'),btn('flip-x','좌우 반전'),btn('flip-y','상하 반전'),btn('crop-tool','크롭'))+numberField('outWidth','출력 폭 (px)',{outWidth:out},1,65535)+hint('비율 유지 · '+out+' × '+Math.round(geo.h*out/geo.w)+' px')+numberField('printMM','인쇄 폭 (mm)',e,1,5000,.1)+hint('유효 해상도 '+Math.round(out*25.4/e.printMM)+' ppi'))+section('사진 보정',rangeField('brightness','밝기 (%)',e,0,200)+rangeField('contrast','대비 (%)',e,0,200)+rangeField('saturation','채도 (%)',e,0,200)+rangeField('sharp','선명도 (%)',e,0,100)+group(btn('reset-adjust','보정 초기화')))+section('바깥 여백과 테두리',numberField('margin','여백 (px)',e,0,3000)+colorField('marginColor','여백 색상',e)+numberField('border','테두리 (px)',e,0,300)+colorField('borderColor','테두리 색상',e))+section('사진 관리',group(btn('photo-up','목록 위로'),btn('photo-down','목록 아래로'),btn('remove-photo','사진 제외','danger')));return}
- if(state.tab==='layers'){box.innerHTML=section('개체 목록 · '+p.edit.objects.length,p.edit.objects.length?p.edit.objects.slice().reverse().map(o=>'<button class="layer-row '+(o.id===state.selected?'active':'')+'" data-layer="'+esc(o.id)+'">'+icon(o.type)+'<span>'+esc(o.type==='text'?o.text:(toolName(o)+(o.type==='number'?' '+o.num:'')))+'</span><em>'+(o.locked?'잠김':'')+'</em></button>').join(''):hint('사진에 추가한 주석과 효과가 여기에 표시됩니다.'));return}
- const s=selected||styles[type];let body='<div class="tool-intro"><strong>'+icon(type)+' '+toolName({type})+(selected&&selected.locked?' · 잠김':'')+'</strong>'+hint(selected?'선택한 개체의 속성':hints[type]||'사진 위를 드래그해 추가하세요.')+'</div>';if(selected)body+=section('선택한 개체',group(btn('copy','복사'),btn('duplicate','복제'),btn('lock',selected.locked?'잠금 해제':'잠금'),btn('delete','삭제','danger'))+group(btn('front','앞으로'),btn('back','뒤로')));body+=propFields(type,s,!!selected);if(type==='select'&&!selected)body+=section('편집',group(btn('paste','개체 붙여넣기'),btn('layers-tab','개체 목록')));box.innerHTML=body;
+ if(state.tab==='layers'){box.innerHTML=section('개체 목록 · '+p.edit.objects.length,p.edit.objects.length?p.edit.objects.slice().reverse().map(o=>'<button class="layer-row '+(o.id===state.selected?'active':'')+'" data-layer="'+esc(o.id)+'">'+icon(o.type)+'<span>'+esc(o.type==='text'?o.text:(toolName(o)+(o.type==='number'?' '+o.num:o.type==='stamp'?' · '+stampInfo(o).label:'')))+'</span><em>'+(o.locked?'잠김':'')+'</em></button>').join(''):hint('사진에 추가한 주석과 효과가 여기에 표시됩니다.'));return}
+ const s=selected||styles[type];let body='<div class="tool-intro"><strong>'+icon(type)+' '+toolName({type})+(selected&&selected.locked?' · 잠김':'')+'</strong>'+hint(selected?'선택한 개체의 속성':hints[type]||'사진 위를 드래그해 추가하세요.')+'</div>';const first=effectTypes.includes(type)||type==='stamp';
+ if(first)body=(type==='stamp'?body:'')+propFields(type,s,!!selected);
+ if(selected)body+=section('선택한 개체',group(btn('copy','복사'),btn('duplicate','복제'),btn('lock',selected.locked?'잠금 해제':'잠금'),btn('delete','삭제','danger'))+group(btn('front','앞으로'),btn('back','뒤로')));if(!first)body+=propFields(type,s,!!selected);if(type==='select'&&!selected)body+=section('편집',group(btn('paste','개체 붙여넣기'),btn('layers-tab','개체 목록')));box.innerHTML=body;
+ if(selected?.locked)box.querySelectorAll('[data-prop],[data-strength],[data-action="full-effect"]').forEach(el=>el.disabled=true);
 }
 function cropRatio(){return state.ratio==='free'?0:state.ratio==='original'?current().w/current().h:Number(state.ratio)}
 function normalizeCrop(c,p,axis='w'){let r=cropRatio(),w=Math.max(1,c.w),h=Math.max(1,c.h);if(r){if(axis==='h')w=h*r;else h=w/r;const f=Math.min(1,p.w/w,p.h/h);w*=f;h*=f}w=clamp(Math.round(w),1,p.w);h=clamp(Math.round(h),1,p.h);return {x:clamp(Math.round(c.x),0,p.w-w),y:clamp(Math.round(c.y),0,p.h-h),w,h}}
 function readProp(input){if(input.type==='checkbox')return input.checked;if(['number','range'].includes(input.type))return clamp(val(input.value,Number(input.min)),Number(input.min),Number(input.max));return input.value}
-function editProp(input,final){const p=current();if(!p)return;const key=input.dataset.prop;if(!key)return;const v=readProp(input);if(input.type==='number'&&input.value==='')return;
+function editProp(input,final){const p=current();if(!p)return;const key=input.dataset.prop;if(!key)return;const v=readProp(input);if(input.type==='number'&&input.value===''){
+  if(final){const old=input._snapshot;if(old!==undefined)remember(p,old);delete input._snapshot;properties()}return
+ }
+ if(final&&input.type==='number')input.value=String(v);
  if(key==='ratio'||key.startsWith('crop')){state.cropDraft=state.cropDraft||{...p.edit.crop};if(key==='ratio')state.ratio=v;else state.cropDraft[key.slice(-1).toLowerCase()]=v;state.cropDraft=normalizeCrop(state.cropDraft,p,key==='cropH'?'h':'w');if(final)properties();requestPaint();return}
  const o=obj(),photo=state.tab==='photo',before=input._snapshot??snap(p);input._snapshot=before;
  if(photo){p.edit[key]=v;if(['margin','border'].includes(key))p.edit.outWidth=0}
  else if(key==='next')p.edit.next=Math.round(v);
- else {if(o?.locked){if(final)properties();return}const target=o||styles[state.tool];target[key]=v;if(o){if(o.type==='text'&&['text','size','bold','font'].includes(key))fitText(o);if(key==='diam')o.w=o.h=v;if(key==='factor'&&o.type==='loupe'){o.w=o.source.w*v;o.h=o.source.h*v}}
+ else {if(o?.locked){if(final)properties();return}const target=o||styles[state.tool];target[key]=v;if(o){if(o.type==='text'&&['text','size','bold','font'].includes(key))fitText(o);if(key==='diam')o.w=o.h=v;if(key==='stampSize'&&o.type==='stamp')sizeStamp(o,v);if(key==='factor'&&o.type==='loupe'){o.w=o.source.w*v;o.h=o.source.h*v}}
   if(o&&key!=='text'&&key!=='num')styles[o.type][key]=v}
- if(input.type==='range'||input.type==='number')input.parentElement.querySelectorAll('[data-prop="'+key+'"]').forEach(t=>{if(t!==input)t.value=v});requestPaint();
+ if(input.type==='range'||input.type==='number')input.parentElement.querySelectorAll('[data-prop="'+key+'"]').forEach(t=>{if(t!==input)t.value=v});
+ if(key==='block'||key==='sigma')previewEffect(!!o&&!final&&input.type==='range');
+ if(key==='block'||key==='sigma')$('properties').querySelectorAll('[data-strength]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.strength===v)));
+ requestPaint();
  if(final){remember(p,before);delete input._snapshot;markDirty();if(photo||key==='diam'||key==='factor')properties()}
 }
 $('properties').addEventListener('input',e=>{if(e.target.dataset.prop)editProp(e.target,false)});$('properties').addEventListener('change',e=>{if(e.target.dataset.prop)editProp(e.target,true)});
@@ -4602,56 +5036,110 @@ function moveObj(o,dx,dy){if(lineTypes.includes(o.type)){o.x1+=dx;o.x2+=dx;o.y1+
 function copyObj(){const o=obj();if(o){state.clipboard=clone(o);toast('개체를 복사했습니다. 다른 사진에도 붙여넣을 수 있습니다.')}}
 function pasteObj(use=state.clipboard){if(!use||!current()){toast('먼저 개체를 복사하세요.');return}const o=clone(use),c=current().edit.crop;o.id=uid();o.locked=false;moveObj(o,Math.max(1,12/state.docScale),Math.max(1,12/state.docScale));const b=bounds(o);if(b.x>c.x+c.w||b.y>c.y+c.h||b.x+b.w<c.x||b.y+b.h<c.y)moveObj(o,c.x+c.w*.2-b.x,c.y+c.h*.2-b.y);change(e=>e.objects.push(o));setTool('select');selectObject(o.id)}
 function action(a){const p=current(),o=obj();if(!p)return;
+ if(a==='pick-stamp'){chooseStamp(o?.type==='stamp');return}
  if(a==='crop-tool'){setTool('crop');return}if(a==='layers-tab'){state.tab='layers';properties();return}if(a==='paste'){pasteObj();return}if(a==='copy'){copyObj();return}if(a==='duplicate'&&o){pasteObj(o);return}
  if(a==='apply-crop'){const c=normalizeCrop(state.cropDraft||p.edit.crop,p);change(e=>{e.crop=c;e.outWidth=0},{fit:true});setTool('select');return}if(a==='reset-crop'){change(e=>{e.crop={x:0,y:0,w:p.w,h:p.h};e.outWidth=0},{fit:true});state.cropDraft={...p.edit.crop};properties();return}
- if(a==='full-effect'){const t=o?.type||state.tool;if(![...effectTypes,'mask'].includes(t))return;const n=Object.assign({},styles[t],{id:uid(),type:t,...p.edit.crop,shape:'rect',locked:false});change(e=>e.objects.push(n));selectObject(n.id);return}
+ if(a==='full-effect'){const t=o?.type||state.tool;if(![...effectTypes,'mask'].includes(t))return;const n=Object.assign({},styles[t],o||{},{id:uid(),type:t,...p.edit.crop,shape:'rect',locked:false});change(e=>e.objects.push(n));selectObject(n.id);return}
  if(['right-turn','left-turn','flip-x','flip-y','reset-adjust'].includes(a)){change(e=>{if(a.endsWith('turn')){e.rotation=(e.rotation+(a==='right-turn'?1:3))%4;e.outWidth=0}else if(a.startsWith('flip')){const horizontal=a==='flip-x',k=(e.rotation%2?!horizontal:horizontal)?'flipX':'flipY';e[k]=!e[k]}else Object.assign(e,{brightness:100,contrast:100,saturation:100,sharp:0})},{fit:true});return}
  if(a==='photo-up'||a==='photo-down'){const i=state.items.indexOf(p),j=clamp(i+(a==='photo-up'?-1:1),0,state.items.length-1);state.items.splice(j,0,state.items.splice(i,1)[0]);refreshList();markDirty();return}
  if(a==='remove-photo'){openDialog('프로젝트에서 사진 제외','<p>“'+esc(p.name)+'” 사진과 주석을 이 프로젝트에서 제외할까요?</p><div class="modal-actions"><button id="keepPhoto">취소</button><button id="dropPhoto" class="danger">제외</button></div>');$('keepPhoto').onclick=closeDialog;$('dropPhoto').onclick=async()=>{const i=state.items.indexOf(p);state.items.splice(i,1);state.id=null;state.activeSource=null;state.selected=null;refreshList();if(state.items.length)await activate(state.items[Math.min(i,state.items.length-1)].id);else syncCurrent();markDirty();closeDialog()};return}
  if(!o)return;if(a==='lock'){change(()=>o.locked=!o.locked);return}if(o.locked){toast('잠금을 해제한 뒤 수정하세요.');return}
  change(e=>{const i=e.objects.indexOf(o);if(a==='delete'){e.objects.splice(i,1);state.selected=null}else if(a==='front'||a==='back'){const j=clamp(i+(a==='front'?1:-1),0,e.objects.length-1);e.objects.splice(j,0,e.objects.splice(i,1)[0])}})
 }
-$('properties').addEventListener('click',e=>{const layer=e.target.closest('[data-layer]'),b=e.target.closest('[data-action]');if(layer){state.tool='select';syncTool();selectObject(layer.dataset.layer)}else if(b)action(b.dataset.action)});
+$('properties').addEventListener('click',e=>{
+ const strength=e.target.closest('[data-strength]');
+ if(strength){
+  const slider=strength.closest('.fxStrength').querySelector('input[type=range]');
+  if(!slider.disabled){slider.value=strength.dataset.strength;editProp(slider,true)}
+  return
+ }
+ const layer=e.target.closest('[data-layer]'),b=e.target.closest('[data-action]');if(layer){state.tool='select';syncTool();selectObject(layer.dataset.layer)}else if(b)action(b.dataset.action)});
 
 const stage=$('stage'),pointers=new Map();let drag=null,gesture=null,skipPointers=false,spacePan=false;
 const localPoint=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function hitSegment(q,a,b){const dx=b.x-a.x,dy=b.y-a.y,z=dx*dx+dy*dy,t=z?clamp(((q.x-a.x)*dx+(q.y-a.y)*dy)/z,0,1):0;return Math.hypot(q.x-a.x-t*dx,q.y-a.y-t*dy)}
 function hitObject(q,p){const pad=6/state.docScale;return p.edit.objects.slice().reverse().find(o=>{if(lineTypes.includes(o.type))return hitSegment(q,{x:o.x1,y:o.y1},{x:o.x2,y:o.y2})<=pad+o.strokeW/2;if(penTypes.includes(o.type))return o.points.some((v,i)=>hitSegment(q,v,o.points[i+1]||v)<=pad+o.strokeW/2);const b=bounds(o);return q.x>=b.x-pad&&q.x<=b.x+b.w+pad&&q.y>=b.y-pad&&q.y<=b.y+b.h+pad})}
-function atHandle(o,sp,touch){if(!o||o.locked)return null;return handles(o).find(h=>dist(sp,toScreen(h))<=(touch?15:8))?.id}
+function atHandle(o,sp,touch){if(!o||o.locked)return null;
+ const radius=touch?15:8;
+ if(!lineTypes.includes(o.type)){
+  const r=bounds(o),center=toScreen({x:r.x+r.w/2,y:r.y+r.h/2});
+  if(dist(center,sp)<Math.min(radius*.62,Math.min(r.w,r.h)*state.docScale*.33))return null
+ }
+ return handles(o).map(h=>({id:h.id,d:dist(sp,toScreen(h))})).filter(h=>h.d<=radius).sort((a,b)=>a.d-b.d)[0]?.id
+}
 function inside(q,r){return q.x>=r.x&&q.y>=r.y&&q.x<=r.x+r.w&&q.y<=r.y+r.h}
 function bounded(q,r){return {x:clamp(q.x,r.x,r.x+r.w),y:clamp(q.y,r.y,r.y+r.h)}}
-function makeObj(type,sty=styles[type]){return {...clone(sty),id:uid(),type,locked:false}}
+function makeObj(type,sty=styles[type]){
+ const o={...clone(sty),id:uid(),type,locked:false};
+ if(type==='arrow')o.insetTip=true;
+ return o
+}
 function anchoredRect(start,q,ratio=0){let dx=q.x-start.x,dy=q.y-start.y;if(ratio){if(Math.abs(dx)>Math.abs(dy)*ratio)dy=(Math.sign(dy)||1)*Math.abs(dx)/ratio;else dx=(Math.sign(dx)||1)*Math.abs(dy)*ratio}return normalizeRect(start.x,start.y,start.x+dx,start.y+dy)}
 function resizeEdit(o,base,handle,q){if(lineTypes.includes(o.type)){const n=handle==='a'?1:2;o['x'+n]=q.x;o['y'+n]=q.y;return}
   const b=bounds(base),op={x:handle.includes('w')?b.x+b.w:b.x,y:handle.includes('n')?b.y+b.h:b.y};
-  const ratio=['circle','number','loupe'].includes(o.type)?(b.w/b.h||1):0,r=anchoredRect(op,q,ratio);r.w=Math.max(1,r.w);r.h=Math.max(1,r.h);
-  if(penTypes.includes(o.type))o.points=base.points.map(p=>({x:r.x+(p.x-b.x)/Math.max(1,b.w)*r.w,y:r.y+(p.y-b.y)/Math.max(1,b.h)*r.h}));if(o.type==='text')o.size=Math.max(5,base.size*r.h/Math.max(1,b.h));if(o.type==='number')o.diam=r.w;if(o.type==='loupe')o.factor=r.w/o.source.w;Object.assign(o,r)
+  const ratio=['circle','number','stamp','loupe'].includes(o.type)?(b.w/b.h||1):0,r=anchoredRect(op,q,ratio);r.w=Math.max(1,r.w);r.h=Math.max(1,r.h);
+  if(penTypes.includes(o.type))o.points=base.points.map(p=>({x:r.x+(p.x-b.x)/Math.max(1,b.w)*r.w,y:r.y+(p.y-b.y)/Math.max(1,b.h)*r.h}));if(o.type==='text')o.size=Math.max(5,base.size*r.h/Math.max(1,b.h));if(o.type==='number')o.diam=r.w;
+  if(o.type==='stamp'){
+   const ratio=stampInfo(o).ratio,h=clamp(r.h,8,1500);
+   o.stampSize=r.h=h;r.w=h*ratio;
+   r.x=q.x<op.x?op.x-r.w:op.x;r.y=q.y<op.y?op.y-r.h:op.y
+  }
+  if(o.type==='loupe')o.factor=r.w/o.source.w;Object.assign(o,r)
 }
 function cancelDrag(){if(drag?.original&&obj()&&['move','resize'].includes(drag.mode))Object.assign(obj(),drag.original);if(drag?.oldCrop)state.cropDraft={...drag.oldCrop};state.draft=null;drag=null;requestPaint()}
-function zoomAt(newScale,sp,oldScale=state.docScale){if(!state.frame)return;const z=clamp(newScale,.005,24),geo=state.frame,nx=(sp.x-state.docX)/oldScale,ny=(sp.y-state.docY)/oldScale;state.zoom=z;state.panX=sp.x-nx*z-(stage.clientWidth-geo.w*z)/2;state.panY=sp.y-ny*z-(stage.clientHeight-geo.h*z)/2;requestPaint()}
-function startPinch(touches){cancelDrag();const a=touches[0],b=touches[1],center={x:(a.x+b.x)/2,y:(a.y+b.y)/2};gesture={distance:Math.max(2,dist(a,b)),z:state.docScale,doc:{x:(center.x-state.docX)/state.docScale,y:(center.y-state.docY)/state.docScale}};skipPointers=true}
+function zoomAt(newScale,sp,oldScale=state.docScale){if(!state.frame)return;const z=zoomLimit(newScale),geo=state.frame,nx=(sp.x-state.docX)/oldScale,ny=(sp.y-state.docY)/oldScale;state.zoom=z/state.fitScale;state.panX=sp.x-nx*z-(stage.clientWidth-geo.w*z)/2;state.panY=sp.y-ny*z-(stage.clientHeight-geo.h*z)/2;requestPaint()}
+function startPinch(touches){
+ const prior=drag?.prior;
+ cancelDrag();
+ if(prior){state.selected=prior.id;state.tab=prior.tab;properties()}
+ const a=touches[0],b=touches[1],center={x:(a.x+b.x)/2,y:(a.y+b.y)/2};gesture={distance:Math.max(2,dist(a,b)),z:state.docScale,doc:{x:(center.x-state.docX)/state.docScale,y:(center.y-state.docY)/state.docScale}};skipPointers=true}
 stage.addEventListener('pointerdown',e=>{if(!current()||!state.frame||e.button>1||e.target.closest('#emptyStage'))return;e.preventDefault();stage.focus({preventScroll:true});stage.setPointerCapture(e.pointerId);const sp=localPoint(e);pointers.set(e.pointerId,{...sp,type:e.pointerType});const touches=[...pointers.values()].filter(v=>v.type==='touch');if(touches.length>=2){startPinch(touches);return}if(skipPointers||drag)return;
  const p=current(),q=worldAt(sp.x,sp.y),type=state.tool,before=snap(p),initial={id:e.pointerId,start:q,screen:sp,before,type};
  if(type==='pan'||spacePan||e.button===1||state.compare){drag={...initial,mode:'pan',x:state.panX,y:state.panY};return}
- if(type==='select'){const selected=obj(),h=atHandle(selected,sp,e.pointerType==='touch');if(h){drag={...initial,mode:'resize',handle:h,original:clone(selected)};return}const o=hitObject(q,p);selectObject(o?.id||null);if(o&&!o.locked)drag={...initial,mode:'move',original:clone(o)};return}
+ if(type==='select'){const selected=obj(),h=atHandle(selected,sp,e.pointerType==='touch');if(h){drag={...initial,mode:'resize',handle:h,original:clone(selected)};return}const o=hitObject(q,p);
+  // A first contact may turn into a pinch. Wait to change the selection until its intent is clear.
+  if(e.pointerType==='touch'){
+   drag={...initial,mode:'target',choice:o?.id||null,prior:{id:state.selected,tab:state.tab}};
+   return
+  }
+  selectObject(o?.id||null);if(o&&!o.locked)drag={...initial,mode:'move',original:clone(o)};return}
  if(!inside(q,p.edit.crop))return;
  if(type==='crop'){const c=state.cropDraft||p.edit.crop,h=atHandle(c,sp,e.pointerType==='touch'),isWhole=c.x===p.edit.crop.x&&c.y===p.edit.crop.y&&c.w===p.edit.crop.w&&c.h===p.edit.crop.h;drag={...initial,mode:h?'crop-resize':!isWhole&&inside(q,c)?'crop-move':'crop-draw',handle:h,oldCrop:{...c}};return}
+ if(type==='stamp'){
+  const o=makeObj(type);sizeStamp(o,o.stampSize,q.x,q.y);state.draft=o;
+  drag={...initial,mode:'stamp'};requestPaint();return
+ }
  if(type==='number'||type==='text'||(type==='loupe'&&state.loupeSource)){drag={...initial,mode:'place'};return}
  const o=type==='loupe'?{type:'loupe-region',shape:'rect'}:makeObj(type);if(lineTypes.includes(type))Object.assign(o,{x1:q.x,y1:q.y,x2:q.x,y2:q.y});else if(penTypes.includes(type))Object.assign(o,{x:q.x,y:q.y,w:1,h:1,points:[q]});else Object.assign(o,{x:q.x,y:q.y,w:.01,h:.01});state.draft=o;drag={...initial,mode:'draw'};requestPaint()
 });
-stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!state.frame)return;const sp=localPoint(e);pointers.set(e.pointerId,{...sp,type:e.pointerType});if(gesture){const t=[...pointers.values()].filter(v=>v.type==='touch');if(t.length>=2){const a=t[0],b=t[1],z=clamp(gesture.z*dist(a,b)/gesture.distance,.005,24),geo=state.frame;state.zoom=z;state.panX=(a.x+b.x)/2-gesture.doc.x*z-(stage.clientWidth-geo.w*z)/2;state.panY=(a.y+b.y)/2-gesture.doc.y*z-(stage.clientHeight-geo.h*z)/2;requestPaint()}return}
+stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!state.frame)return;const sp=localPoint(e);pointers.set(e.pointerId,{...sp,type:e.pointerType});if(gesture){const t=[...pointers.values()].filter(v=>v.type==='touch');if(t.length>=2){const a=t[0],b=t[1],z=zoomLimit(gesture.z*dist(a,b)/gesture.distance),geo=state.frame;state.zoom=z/state.fitScale;state.panX=(a.x+b.x)/2-gesture.doc.x*z-(stage.clientWidth-geo.w*z)/2;state.panY=(a.y+b.y)/2-gesture.doc.y*z-(stage.clientHeight-geo.h*z)/2;requestPaint()}return}
  if(!drag||drag.id!==e.pointerId||skipPointers)return;const p=current(),d=drag,q=worldAt(sp.x,sp.y),o=obj(),dx=q.x-d.start.x,dy=q.y-d.start.y;
- if(d.mode==='pan'){state.panX=d.x+sp.x-d.screen.x;state.panY=d.y+sp.y-d.screen.y}
+ if(d.mode==='target'){
+  if(dist(sp,d.screen)<5)return;
+  const chosen=byId(state.id)?.edit.objects.find(v=>v.id===d.choice);
+  if(!chosen||chosen.locked)return;
+  d.mode='move';d.original=clone(chosen);state.selected=chosen.id;state.tab='tool';
+  moveObj(chosen,dx,dy)
+ }
+ else if(d.mode==='stamp'){
+  const pos=bounded(q,p.edit.crop);sizeStamp(state.draft,state.draft.stampSize,pos.x,pos.y)
+ }
+ else if(d.mode==='pan'){state.panX=d.x+sp.x-d.screen.x;state.panY=d.y+sp.y-d.screen.y}
  else if(d.mode==='move'&&o){Object.assign(o,clone(d.original));moveObj(o,dx,dy)}
  else if(d.mode==='resize'&&o)resizeEdit(o,d.original,d.handle,q);
  else if(d.mode.startsWith('crop')){const c=d.oldCrop,b=bounded(q,p.edit.crop);if(d.mode==='crop-move')state.cropDraft=normalizeCrop({...c,x:c.x+dx,y:c.y+dy},p);else{const a=d.mode==='crop-draw'?d.start:{x:d.handle.includes('w')?c.x+c.w:c.x,y:d.handle.includes('n')?c.y+c.h:c.y};state.cropDraft=normalizeCrop(anchoredRect(a,b,cropRatio()),p)}}
  else if(d.mode==='draw'){const shape=state.draft,b=bounded(q,p.edit.crop);if(lineTypes.includes(d.type)){let z=b;if(e.shiftKey){const a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*Math.PI/4,l=Math.hypot(dx,dy);z={x:d.start.x+l*Math.cos(a),y:d.start.y+l*Math.sin(a)}}shape.x2=z.x;shape.y2=z.y}else if(penTypes.includes(d.type)){const last=shape.points.at(-1);if(dist(last,b)>.7/state.docScale){shape.points.push(b);const left=Math.min(shape.x,b.x),top=Math.min(shape.y,b.y);shape.w=Math.max(shape.x+shape.w,b.x)-left;shape.h=Math.max(shape.y+shape.h,b.y)-top;shape.x=left;shape.y=top}}else Object.assign(shape,anchoredRect(d.start,b,d.type==='circle'||(e.shiftKey&&shapeTypes.includes(d.type))?1:0))}
  requestPaint()
 });
-function finishPointer(e,cancelled=false){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(gesture){if([...pointers.values()].filter(v=>v.type==='touch').length<2)gesture=null;if(!pointers.size)skipPointers=false;return}if(skipPointers){if(!pointers.size)skipPointers=false;return}if(!drag||drag.id!==e.pointerId)return;if(cancelled){cancelDrag();return}
+function finishPointer(e,cancelled=false){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(gesture){if([...pointers.values()].filter(v=>v.type==='touch').length<2)gesture=null;if(!pointers.size)skipPointers=false;return}if(skipPointers){if(!pointers.size)skipPointers=false;return}if(!drag||drag.id!==e.pointerId)return;if(cancelled){const prior=drag?.prior;cancelDrag();if(prior){state.selected=prior.id;state.tab=prior.tab;properties()}return}
  const d=drag,p=current(),sp=localPoint(e),q=bounded(worldAt(sp.x,sp.y),p.edit.crop);drag=null;
- if(d.mode==='place'&&dist(sp,d.screen)<12){const o=makeObj(d.type);if(d.type==='number'){const r=o.diam/2;Object.assign(o,{x:q.x-r,y:q.y-r,w:2*r,h:2*r,num:p.edit.next++})}else if(d.type==='text'){Object.assign(o,{x:q.x,y:q.y});fitText(o)}else if(d.type==='loupe'){const a=state.loupeSource;Object.assign(o,{source:{...a},w:a.w*o.factor,h:a.h*o.factor});o.x=q.x-o.w/2;o.y=q.y-o.h/2;state.loupeSource=null;syncTool()}p.edit.objects.push(o);state.selected=o.id;remember(p,d.before);properties();if(d.type==='text'){if(smallLayout())showPanel('right');const t=$('properties').querySelector('textarea');t?.focus();t?.select()}}
+ if(d.mode==='target'){selectObject(d.choice)}
+ else if(d.mode==='stamp'&&state.draft){
+  const o=state.draft;state.draft=null;sizeStamp(o,o.stampSize,q.x,q.y);
+  p.edit.objects.push(o);state.selected=o.id;remember(p,d.before);properties()
+ }
+ else if(d.mode==='place'&&dist(sp,d.screen)<12){const o=makeObj(d.type);if(d.type==='number'){const r=o.diam/2;Object.assign(o,{x:q.x-r,y:q.y-r,w:2*r,h:2*r,num:p.edit.next++})}else if(d.type==='text'){Object.assign(o,{x:q.x,y:q.y});fitText(o)}else if(d.type==='loupe'){const a=state.loupeSource;Object.assign(o,{source:{...a},w:a.w*o.factor,h:a.h*o.factor});o.x=q.x-o.w/2;o.y=q.y-o.h/2;state.loupeSource=null;syncTool()}p.edit.objects.push(o);state.selected=o.id;remember(p,d.before);properties();if(d.type==='text'){if(smallLayout())showPanel('right');const t=$('properties').querySelector('textarea');t?.focus();t?.select()}}
  else if(d.mode==='draw'){const o=state.draft;state.draft=null;if(o&&(penTypes.includes(d.type)||dist(sp,d.screen)>=2)){if(d.type==='loupe'){state.loupeSource=bounds(o);syncTool()}else if(lineTypes.includes(d.type)||penTypes.includes(d.type)||(o.w>=.5&&o.h>=.5)){p.edit.objects.push(o);state.selected=o.id;remember(p,d.before);properties()}}}
  else if(d.mode==='move'||d.mode==='resize'){remember(p,d.before);properties()}else if(d.mode.startsWith('crop'))properties();requestPaint()
 }
@@ -4690,11 +5178,93 @@ function photoPrefixEnabled(){
  try{return localStorage.getItem('bps.export.prefix.v1')==='1'}catch{return false}
 }
 function photoPrefix(original,enabled){
- return enabled?(original?'(원본)':'(편집)'):''
+ return enabled?(original?'[원본]':'[편집]'):''
 }
+// Resolve each name once, before preparing either ZIP. Collisions are independent of the output format.
+function pairedNames(rows,mode,ext,prefix=true){
+ const used=new Set();
+ return rows.map(p=>{
+  const raw=safeName(p.original),dot=raw.lastIndexOf('.'),suffix=dot>0?raw.slice(dot):'';
+  const originalStem=dot>0?raw.slice(0,dot):raw;
+  const base=mode==='original'||p.name===stemOf(p.original)?originalStem:outputStem(p.name);
+  let name=base;
+  for(let n=2;used.has(name.normalize('NFC').toLowerCase());n++)name=base+' ('+n+')';
+  used.add(name.normalize('NFC').toLowerCase());
+  return {original:photoPrefix(true,prefix)+name+suffix,edited:photoPrefix(false,prefix)+name+'.'+ext}
+ })
+}
+function pairOptions(){
+ return '<section class="pairExport">'+
+ '<div class="pairCaption"><strong>원본과 편집본 함께 내보내기</strong><span id="pairCount"></span></div>'+
+ '<label class="pairNames">두 ZIP의 파일명<select id="pairMode"><option value="original">가져온 이름 유지</option><option value="edited">편집기에서 지정한 이름</option></select></label>'+
+ '<div id="pairExample" aria-live="polite"><div id="pairRaw"></div><div id="pairEdit"></div></div>'+
+ '<div class="pairAction"><div>원본에는 가리기 전 내용과 촬영 위치가 포함될 수 있습니다.</div><button type="button" class="primary" id="pairBuild">'+icon('download')+'ZIP 2개 만들기</button></div></section>'
+}
+function refreshPairNames(rows){
+ const names=pairedNames(rows,$('pairMode').value,$('outFormat').value),pair=names[previewIndex];
+ $('pairBuild').disabled=!pair||!$('outFormat').value;
+ $('pairCount').textContent='각 '+rows.length+'장';
+ $('pairRaw').textContent=pair?.original||'내보낼 사진을 선택하세요.';
+ $('pairEdit').textContent=pair?.edited||''
+}
+function readyPair(details,n){
+ const links=details.map(({name,blob})=>({name,href:URL.createObjectURL(blob),size:bytes(blob.size)}));
+ const content='<p class="hint">같은 사진 '+n+'장씩 담았습니다. 두 파일을 각각 눌러 저장하세요.</p><div class="pairDownloads">'+links.map(({name,href,size},i)=>
+  '<a class="pairFile" href="'+href+'" download="'+esc(name)+'"><span>'+icon('download')+'<strong>'+(i?'편집본':'원본')+' ZIP 저장</strong><em>'+size+'</em></span><small>'+esc(name)+'</small></a>').join('')+
+  '</div><p class="notice">원본 ZIP에는 가리기 전 사진이 들어 있습니다. 공유할 때 파일을 확인하세요.</p><div class="modal-actions"><button id="donePair" class="primary">닫기</button></div>';
+ openDialog('ZIP 2개가 준비되었습니다',content);
+ $('modal').scrollTop=0;
+ for(const a of document.querySelectorAll('.pairFile'))a.onclick=()=>{a.classList.add('requested');a.querySelector('em').textContent='저장 요청됨'};
+ $('donePair').onclick=closeDialog;
+ $('modal').addEventListener('close',()=>{for(const x of links)setTimeout(()=>URL.revokeObjectURL(x.href),30000)},{once:true})
+}
+async function exportPair(){
+ if(state.op||switching)return;
+ const rows=targetItems($('scope').value).map(p=>({...p,edit:clone(p.edit)}));
+ if(!rows.length)return;
+ const opt=getExportOpts(),cached=exportCache,projectName=safeName(state.project.name);
+ const names=pairedNames(rows,$('pairMode').value,opt.ext),key=JSON.stringify(opt);
+ clearPreview();closeDialog();
+ const job=startWork('원본과 편집본 준비 중');if(!job)return;
+ let currentName='';
+ try{
+  // Build the two archives sequentially and keep raw originals byte-for-byte.
+  const result=[];
+  for(const original of [false,true]){
+   let zip=new JSZip();
+   const tag=photoPrefix(original,true);
+   for(const [i,p] of rows.entries()){
+    if(job.cancel)return;
+    const entry=names[i][original?'original':'edited'];
+    currentName=entry;job.progress(i,rows.length,entry);
+    let blob=p.file;
+    if(!original){
+     const out=cached&&cached.id===p.id&&cached.key===key?cached.out:await encodePhoto(p,await sourceFor(p),opt,()=>job.cancel);
+     blob=out.blob
+    }
+    if(job.cancel)return;
+    zip.file(entry,await blob.arrayBuffer());
+    job.progress(i+1,rows.length,entry);await delay()
+   }
+   if(job.cancel)return;
+   currentName=tag+projectName+'.zip';
+   const blob=await makeZip(zip,job);zip=null;
+   if(job.cancel)return;
+   result.unshift({name:currentName,blob});
+   await delay()
+  }
+  if(!job.cancel)readyPair(result,rows.length)
+ }catch(e){
+  if(!job.cancel)openDialog('ZIP 만들기 중단','<p class="notice">'+esc(currentName)+' · '+esc(e.message||e)+'</p><p class="hint">두 묶음의 사진 수가 달라지지 않도록 내보내기를 중단했습니다. 설정을 확인하고 다시 시도하세요.</p>')
+ }finally{endWork(job);if(job.cancel)toast('ZIP 만들기를 취소했습니다.')}
+}
+
 function exportDialog(){if(!current()||state.op)return;clearPreview();previewIndex=0;
  const checked=targetItems('selected').length;
- openDialog('사진 내보내기','<label class="photoPrefixToggle"><input id="filePrefix" type="checkbox"'+(photoPrefixEnabled()?' checked':'')+'><span>사진 파일명 앞에 <b>(원본)</b> 또는 <b>(편집)</b> 붙이기</span></label><section class="originalPack"><div><strong>원본 사진 <span class="pickedTotal">선택 '+checked+'/'+state.items.length+'</span></strong><small>'+(checked?'사진 목록에서 체크한 원본만 ZIP에 담습니다.':'내보내기 창을 닫고 사진 목록에서 원본을 체크하세요.')+'</small><label class="zipNames">파일명<select id="zipNames"><option value="edited">편집기에서 지정한 이름</option><option value="original">가져올 때의 이름</option></select></label></div><button type="button" id="selectedOriginalZip">'+icon('download')+'원본 사진 ZIP 저장</button></section><h3 class="exportGroup">편집본 내보내기</h3><div class="form-grid">'+labelField('적용 대상',optsScope(checked?'selected':'current'))+labelField('출력 형식','<select id="outFormat">'+availableOut.map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('')+'</select>')+labelField('품질 (%)','<input id="outQuality" type="number" min="5" max="100" value="90">')+labelField('JPEG 배경색','<input id="jpgMatte" type="color" value="#ffffff">')+'</div><details id="shrinkDetails" class="modal-section"><summary>용량 줄이기 · 크기 조절</summary><div class="form-grid">'+labelField('긴 변 최대 (px)','<input id="maxSide" type="number" min="1" placeholder="원래 크기">')+labelField('목표 용량 (KB)','<input id="targetKB" type="number" min="1" placeholder="제한 없음">')+'</div><label class="checkline"><input type="checkbox" id="allowShrink">목표 용량에 필요하면 해상도도 줄이기</label></details><div class="divider-line"></div><div class="preview-head"><strong>내보내기 미리보기</strong><label class="checkline"><input type="checkbox" id="actualSize">100% 배율</label></div><div class="previewNav"><span id="previewFile"></span><div class="previewControl" role="group" aria-label="사진 넘기기"><button type="button" id="previewPrev" aria-label="이전 사진" title="이전 사진 (←)">‹ 이전</button><strong id="previewNumber" role="status" aria-live="polite"></strong><button type="button" id="previewNext" aria-label="다음 사진" title="다음 사진 (→)">다음 ›</button></div></div><div class="preview-pair" id="comparePair"><div class="preview-card"><header>원본 · 같은 영역</header><div class="preview-img fit" id="preOrig"></div></div><div class="preview-card"><header>편집 결과</header><div class="preview-img fit" id="preResult"></div></div></div><p id="preInfo" class="note" aria-live="polite">인코딩하는 중…</p><div class="btn-grid"><button id="copyImage">'+icon('copy')+'편집본 복사</button><button id="saveOriginal">미리본 원본 1장 저장</button></div><div class="modal-actions"><button id="cancelExport">닫기</button><button id="exportNow" class="primary">'+icon('download')+'편집본 저장</button></div>',true);
+ openDialog('사진 내보내기','<h3 class="exportGroup">내보내기 설정</h3><div class="form-grid">'+labelField('적용 대상',optsScope(checked?'selected':'current'))+labelField('출력 형식','<select id="outFormat">'+availableOut.map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('')+'</select>')+labelField('품질 (%)','<input id="outQuality" type="number" min="5" max="100" value="90">')+labelField('JPEG 배경색','<input id="jpgMatte" type="color" value="#ffffff">')+'</div><details id="shrinkDetails" class="modal-section"><summary>용량 줄이기 · 크기 조절</summary><div class="form-grid">'+labelField('긴 변 최대 (px)','<input id="maxSide" type="number" min="1" placeholder="원래 크기">')+labelField('목표 용량 (KB)','<input id="targetKB" type="number" min="1" placeholder="제한 없음">')+'</div><label class="checkline"><input type="checkbox" id="allowShrink">목표 용량에 필요하면 해상도도 줄이기</label></details>'+pairOptions()+'<div class="preview-head"><strong>내보내기 미리보기</strong><label class="checkline"><input type="checkbox" id="actualSize">원본 픽셀 1:1</label></div><div class="previewNav"><span id="previewFile"></span><div class="previewControl" role="group" aria-label="사진 넘기기"><button type="button" id="previewPrev" aria-label="이전 사진" title="이전 사진 (←)">‹ 이전</button><strong id="previewNumber" role="status" aria-live="polite"></strong><button type="button" id="previewNext" aria-label="다음 사진" title="다음 사진 (→)">다음 ›</button></div></div><div class="preview-pair" id="comparePair"><div class="preview-card"><header>원본 · 같은 영역</header><div class="preview-img fit" id="preOrig"></div></div><div class="preview-card"><header>편집 결과</header><div class="preview-img fit" id="preResult"></div></div></div><p id="preInfo" class="note" aria-live="polite">인코딩하는 중…</p><section class="individualExport"><h3 class="exportGroup">따로 저장하기</h3><label class="photoPrefixToggle"><input id="filePrefix" type="checkbox"'+(photoPrefixEnabled()?' checked':'')+'><span>따로 저장할 때도 <b>[원본]</b> 또는 <b>[편집]</b> 붙이기</span></label><section class="originalPack"><div><strong>원본 사진 <span class="pickedTotal">선택 '+checked+'/'+state.items.length+'</span></strong><small>'+(checked?'사진 목록에서 체크한 원본만 담습니다.':'사진 목록에서 원본을 체크하세요.')+'</small><label class="zipNames">파일명<select id="zipNames"><option value="edited">편집기에서 지정한 이름</option><option value="original">가져올 때의 이름</option></select></label></div><button type="button" id="selectedOriginalZip">'+icon('download')+'원본 사진 ZIP 저장</button></section><div class="btn-grid"><button id="copyImage">'+icon('copy')+'편집본 복사</button><button id="saveOriginal">미리본 원본 1장 저장</button></div></section><div class="modal-actions"><button id="cancelExport">닫기</button><button id="exportNow" class="primary">'+icon('download')+'편집본 저장</button></div>',true);
+ $('modal').scrollTop=0;
+ $('pairMode').onchange=()=>refreshPairNames(targetItems($('scope').value));
+ $('pairBuild').onclick=()=>exportPair().catch(report);
  bindPreviewNav();
  $('filePrefix').onchange=()=>{
   try{localStorage.setItem('bps.export.prefix.v1',$('filePrefix').checked?'1':'0')}catch{}
@@ -4742,7 +5312,7 @@ function bindPreviewNav(){
 }
 function updatePreviewFile(p){
  const file=$('previewFile');
- file.textContent=p?photoPrefix(false,$('filePrefix').checked)+outputStem(p.name)+'.'+$('outFormat').value:'선택한 사진 없음';
+ file.textContent=p?'사진 목록 · '+p.name:'선택한 사진 없음';
  file.title=p?file.textContent+' · 원본 '+p.original:'';
 }
 function queuePreview(){
@@ -4753,7 +5323,7 @@ function queuePreview(){
  $('previewPrev').disabled=previewIndex===0;
  $('previewNext').disabled=previewIndex>=n-1;
  $('previewNumber').textContent=(p?previewIndex+1:0)+'/'+n;
- updatePreviewFile(p);
+ updatePreviewFile(p);refreshPairNames(rows);
  $('outQuality').disabled=opt.ext==='png';$('jpgMatte').disabled=opt.ext!=='jpg';
  $('exportNow').textContent=n>1?'편집본 '+n+'장 ZIP 저장':'편집본 저장';
  $('exportNow').disabled=!n;
@@ -5076,6 +5646,12 @@ $('cloudShelf').onclick=()=>cloud?.live()?projectHub().catch(report):driveMenu()
 $('allSave').onclick=()=>saveAll();
 async function beginCloud(){
  cloudStatus();
+ if(!cloud){
+  notice='Drive 연결 확인';showSync();
+  $('cloudText').textContent='연결 안내';
+  const explain=()=>openDialog('Google Drive 연결 안내','<p class="note">기존 사이트의 photo-studio 폴더에 이 파일을 index.html로 올리세요. Google Drive를 사용하려면 기존 google-config.js, google-drive.js, photo-studio/session.js와 로그인 설정이 필요합니다.</p><p class="hint">사진 편집과 내보내기는 이 화면에서도 사용할 수 있습니다.</p>');
+  $('cloudShelf').onclick=$('allSave').onclick=$('syncNow').onclick=explain;return
+ }
  const result=new URLSearchParams(location.search).get('drive');
  if(result)history.replaceState(null,'',location.pathname);
  let last;
@@ -5146,14 +5722,17 @@ function archiveEditor(p){
   e.crop=bounds;e.rotation=((Math.round(number(v.rotation,-10000,10000))%4)+4)%4;e.flipX=v.flipX===true;e.flipY=v.flipY===true;
   for(const [key,range] of Object.entries({brightness:[0,200],contrast:[0,200],saturation:[0,200],sharp:[0,100],margin:[0,3000],border:[0,300],outWidth:[0,65535],printMM:[1,5000],next:[1,1000000]}))if(key in v)e[key]=number(v[key],...range);
   for(const k of ['marginColor','borderColor'])if(/^#[0-9a-f]{6}$/i.test(v[k]))e[k]=v[k];
-  const known=new Set([...shapeTypes,...lineTypes,...penTypes,...effectTypes,'text','number','mask','loupe']);
+  const known=new Set([...shapeTypes,...lineTypes,...penTypes,...effectTypes,'text','number','stamp','mask','loupe']);
   const safeStyle=(src,type)=>{const obj={};for(const [k,f] of Object.entries(baseStyles[type])){const value=src[k];if(typeof f==='number')obj[k]=Number.isFinite(value)?value:f;else if(typeof f==='boolean')obj[k]=typeof value==='boolean'?value:f;else if(f.startsWith('#'))obj[k]=/^#[0-9a-f]{6}$/i.test(value)?value:f;else obj[k]=typeof value==='string'?value:f}return obj};
   const seen=new Set();
-  e.objects=v.objects.map(src=>{if(!src||!known.has(src.type))throw Error('지원하지 않는 주석이 들어 있습니다.');const o=safeStyle(src,src.type);o.type=src.type;o.id=typeof src.id==='string'&&!seen.has(src.id)?src.id:uid();seen.add(o.id);o.locked=src.locked===true;
+  e.objects=v.objects.map(src=>{if(!src||!known.has(src.type))throw Error('지원하지 않는 주석이 들어 있습니다.');const o=normalizeStyle(safeStyle(src,src.type),src.type);o.type=src.type;o.id=typeof src.id==='string'&&!seen.has(src.id)?src.id:uid();seen.add(o.id);o.locked=src.locked===true;
     if(lineTypes.includes(o.type)){for(const k of ['x1','y1','x2','y2']){if(!Number.isFinite(src[k]))throw Error('잘못된 선 좌표입니다.');o[k]=src[k]}}
     else Object.assign(o,rect(src));
     if(penTypes.includes(o.type)){if(!Array.isArray(src.points)||!src.points.length||!src.points.every(pt=>Number.isFinite(pt.x)&&Number.isFinite(pt.y)))throw Error('잘못된 펜 좌표입니다.');o.points=src.points.map(({x,y})=>({x,y}))}
-    if(o.type==='loupe')o.source=rect(src.source);return o
+    if(o.type==='loupe')o.source=rect(src.source);
+    if(o.type==='arrow'&&src.insetTip===true)o.insetTip=true;
+    if(o.type==='stamp')sizeStamp(o,o.h);
+    return o
   });return e
 }
 async function openArchive(file,remote=null,automatic=false){if(!file||state.op||switching)return;if(!remote&&!allowReplace())return;const before=dirtySeq,owner=cloud?.account;const name=state.project?.name;closeDialog();const job=startWork('프로젝트 파일 열기');if(!job)return;try{await flushSave().catch(()=>{});const z=await JSZip.loadAsync(await file.arrayBuffer()),part=z.file('project.json');if(!part)throw Error('포토 스튜디오 프로젝트 파일을 선택하세요.');const manifest=JSON.parse(await part.async('string')),r=manifest.project;if(manifest.app!=='BookPhotoStudio'||manifest.version!==1||!r||!Array.isArray(r.photos))throw Error('지원하지 않는 프로젝트 파일입니다.');const blobs=[],idMap=new Map();r.styles=cleanStyleSet(r.styles);for(const [i,p] of r.photos.entries()){if(job.cancel)return;job.progress(i,r.photos.length,p.original);saneSize(p.w,p.h);if(!p.edit||!Array.isArray(p.edit.objects)||!p.edit.crop||typeof p.original!=='string')throw Error('사진 편집 정보가 손상되었습니다.');p.edit=archiveEditor(p);const f=z.file('originals/'+p.id);if(!f)throw Error(p.original+' 원본이 누락되었습니다.');blobs.push(new Blob([await f.async('arraybuffer')],{type:p.type||''}));const old=p.id;p.id=uid();idMap.set(old,p.id);if(!p.thumb?.startsWith('data:image/png;base64,'))p.thumb='';p.name=safeName(p.name);await delay()}if(job.cancel)return;r.active=idMap.get(r.active);r.id=uid();r.name=String(r.name||'가져온 프로젝트').slice(0,100);r.updated=Date.now();
@@ -5166,12 +5745,12 @@ function smallLayout(){return matchMedia('(max-width:1000px)').matches}
 function showPanel(side){const l=$('layout');if(smallLayout()){l.classList.remove('mobile-left','mobile-right');l.classList.add('mobile-'+side)}else l.classList.remove('hide-'+side);requestPaint()}
 function hidePanels(){const l=$('layout');l.classList.remove('mobile-left','mobile-right');requestPaint()}
 function fold(side){if(smallLayout())hidePanels();else $('layout').classList.add('hide-'+side);requestPaint()}
-function applyPreset(name){const type=name==='arrow'?'arrow':name==='number'?'number':'rect';if(name==='outline')Object.assign(styles.rect,{stroke:'#e23830',strokeOn:true,strokeAlpha:100,strokeW:4,fillOn:false});if(name==='highlight')Object.assign(styles.rect,{strokeOn:false,fill:'#ffdf26',fillOn:true,fillAlpha:32});if(name==='arrow')Object.assign(styles.arrow,{stroke:'#df382f',strokeAlpha:100,strokeW:5,head:'end',headSize:23});if(name==='number')Object.assign(styles.number,{numberFill:'#ce3d33',numberText:'#ffffff',numberStroke:'#b53028'});setTool(type);markDirty()}
-function help(){const exp=availableOut.map(k=>k==='jpg'?'JPEG':k.toUpperCase()).join(' · ');openDialog('사용 안내와 지원 형식','<h3 class="subhead">사진 편집하기</h3><ol class="help-list"><li>상단 폴더 버튼에서 여러 프로젝트를 만들고 각 프로젝트의 저장 기록을 확인할 수 있습니다. 다른 프로젝트와 같은 이름은 사용할 수 없습니다. 로그인하면 Google Drive의 최신 저장본을 자동으로 엽니다. 브라우저의 백업은 복구용입니다. 기기를 바꾸기 전에 전체 저장 완료를 확인하세요. 상단 전체 저장은 체크 여부와 관계없이 현재 프로젝트의 원본과 편집 정보를 Google Drive에 새 사본으로 저장합니다. 사진이 없으면 프로젝트 이름과 편집 스타일 설정을 저장합니다. 다른 기기에서는 같은 계정으로 로그인한 후 불러오기를 누르세요. 사진 목록에서 체크한 항목만 이름 일괄 변경과 선택 사진 삭제에 포함됩니다. 사진 오른쪽 ⋯에서는 한 장씩 이름을 바꾸거나 이동, 복제, 삭제할 수 있습니다.</li><li>사진 추가 또는 붙여넣기로 캡처를 모읍니다. 목록 왼쪽 손잡이를 끌어 순서를 바꾸고, 이름 칸에서 Enter로 다음 사진을 편집합니다.</li><li>아래 빠른 스타일을 선택해 사진에 표시합니다. 선택 도구로 개체를 눌러 위치와 모양을 다시 조절합니다.</li><li>내보내기에서 편집본 적용 대상과 출력 형식을 선택합니다. 이전·다음 버튼이나 좌우 방향키로 미리보기를 넘깁니다. 휴대폰에서는 100% 배율을 끄고 사진을 좌우로 미세요. 편집본 두 장 이상은 ZIP으로 저장됩니다.</li></ol><h3 class="subhead">이미지 형식</h3><div class="table-wrap"><table><thead><tr><th>형식</th><th>열기</th><th>편집본 출력</th><th>범위</th></tr></thead><tbody>'+[
+function applyPreset(name){if(name==='stamp'){chooseStamp();return}const type=name==='arrow'?'arrow':name==='number'?'number':'rect';if(name==='outline')Object.assign(styles.rect,{stroke:'#e23830',strokeOn:true,strokeAlpha:100,strokeW:10,fillOn:false});if(name==='highlight')Object.assign(styles.rect,{strokeOn:false,fill:'#ffdf26',fillOn:true,fillAlpha:32});if(name==='arrow')Object.assign(styles.arrow,{stroke:'#df382f',strokeAlpha:100,strokeW:10,head:'end',headSize:34});if(name==='number')Object.assign(styles.number,{numberFill:'#ce3d33',numberText:'#ffffff',numberStroke:'#b53028'});setTool(type);markDirty()}
+function help(){const exp=availableOut.map(k=>k==='jpg'?'JPEG':k.toUpperCase()).join(' · ');openDialog('사용 안내와 지원 형식','<h3 class="subhead">사진 편집하기</h3><ol class="help-list"><li>상단 폴더 버튼에서 여러 프로젝트를 만들고 각 프로젝트의 저장 기록을 확인할 수 있습니다. 다른 프로젝트와 같은 이름은 사용할 수 없습니다. 로그인하면 Google Drive의 최신 저장본을 자동으로 엽니다. 브라우저의 백업은 복구용입니다. 기기를 바꾸기 전에 전체 저장 완료를 확인하세요. 상단 전체 저장은 체크 여부와 관계없이 현재 프로젝트의 원본과 편집 정보를 Google Drive에 새 사본으로 저장합니다. 사진이 없으면 프로젝트 이름과 편집 스타일 설정을 저장합니다. 다른 기기에서는 같은 계정으로 로그인한 후 불러오기를 누르세요. 사진 목록에서 체크한 항목만 이름 일괄 변경과 선택 사진 삭제에 포함됩니다. 사진 오른쪽 ⋯에서는 한 장씩 이름을 바꾸거나 이동, 복제, 삭제할 수 있습니다.</li><li>두 손가락으로 사진을 확대·축소하고 움직일 수 있습니다. 아래 100% 맞춤을 누르면 사진 전체가 처음처럼 화면 중앙에 들어옵니다. 이때의 배율을 100%로 표시하며 저장할 사진의 해상도는 바뀌지 않습니다.</li><li>기호를 고른 뒤 원하는 곳을 누르거나 끌어서 놓으세요. 여러 번 찍을 수 있습니다. 선택 도구로 기호를 선택하면 속성에서 종류, 크기, 색과 바탕을 바꿀 수 있습니다.</li><li>모자이크와 가우시안 흐림은 속성 → 도구에서 강도를 지정합니다. 적용한 영역은 선택 도구로 다시 눌러 조절하세요. 개인정보는 불투명 가리개로 가리세요.</li><li>사진 추가 또는 붙여넣기로 캡처를 모읍니다. 목록 왼쪽 손잡이를 끌어 순서를 바꾸고, 이름 칸에서 Enter로 다음 사진을 편집합니다.</li><li>아래 빠른 스타일을 선택해 사진에 표시합니다. 선택 도구로 개체를 눌러 위치와 모양을 다시 조절합니다.</li><li>내보내기에서 편집본 적용 대상과 출력 형식을 선택합니다. 이전·다음 버튼이나 좌우 방향키로 미리보기를 넘깁니다. 휴대폰에서는 원본 픽셀 1:1을 끄고 사진을 좌우로 미세요. 편집본 두 장 이상은 ZIP으로 저장됩니다.</li></ol><h3 class="subhead">이미지 형식</h3><div class="table-wrap"><table><thead><tr><th>형식</th><th>열기</th><th>편집본 출력</th><th>범위</th></tr></thead><tbody>'+[
  ['PNG · JPEG','기본 디코더',exp,'PNG 투명 배경 유지'],['WebP · GIF · BMP','기본 디코더',exp,'애니메이션은 첫 정지 프레임'],['AVIF','기본 → 내장 디코더',exp,'대표 정지 프레임 · 코덱 프로필에 따라 다름'],['HEIC · HEIF','기본 → 내장 libheif',exp,'아이폰 대표 정지 사진 · SDR 편집 · Live Photo의 MOV는 별도'],['TIFF','내장 UTIF',exp,'첫 이미지 · 지원 압축/색상 형식에 한함'],['DNG · NEF · CR2 · CR3 · ARW 등','내장 JPEG 미리보기 추출',exp,'미리보기가 들어 있는 파일만 · 편집 가능한 크기는 사진 정보에 표시']
- ].map(r=>'<tr>'+r.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="hint">파일명 표시를 체크하면 개별 사진과 ZIP 안의 사진 이름 앞에 (원본) 또는 (편집)이 붙습니다. 체크 상태는 이 브라우저에 기억됩니다. 원본 사진 ZIP 저장은 사진 목록에서 체크한 원본만 담습니다. 선택 3/5는 전체 5장 중 3장을 체크했다는 뜻입니다. 편집본 적용 대상과 관계없이 원본 ZIP은 체크한 사진만 저장합니다. 편집기에서 지정한 이름과 가져올 때의 이름 중 고를 수 있습니다. 같은 이름에는 번호가 붙습니다. 미리본 원본 1장 저장은 미리보기에 표시한 사진 한 장만 편집기에서 지정한 이름으로 저장합니다. 일반 편집본은 표시용 색상과 8비트 픽셀로 합성됩니다.</p><div class="divider-line"></div><h3 class="subhead">조작과 저장</h3><p class="hint">두 손가락 또는 휠로 확대 · 스페이스를 누르고 드래그해 이동 · 방향키 1px / Shift+방향키 10px · Ctrl/⌘ Z 실행 취소 · Ctrl/⌘ C/V 개체 복사·붙여넣기 · Delete 개체 삭제. 텍스트와 파일명 입력 중에는 입력칸의 편집 기능을 사용합니다.</p><p class="note">PC에서는 이 HTML을 브라우저로 열고, 아이패드에서는 정적 웹 주소를 Safari로 여세요. 브라우저 또는 파일 위치를 옮길 때는 프로젝트 파일로 저장해 가져갈 수 있습니다. 프로젝트 파일과 원본 사본에는 가리기 전 내용이 들어 있습니다.</p><details><summary>오픈소스 라이선스</summary><pre class="licenses" id="licenseBody"></pre></details>',true);$('licenseBody').textContent=$('licenseData').textContent}
+ ].map(r=>'<tr>'+r.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="hint">ZIP 2개 만들기를 누르면 같은 대상과 이름으로 [원본]과 [편집] 묶음을 각각 준비합니다. 가져온 이름을 유지하거나 편집기에서 정한 이름을 양쪽에 사용할 수 있습니다. 원본은 원래 확장자와 파일 내용을 유지하며, 편집본은 선택한 출력 형식을 사용합니다. 준비가 끝나면 두 ZIP을 각각 눌러 저장하세요. 따로 저장할 때도 파일명 표시를 체크하면 [원본] 또는 [편집]이 붙습니다. 체크 상태는 이 브라우저에 기억됩니다. 따로 저장하기의 원본 사진 ZIP 저장은 사진 목록에서 체크한 원본만 담습니다. 선택 3/5는 전체 5장 중 3장을 체크했다는 뜻입니다. 따로 저장하는 원본 ZIP은 위 적용 대상과 관계없이 체크한 사진만 저장합니다. 편집기에서 지정한 이름과 가져올 때의 이름 중 고를 수 있습니다. 같은 이름에는 번호가 붙습니다. 미리본 원본 1장 저장은 미리보기에 표시한 사진 한 장만 편집기에서 지정한 이름으로 저장합니다. 일반 편집본은 표시용 색상과 8비트 픽셀로 합성됩니다.</p><div class="divider-line"></div><h3 class="subhead">조작과 저장</h3><p class="hint">두 손가락 또는 휠로 확대 · 스페이스를 누르고 드래그해 이동 · 방향키 1px / Shift+방향키 10px · Ctrl/⌘ Z 실행 취소 · Ctrl/⌘ C/V 개체 복사·붙여넣기 · Delete 개체 삭제. 텍스트와 파일명 입력 중에는 입력칸의 편집 기능을 사용합니다.</p><p class="note">PC에서는 이 HTML을 브라우저로 열고, 아이패드에서는 정적 웹 주소를 Safari로 여세요. 브라우저 또는 파일 위치를 옮길 때는 프로젝트 파일로 저장해 가져갈 수 있습니다. 프로젝트 파일과 원본 사본에는 가리기 전 내용이 들어 있습니다.</p><details><summary>오픈소스 라이선스</summary><pre class="licenses" id="licenseBody"></pre></details>',true);$('licenseBody').textContent=$('licenseData').textContent}
 async function demo(){const c=canvas(2000,1180),g=ctx2(c);g.fillStyle='#f8f6ee';g.fillRect(0,0,c.width,c.height);g.fillStyle='#204b3b';g.fillRect(0,0,2000,95);g.font='bold 34px sans-serif';g.fillStyle='#fff';g.fillText('사진 작업실',65,61);g.fillStyle='#e2eade';g.fillRect(0,95,380,1085);g.fillStyle='#4c6654';g.font='26px sans-serif';['작업 목록','앨범 관리','이미지 자료','내보내기'].forEach((t,i)=>g.fillText(t,54,192+i*92));g.fillStyle='#fff';g.fillRect(458,162,1440,912);g.fillStyle='#315442';g.font='bold 56px sans-serif';g.fillText('수업 자료 편집',535,295);g.fillStyle='#789281';g.font='27px sans-serif';g.fillText('2장  ·  활동지 초안',540,367);g.fillStyle='#c8d7c8';g.fillRect(540,404,1240,2);g.fillStyle='#435448';g.font='bold 30px sans-serif';g.fillText('기본 정보',540,479);g.font='27px sans-serif';g.fillText('담당자',542,562);g.fillText('이메일',542,657);g.fillStyle='#edf2eb';g.fillRect(750,509,910,65);g.fillRect(750,605,910,65);g.fillStyle='#3a5042';g.fillText('예시 작성자',775,552);g.fillText('writer@example.org',775,649);g.fillStyle='#527f61';g.fillRect(1410,863,288,83);g.fillStyle='#fff';g.font='bold 30px sans-serif';g.fillText('변경 사항 저장',1452,916);const b=await toBlob(c,'image/png');await addFiles([new File([b],'예제_사진_설정.png',{type:'image/png'})])}
-function toolBar(){const bar=$('toolBar');let html='';for(const [type,name] of Object.entries(toolsList)){if(['rect','text','loupe','mosaic'].includes(type))html+='<span class="divider" aria-hidden="true"></span>';html+='<button data-tool="'+type+'" aria-label="'+name+'" title="'+name+'" aria-pressed="false">'+icon(type)+'</button>'}bar.innerHTML=html;bar.onclick=e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)}}
+function toolBar(){const bar=$('toolBar');let html='';for(const [type,name] of Object.entries(toolsList)){if(['rect','text','loupe','mosaic'].includes(type))html+='<span class="divider" aria-hidden="true"></span>';html+='<button data-tool="'+type+'" aria-label="'+name+'" title="'+name+'" aria-pressed="false">'+icon(type)+'</button>'}bar.innerHTML=html;bar.onclick=e=>{const b=e.target.closest('[data-tool]');if(b){if(b.dataset.tool==='stamp')chooseStamp();else setTool(b.dataset.tool)}}}
 fillIcons();toolBar();
 $('leftPanel').addEventListener('focusin',e=>{const p=rowForEvent(e);if(p&&e.target.matches('.name-input')&&p.id!==state.id)activate(p.id)});
 $('openLeft').onclick=()=>showPanel('left');$('openRight').onclick=()=>showPanel('right');$('closeLeft').onclick=()=>fold('left');$('closeRight').onclick=()=>fold('right');$('scrim').onclick=hidePanels;
@@ -5181,7 +5760,8 @@ $('demoBtn').onclick=()=>demo().catch(report);$('exportBtn').onclick=exportDialo
 $('undo').onclick=()=>undoRedo(false);$('redo').onclick=()=>undoRedo(true);$('compare').onclick=()=>{state.compare=!state.compare;syncTool();requestPaint()};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){state.tab=b.dataset.tab;properties()}};
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>applyPreset(b.dataset.preset));
-for(const [id,scale] of [['zoomIn',1.25],['zoomOut',.8],['zoom100',0]])$(id).onclick=()=>zoomAt(scale?state.docScale*scale:1,{x:stage.clientWidth/2,y:stage.clientHeight/2});$('zoomFit').onclick=fitView;
+for(const [id,scale] of [['zoomIn',1.25],['zoomOut',.8]])$(id).onclick=()=>zoomAt(state.docScale*scale,{x:stage.clientWidth/2,y:stage.clientHeight/2});
+$('zoomFit').onclick=resetPhotoView;
 $('closeModal').onclick=closeDialog;$('modal').addEventListener('close',()=>{clearPreview();$('modalBody').oninput=null});
 $('cancelWork').onclick=()=>{if(state.op){state.op.cancel=true;state.op.abortZip?.();$('workText').textContent='현재 파일 처리 후 멈추는 중…'}};
 let drops=0;window.addEventListener('dragenter',e=>{if(e.dataTransfer?.types.includes('Files')){e.preventDefault();drops++;stage.classList.add('drop')}});window.addEventListener('dragleave',e=>{if(e.dataTransfer?.types.includes('Files')&&--drops<=0){drops=0;stage.classList.remove('drop')}});window.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()});window.addEventListener('drop',e=>{if(!e.dataTransfer?.files.length)return;e.preventDefault();drops=0;stage.classList.remove('drop');if(!$('modal').open)addFiles(e.dataTransfer.files).catch(report)});
